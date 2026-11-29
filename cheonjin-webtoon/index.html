@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>천진영수학원 교육웹툰 40편 · 블로그 업로드</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2A41">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="천진 웹툰">
+<meta name="description" content="천진영수학원 교육 4컷 웹툰 40편 — 이미지 저장, 제목·본문·해시태그 복사, 업로드 체크를 한 화면에서.">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B2A41'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23C0A062' font-family='serif'%3E天%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F6F3EC;
+  --paper:#FFFFFF;
+  --ink:#1B2A41;
+  --ink-2:#495467;
+  --muted:#8C8779;
+  --gold:#C0A062;
+  --gold-soft:#EFE3C6;
+  --line:rgba(27,42,65,.09);
+  --shadow:0 1px 2px rgba(27,42,65,.05), 0 14px 30px -22px rgba(27,42,65,.35);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Helvetica Neue",sans-serif;
+  line-height:1.55;letter-spacing:-.01em;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+header.top{
+  position:sticky;top:0;z-index:30;
+  background:linear-gradient(160deg,#1B2A41 0%,#243654 100%);
+  color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 0 16px;
+  border-radius:0 0 24px 24px;
+  box-shadow:0 10px 30px -18px rgba(27,42,65,.7);
+}
+.top .wrap{display:flex;flex-direction:column;gap:12px}
+.brandline{display:flex;align-items:center;gap:8px}
+.kicker{
+  font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);
+  text-transform:uppercase;
+}
+.brandline .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
+.brandline .sub{font-size:11.5px;color:rgba(255,255,255,.6);letter-spacing:.02em}
+h1{font-size:20px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 .thin{font-weight:500;color:rgba(255,255,255,.72);font-size:14px;display:block;margin-top:3px;letter-spacing:0}
+.prog{display:flex;align-items:center;gap:10px;margin-top:2px}
+.prog .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.prog .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#C0A062,#E3CB92);transition:width .45s cubic-bezier(.4,0,.2,1)}
+.prog .num{font-size:12.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.92);white-space:nowrap;font-weight:600}
+.prog .num b{color:var(--gold);font-size:14px}
+
+/* ---------- today ---------- */
+.today{
+  margin-top:16px;background:var(--paper);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden;
+}
+.today::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),#E7D6B0)}
+.today .th{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+.today .th strong{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.today .th span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.slot{
+  text-align:left;background:#FBF9F4;border:1px solid var(--line);border-radius:14px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-height:64px;
+  transition:transform .12s ease,box-shadow .18s ease;
+}
+.slot:active{transform:scale(.98);box-shadow:inset 0 0 0 1px rgba(192,160,98,.5)}
+.slot .s{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.slot .n{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slot .t{font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slot.done{background:#F1F5F2;border-color:#D7E4DA}
+.slot.done .s{color:#3E7A57}
+.today .note{margin:11px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- filters ---------- */
+nav.filters{
+  position:sticky;top:0;z-index:20;padding:14px 0 10px;margin-top:8px;
+  background:linear-gradient(to bottom,var(--bg) 62%,rgba(246,243,236,.86));
+}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;min-height:38px;
+  display:flex;align-items:center;gap:6px;box-shadow:0 1px 1px rgba(27,42,65,.03);
+}
+.chip small{font-size:11px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 6px 14px -10px rgba(27,42,65,.9)}
+.chip[aria-selected="true"] small{color:var(--gold)}
+
+/* ---------- cards ---------- */
+.list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.card{
+  background:var(--paper);border-radius:var(--r);padding:16px;border:1px solid var(--line);
+  box-shadow:var(--shadow);scroll-margin-top:150px;
+}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}25%{box-shadow:0 0 0 3px rgba(192,160,98,.55)}}
+.card .head{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px;letter-spacing:.02em}
+.badge.no{background:#F2EFE7;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.badge.date{background:#F7F4EC;color:var(--muted);font-weight:600}
+.badge.today{background:var(--gold);color:#2A210F}
+.card h2{font-size:16px;line-height:1.42;margin:0 0 7px;font-weight:800;letter-spacing:-.025em;word-break:keep-all}
+.card .kw{font-size:12.5px;color:var(--muted);margin:0 0 2px}
+.card .kw b{color:var(--ink-2);font-weight:600}
+.thumbwrap{margin:13px 0 0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2EFE7}
+.thumbwrap img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.thumbwrap .zoom{
+  position:absolute;right:9px;bottom:9px;background:rgba(27,42,65,.82);color:#fff;
+  font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:99px;backdrop-filter:blur(6px);
+  display:flex;align-items:center;gap:4px;
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.btn{
+  min-height:46px;border-radius:13px;font-size:14px;font-weight:700;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line);background:#FCFBF7;color:var(--ink);
+  transition:transform .1s ease,background .15s ease;padding:0 10px;
+}
+.btn:active{transform:scale(.975);background:#F4F1E9}
+.btn .ico{font-size:14px;opacity:.85}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);grid-column:span 2;min-height:50px;font-size:15px}
+.btn.primary:active{background:#0F1B2E}
+.btn.gold{background:linear-gradient(180deg,#C9AC70,#B8964F);color:#2A210F;border-color:#B8964F}
+.btn.gold:active{background:#B8964F}
+.done-toggle{
+  width:100%;margin-top:9px;min-height:46px;border-radius:13px;font-size:13.5px;font-weight:700;
+  border:1px dashed rgba(27,42,65,.22);background:transparent;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.done-toggle.on{border-style:solid;background:#EFF5F0;border-color:#CFE0D4;color:#38684C}
+summary{
+  list-style:none;font-size:13px;font-weight:700;color:var(--ink-2);min-height:44px;
+  display:flex;align-items:center;gap:6px;margin-top:4px;
+}
+summary::-webkit-details-marker{display:none}
+summary .caret{transition:transform .2s ease;font-size:10px;color:var(--muted)}
+details[open] summary .caret{transform:rotate(180deg)}
+.altlist{display:flex;flex-direction:column;gap:7px;margin:2px 0 2px}
+.alt{display:flex;align-items:center;gap:10px;background:#FBF9F4;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+.alt span{flex:1;font-size:12.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.alt b{font-size:11px;color:var(--gold);white-space:nowrap;font-weight:800}
+
+/* planned */
+.card.planned{background:#FDFCF9;box-shadow:none}
+.card.planned h2{font-size:14.5px;color:#3B4557;font-weight:700;line-height:1.5}
+.card.planned .kw{font-size:12px}
+.coming{
+  margin:10px 0 0;font-size:12px;color:#9A9483;background:#F5F2EA;border-radius:9px;
+  padding:8px 10px;display:flex;align-items:center;gap:6px;line-height:1.45;
+}
+
+/* ---------- footer help ---------- */
+.help{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 16px 16px;box-shadow:var(--shadow)}
+.help h3{font-size:13px;margin:14px 0 8px;letter-spacing:-.01em}
+.help ol{margin:0;padding-left:20px;font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.help li{margin-bottom:3px}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:18px}
+.foot b{color:var(--ink-2);font-weight:700}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:#1B2A41;color:#fff;font-size:13.5px;font-weight:600;padding:13px 18px;border-radius:14px;
+  box-shadow:0 16px 34px -16px rgba(27,42,65,.85);opacity:0;pointer-events:none;z-index:80;
+  max-width:calc(100vw - 32px);text-align:center;transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.4,.64,1);
+  line-height:1.4;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast b{color:var(--gold)}
+
+/* ---------- lightbox ---------- */
+#lb{
+  position:fixed;inset:0;z-index:90;background:rgba(14,20,31,.97);display:none;
+  flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));
+}
+#lb.open{display:flex}
+#lb .lb-top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 8px;color:#fff}
+#lb .lb-top .t{font-size:13px;font-weight:700;color:rgba(255,255,255,.9)}
+#lb .x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+#lb .stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 8px;-webkit-overflow-scrolling:touch}
+#lb .stage img{max-width:100%;height:auto;border-radius:8px}
+#lb .lb-bottom{padding:12px 16px 4px;text-align:center}
+#lb .savehint{color:#fff;font-size:13px;line-height:1.5;margin:0 0 10px;font-weight:600}
+#lb .savehint em{color:#E3CB92;font-style:normal}
+#lb .lb-btns{display:flex;gap:8px}
+#lb .lb-btns .btn{flex:1;min-height:46px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+#lb .lb-btns .btn.gold{background:linear-gradient(180deg,#C9AC70,#B8964F);color:#2A210F;border-color:#B8964F}
+
+/* copy fallback sheet */
+#sheet{position:fixed;inset:0;z-index:95;background:rgba(14,20,31,.6);display:none;align-items:flex-end}
+#sheet.open{display:flex}
+#sheet .panel{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:82vh;display:flex;flex-direction:column;gap:10px}
+#sheet h4{margin:0;font-size:14px}
+#sheet p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+#sheet textarea{flex:1;min-height:180px;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.6;font-family:inherit;resize:none;background:#FBF9F4;-webkit-user-select:text;user-select:text}
+#sheet .row{display:flex;gap:8px}
+#sheet .row .btn{flex:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="kicker">천진영수학원</span><span class="dot"></span>
+      <span class="sub">교육 4컷 웹툰 40편</span>
+    </div>
+    <h1>블로그 업로드 스튜디오<span class="thin">이미지 저장 → 제목·본문 복사 → 붙여넣기. 하루 2편, 20일.</span></h1>
+    <div class="prog">
+      <div class="track"><div class="fill" id="progFill"></div></div>
+      <div class="num"><b id="progDone">0</b> / 40 완료</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="today" id="todayBox">
+    <div class="th"><strong>오늘 할 웹툰</strong><span id="todayDate">불러오는 중…</span></div>
+    <div class="slots" id="todaySlots"></div>
+    <p class="note" id="todayNote"></p>
+  </section>
+
+  <nav class="filters"><div class="chips" id="chips"></div></nav>
+
+  <div class="list" id="list"></div>
+
+  <section class="help">
+    <details>
+      <summary>사용법 3단계 <span class="caret">▼</span></summary>
+      <ol>
+        <li><b>이미지 저장</b> — 카드의 이미지를 눌러 크게 연 뒤, 사진을 <b>길게 눌러 ‘사진에 저장’</b>.</li>
+        <li><b>블로그에 이미지 먼저 올리기</b> — 본문 첫머리에 4컷 이미지를 넣습니다.</li>
+        <li><b>제목 복사 → 본문 복사 → 해시태그 복사</b> — 순서대로 붙여넣고, 올렸으면 <b>업로드 완료</b>를 눌러 주세요. 체크는 이 폰에 저장됩니다.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>번호·연락처 바꾸기 <span class="caret">▼</span></summary>
+      <ol>
+        <li>본문의 상담 번호와 등록번호는 <b>episodes.json</b> 안 <b>academy</b> 항목 한 곳에서 바뀝니다.</li>
+        <li>지금 값 — 상담 <b id="helpPhone">-</b> · 등록 <b id="helpReg">-</b></li>
+      </ol>
+    </details>
+  </section>
+
+  <p class="foot">
+    <b>천진영수학원</b> · 대전 중구 유천동·태평동<br>
+    태평초·원평초·유천초·버드내초·태평중 · 원장 은정T
+  </p>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="lb" aria-hidden="true">
+  <div class="lb-top">
+    <span class="t" id="lbTitle">이미지</span>
+    <button class="x" id="lbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="stage"><img id="lbImg" alt="웹툰 4컷 이미지"></div>
+  <div class="lb-bottom">
+    <p class="savehint">사진을 <em>길게 눌러</em> ‘사진에 저장’을 눌러 주세요</p>
+    <div class="lb-btns">
+      <a class="btn gold" id="lbDownload" download>다운로드</a>
+      <button class="btn" id="lbClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" aria-hidden="true">
+  <div class="panel">
+    <h4 id="sheetTitle">복사할 내용</h4>
+    <p>아래 내용을 길게 눌러 전체 선택 후 ‘복사’를 눌러 주세요.</p>
+    <textarea id="sheetText" readonly></textarea>
+    <div class="row">
+      <button class="btn" id="sheetSelect">전체 선택</button>
+      <button class="btn primary" id="sheetClose" style="grid-column:auto">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const THEME_FALLBACK = [];
+let DATA = null;
+let STATE = { done: {} };
+const LS_KEY = 'cheonjin.webtoon.v1';
+
+/* ---------- storage ---------- */
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const p = JSON.parse(raw); if(p && typeof p === 'object'){ STATE.done = p.done || {}; } }
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2 = n => String(n).padStart(2,'0');
+
+function kstToday(){
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' });
+  return fmt.format(now); // YYYY-MM-DD
+}
+function weekdayKR(iso){
+  const [y,m,d] = iso.split('-').map(Number);
+  const w = new Date(Date.UTC(y, m-1, d)).getUTCDay();
+  return ['일','월','화','수','목','금','토'][w];
+}
+function mdKR(iso){
+  const [,m,d] = iso.split('-');
+  return `${Number(m)}/${Number(d)}(${weekdayKR(iso)})`;
+}
+function shortTitle(t){
+  if(!t) return '';
+  const cut = t.split(/[,，]/)[0];
+  const s = cut.length > 22 ? cut.slice(0,22) + '…' : cut;
+  return s;
+}
+function themeOf(id){ return (DATA.themes || []).find(t => t.id === id) || {name:id, color:'#495467', soft:'#EFEDE7'}; }
+function epOf(no){ return DATA.episodes.find(e => e.no === no); }
+
+function toast(msg, ms){
+  const el = $('#toast');
+  el.innerHTML = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(()=> el.classList.remove('show'), ms || 2400);
+}
+
+/* ---------- clipboard ---------- */
+async function copyText(text, okMsg){
+  let ok = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+  }
+  if(ok){ toast(okMsg || '복사됐어요! 블로그에 붙여넣으세요'); }
+  else { openSheet(text); }
+}
+
+function openSheet(text, title){
+  $('#sheetTitle').textContent = title || '복사할 내용';
+  const ta = $('#sheetText');
+  ta.value = text;
+  $('#sheet').classList.add('open');
+  $('#sheet').setAttribute('aria-hidden','false');
+  setTimeout(()=>{ ta.focus(); ta.select(); }, 120);
+}
+
+/* ---------- render ---------- */
+function doneCount(){ return DATA.episodes.filter(e => STATE.done[e.no]).length; }
+
+function renderProgress(){
+  const n = doneCount();
+  $('#progDone').textContent = n;
+  $('#progFill').style.width = Math.max(n ? 2 : 0, (n / DATA.episodes.length) * 100) + '%';
+}
+
+function scheduleFor(no){
+  for(const d of DATA.schedule){
+    for(const s of d.slots){ if(s.no === no) return {date:d.date, day:d.day, slot:s.slot}; }
+  }
+  return null;
+}
+
+function renderToday(){
+  const today = kstToday();
+  let target = DATA.schedule.find(d => d.date === today);
+  let ahead = false;
+  if(!target){
+    const future = DATA.schedule.filter(d => d.date > today);
+    if(future.length){ target = future[0]; ahead = true; }
+    else { target = DATA.schedule[DATA.schedule.length - 1]; }
+  }
+  const label = `${mdKR(target.date)} · ${target.day}일차`;
+  $('#todayDate').textContent = label;
+
+  $('#todaySlots').innerHTML = target.slots.map(s => {
+    const ep = epOf(s.no);
+    const isDone = !!STATE.done[s.no];
+    return `<button class="slot ${isDone ? 'done' : ''}" data-jump="${s.no}">
+      <span class="s">${s.slot}${isDone ? ' · 완료' : ''}</span>
+      <span class="n">${s.no}화</span>
+      <span class="t">${esc(shortTitle(ep ? ep.title : ''))}</span>
+    </button>`;
+  }).join('');
+
+  const firstDone = DATA.episodes.filter(e => e.status === 'done').length;
+  let note;
+  if(ahead){
+    note = `아직 발행 전이에요. <b>${mdKR(target.date)}</b>부터 하루 2편씩 시작합니다. 완성된 ${firstDone}편은 지금 바로 올릴 수 있어요.`;
+  }else{
+    note = `오늘은 <b>${target.slots.map(s=>s.no+`화(${s.slot})`).join(' · ')}</b> 올리는 날입니다. 카드를 누르면 바로 복사할 수 있어요.`;
+  }
+  $('#todayNote').innerHTML = note;
+
+  $('#todaySlots').querySelectorAll('[data-jump]').forEach(b => {
+    b.addEventListener('click', () => {
+      const no = Number(b.dataset.jump);
+      const cur = document.querySelector('.chip[aria-selected="true"]');
+      if(cur && cur.dataset.filter !== 'all'){ document.querySelector('.chip[data-filter="all"]').click(); }
+      setTimeout(()=> jumpTo(no), 30);
+    });
+  });
+}
+
+function jumpTo(no){
+  const el = document.getElementById('ep-' + no);
+  if(!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - 140;
+  window.scrollTo({top:y, behavior:'smooth'});
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+
+function renderChips(){
+  const counts = { all: DATA.episodes.length };
+  DATA.themes.forEach(t => counts[t.id] = DATA.episodes.filter(e => e.theme === t.id).length);
+  const items = [{id:'all', name:'전체', n:counts.all}]
+    .concat(DATA.themes.map(t => ({id:t.id, name:t.name, n:counts[t.id]})));
+  $('#chips').innerHTML = items.map((it,i) =>
+    `<button class="chip" role="tab" data-filter="${it.id}" aria-selected="${i===0}">${esc(it.name)}<small>${it.n}</small></button>`
+  ).join('');
+  $('#chips').querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      $('#chips').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-selected','false'));
+      c.setAttribute('aria-selected','true');
+      renderList(c.dataset.filter);
+    });
+  });
+}
+
+function actionsHTML(ep){
+  const img = ep.viewImage || ep.image;
+  return `
+  <div class="thumbwrap" data-open-img="${ep.no}">
+    <img src="${esc(img)}" alt="${ep.no}화 4컷 웹툰" loading="lazy">
+    <span class="zoom">🔍 크게 보기</span>
+  </div>
+  <div class="actions">
+    <button class="btn primary" data-act="image" data-no="${ep.no}"><span class="ico">⬇︎</span> 이미지 저장</button>
+    <button class="btn" data-act="title" data-no="${ep.no}"><span class="ico">T</span> 제목 복사</button>
+    <button class="btn" data-act="body" data-no="${ep.no}"><span class="ico">¶</span> 본문 복사</button>
+    <button class="btn" data-act="tags" data-no="${ep.no}"><span class="ico">#</span> 해시태그 복사</button>
+  </div>
+  ${ep.alts && ep.alts.length > 1 ? `
+  <details>
+    <summary>대안 제목 ${ep.alts.length - 1}개 <span class="caret">▼</span></summary>
+    <div class="altlist">
+      ${ep.alts.slice(1).map((t,i) => `<button class="alt" data-alt="${ep.no}:${i+1}"><span>${esc(t)}</span><b>복사</b></button>`).join('')}
+    </div>
+  </details>` : ''}
+  <button class="done-toggle ${STATE.done[ep.no] ? 'on' : ''}" data-done="${ep.no}">
+    ${STATE.done[ep.no] ? '✓ 업로드 완료 · 눌러서 해제' : '업로드 완료 체크'}
+  </button>`;
+}
+
+function cardHTML(ep){
+  const th = themeOf(ep.theme);
+  const sch = scheduleFor(ep.no);
+  const today = kstToday();
+  const isToday = sch && sch.date === today;
+  const done = !!STATE.done[ep.no];
+  const head = `
+    <div class="head">
+      <span class="badge" style="background:${th.soft};color:${th.color}">${esc(th.name)}</span>
+      <span class="badge no">${pad2(ep.no)}화</span>
+      ${sch ? `<span class="badge date">${mdKR(sch.date)} ${sch.slot}</span>` : ''}
+      ${isToday ? '<span class="badge today">오늘</span>' : ''}
+      ${done ? '<span class="badge" style="background:#EFF5F0;color:#3E7A57">업로드됨</span>' : ''}
+    </div>`;
+
+  if(ep.status === 'done'){
+    return `<article class="card" id="ep-${ep.no}">${head}
+      <h2>${esc(ep.title)}</h2>
+      <p class="kw">대표 키워드 · <b>${esc(ep.keyword)}</b></p>
+      ${actionsHTML(ep)}
+    </article>`;
+  }
+  return `<article class="card planned" id="ep-${ep.no}">${head}
+    <h2>${esc(ep.title)}</h2>
+    <p class="kw">대표 키워드 · <b>${esc(ep.keyword)}</b></p>
+    <p class="coming">⏳ 매일 메일 수신 시 자동 추가 예정</p>
+  </article>`;
+}
+
+function renderList(filter){
+  const f = filter || 'all';
+  const eps = f === 'all' ? DATA.episodes : DATA.episodes.filter(e => e.theme === f);
+  $('#list').innerHTML = eps.map(cardHTML).join('');
+}
+
+/* ---------- lightbox ---------- */
+function openImage(no){
+  const ep = epOf(no);
+  if(!ep) return;
+  const src = ep.image || ep.viewImage;
+  $('#lbImg').src = src;
+  $('#lbTitle').textContent = `${ep.no}화 · 4컷 웹툰`;
+  const a = $("#lbDownload");
+  a.href = src;
+  a.setAttribute('download', `cheonjin_webtoon_ep${pad2(ep.no)}.png`);
+  $('#lb').classList.add('open');
+  $('#lb').setAttribute('aria-hidden','false');
+}
+function closeImage(){
+  $('#lb').classList.remove('open');
+  $('#lb').setAttribute('aria-hidden','true');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-act],[data-done],[data-open-img],[data-alt]');
+  if(!t) return;
+
+  if(t.dataset.openImg){ openImage(Number(t.dataset.openImg)); return; }
+
+  if(t.dataset.alt){
+    const [noStr, idxStr] = t.dataset.alt.split(':');
+    const ep = epOf(Number(noStr));
+    const title = ep.alts[Number(idxStr)];
+    copyText(title, '제목이 복사됐어요');
+    return;
+  }
+
+  if(t.dataset.done){
+    const no = Number(t.dataset.done);
+    if(STATE.done[no]) delete STATE.done[no]; else STATE.done[no] = true;
+    saveState();
+    renderProgress();
+    const ep = epOf(no);
+    const wrap = document.getElementById('ep-' + no);
+    const filtering = document.querySelector('.chip[aria-selected="true"]');
+    if(wrap){ wrap.outerHTML = cardHTML(ep); }
+    renderToday();
+    if(STATE.done[no]) toast(`${no}화 <b>업로드 완료</b>로 표시했어요`);
+    return;
+  }
+
+  if(t.dataset.act){
+    const no = Number(t.dataset.no);
+    const ep = epOf(no);
+    const act = t.dataset.act;
+    if(act === 'image'){ openImage(no); }
+    if(act === 'title'){ copyText(ep.alts[0] || ep.title, '제목이 복사됐어요 — 블로그 제목칸에 붙여넣으세요'); }
+    if(act === 'body'){ copyText(ep.body || '', '본문이 복사됐어요 — 이미지 아래에 붙여넣으세요'); }
+    if(act === 'tags'){ copyText(ep.hashtags || '', '해시태그가 복사됐어요'); }
+  }
+});
+
+$('#lbClose').addEventListener('click', closeImage);
+$('#lbClose2').addEventListener('click', closeImage);
+$('#lb').addEventListener('click', (e)=>{ if(e.target.id === 'lb') closeImage(); });
+$('#sheetSelect').addEventListener('click', ()=>{ const ta = $('#sheetText'); ta.focus(); ta.select(); });
+$('#sheetClose').addEventListener('click', ()=>{ $('#sheet').classList.remove('open'); $('#sheet').setAttribute('aria-hidden','true'); });
+
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ closeImage(); } });
+
+/* ---------- boot ---------- */
+async function boot(){
+  loadState();
+  try{
+    const res = await fetch('episodes.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+  }catch(err){
+    $('#todayNote').textContent = '데이터를 불러오지 못했어요. 새로고침해 주세요.';
+    $('#todayDate').textContent = '오류';
+    return;
+  }
+  document.title = '천진영수학원 교육웹툰 · ' + doneCount() + '/40 완료';
+  $('#helpPhone').textContent = DATA.academy.phone;
+  $('#helpReg').textContent = DATA.academy.regNo;
+  renderProgress();
+  renderToday();
+  renderChips();
+  renderList('all');
+}
+boot();
+</script>
+</body>
+</html>
