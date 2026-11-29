@@ -109,6 +109,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 }
 .marker:hover{transform:translate(-50%,-50%) scale(1.1)}
 .marker.on{transform:translate(-50%,-50%) scale(1.16); box-shadow:0 10px 18px -6px rgba(80,54,30,.6), 0 0 0 3px rgba(255,255,255,.85)}
+.marker{background:var(--mt,#fff)}
 .marker .ring{position:absolute; inset:-6px; border-radius:50%; border:2px solid currentColor; opacity:.0; animation:ring 2.8s infinite}
 .marker.urgent .ring{opacity:.55}
 @keyframes ring{0%{transform:scale(.82);opacity:.5}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
@@ -134,7 +135,16 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 .badge.on{background:#fff;border-color:var(--c,var(--lilac));box-shadow:0 12px 22px -16px var(--c,var(--lilac))}
 
 /* ── panel ── */
-#panel{padding-top:18px; scroll-margin-top:74px}
+.layout{display:block}
+.panelcol{padding-top:18px; scroll-margin-top:74px}
+@media (min-width:900px){
+  .wrap{max-width:1060px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:18px}
+  .mapcol .mapcard{margin-top:0}
+  .panelcol{padding-top:0;position:sticky;top:84px}
+  .badges{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:36px}
+}
 .sheet{
   border-radius:var(--r); border:1px solid rgba(214,190,157,.55);
   background:linear-gradient(175deg, rgba(255,255,255,.96), rgba(255,251,243,.9));
@@ -307,10 +317,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <h1>원장님의 여섯 자리,<br><em>한 장에 다 모였어요</em></h1>
     <div class="sub">
       <span class="pill">🗓 <b>2026.11.30</b> 월요일</span>
-      <span class="pill">🧑‍💼 근무중 <b>6명</b></span>
-      <span class="pill">💸 유료 API <b>0원</b></span>
+      <span class="pill">📌 오늘 마감 <b>5건</b></span>
+      <span class="pill">🎁 당첨 <b>216,000원</b></span>
     </div>
 
+    <div class="layout">
+    <div class="mapcol">
     <div class="mapcard">
       <div class="mapwrap" id="mapwrap">
         <img src="office-map.png" alt="은정T 비서실 3D 아이소메트릭 오피스 지도" width="1254" height="1254">
@@ -321,10 +333,11 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     </div>
 
     <div class="badges" id="badges"></div>
-  </section>
+    </div>
 
-  <!-- ═══ 패널 ═══ -->
-  <section id="panel" aria-live="polite"></section>
+    <div class="panelcol" id="panel" aria-live="polite"></div>
+    </div>
+  </section>
 
   <!-- ═══ 단톡방 ═══ -->
   <section class="sec" id="chat">
@@ -543,6 +556,7 @@ PARTS.forEach(p=>{
   m.className = 'marker' + (p.urgent?' urgent':'');
   m.style.left = p.x+'%'; m.style.top = p.y+'%';
   m.style.color = p.c;
+  m.style.setProperty('--mt', p.tint);
   m.dataset.part = p.id;
   m.setAttribute('aria-label', p.name);
   m.innerHTML = `<span class="ring"></span><span style="position:relative">${p.emoji}</span>`;
