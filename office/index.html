@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>은정T 비서실 오피스</title>
+<meta name="theme-color" content="#FBF4E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="비서실">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --cream:#FBF5E9; --paper:#FFFDF8; --paper2:#FFF9EF;
+  --ink:#4A382A; --ink2:#6B5644; --muted:#94806C; --line:#EBDCC5;
+  --lilac:#A98BD6; --sage:#6E9E7E; --rose:#E0937B; --sky:#7FA6C6; --amber:#D9A057; --caramel:#C3936A;
+  --shadow:0 18px 40px -26px rgba(92,64,36,.55), 0 4px 14px -10px rgba(92,64,36,.35);
+  --r:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 420px at 12% -8%, #FDF1DD 0%, rgba(253,241,221,0) 70%),
+    radial-gradient(760px 460px at 96% 4%, #F0E7F6 0%, rgba(240,231,246,0) 72%),
+    radial-gradient(700px 520px at 50% 108%, #EDF3E9 0%, rgba(237,243,233,0) 70%),
+    linear-gradient(180deg,#FDF8F0 0%, #FAF3E7 46%, #F7EFE2 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-0.01em;
+  padding-bottom:96px;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:radial-gradient(rgba(160,130,95,.10) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 55%);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 55%);
+}
+.wrap{position:relative; z-index:1; max-width:820px; margin:0 auto; padding:0 16px}
+a{color:inherit}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+
+/* ── header ── */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:rgba(253,248,240,.82);
+  border-bottom:1px solid rgba(214,190,157,.35);
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+}
+.topbar .wrap{display:flex; align-items:center; gap:10px}
+.logo{
+  width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#EFE1F8,#FBE9D8); box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), 0 6px 12px -8px rgba(120,80,140,.6);
+  font-size:17px;
+}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:15.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+.brand span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.status{
+  margin-left:auto; display:flex; align-items:center; gap:5px; white-space:nowrap;
+  font-size:10.5px;font-weight:800;color:#3F7A5C;
+  background:rgba(224,241,229,.9); border:1px solid rgba(120,175,140,.35);
+  padding:6px 9px; border-radius:999px;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:#57A878;box-shadow:0 0 0 0 rgba(87,168,120,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(87,168,120,.55)}70%{box-shadow:0 0 0 7px rgba(87,168,120,0)}100%{box-shadow:0 0 0 0 rgba(87,168,120,0)}}
+
+/* ── hero ── */
+.hero{padding:20px 0 4px; scroll-margin-top:78px}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.eyebrow i{display:inline-block;width:16px;height:1px;background:var(--line);font-style:normal}
+h1{font-size:26px;line-height:1.24;margin:8px 0 6px;font-weight:850;letter-spacing:-0.045em}
+h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DFC0 62%, #F6DFC0 92%, transparent 92%)}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink2);
+  background:rgba(255,253,248,.9); border:1px solid var(--line); padding:5px 10px;border-radius:999px;
+}
+.pill b{font-weight:850;color:var(--ink)}
+
+/* ── map ── */
+.mapcard{
+  margin-top:16px; padding:10px; border-radius:30px; position:relative;
+  background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,248,238,.75));
+  border:1px solid rgba(214,190,157,.55);
+  box-shadow:var(--shadow);
+}
+.mapwrap{position:relative; border-radius:22px; overflow:hidden; background:#F7EEDF}
+.mapwrap img{display:block;width:100%;height:auto;transform:scale(1.005)}
+.mapwrap::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:22px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45), inset 0 -40px 60px -40px rgba(120,85,50,.35);
+}
+.marker{
+  position:absolute; transform:translate(-50%,-50%); z-index:3;
+  width:clamp(28px,7.6vw,38px); height:clamp(28px,7.6vw,38px); border-radius:50%;
+  display:grid; place-items:center; font-size:clamp(13px,3.7vw,18px);
+  background:rgba(255,253,248,.94); border:2px solid #fff;
+  box-shadow:0 6px 14px -6px rgba(80,54,30,.55), 0 0 0 1px rgba(120,90,60,.12);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
+}
+.marker:hover{transform:translate(-50%,-50%) scale(1.1)}
+.marker.on{transform:translate(-50%,-50%) scale(1.16); box-shadow:0 10px 18px -6px rgba(80,54,30,.6), 0 0 0 3px rgba(255,255,255,.85)}
+.marker .ring{position:absolute; inset:-6px; border-radius:50%; border:2px solid currentColor; opacity:.0; animation:ring 2.8s infinite}
+.marker.urgent .ring{opacity:.55}
+@keyframes ring{0%{transform:scale(.82);opacity:.5}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.mapglow{position:absolute; inset:auto 0 0 0; height:38%; pointer-events:none;
+  background:linear-gradient(180deg, rgba(251,245,233,0), rgba(251,245,233,.55));}
+.hint{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11.5px;color:var(--muted);font-weight:650;margin:11px 0 2px}
+
+/* ── badges ── */
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.badge{
+  display:flex;align-items:center;gap:9px;text-align:left;padding:11px 12px;border-radius:16px;
+  background:rgba(255,253,248,.9); border:1px solid var(--line);
+  box-shadow:0 8px 18px -18px rgba(90,64,40,.8);
+  transition:transform .18s, background .18s, border-color .18s, box-shadow .18s;
+  position:relative; overflow:hidden;
+}
+.badge::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--lilac));opacity:.85}
+.badge:active{transform:scale(.975)}
+.badge .ico{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--cb,#F3EAF9)}
+.badge .txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.badge .nm{font-size:12.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge .st{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge.on{background:#fff;border-color:var(--c,var(--lilac));box-shadow:0 12px 22px -16px var(--c,var(--lilac))}
+
+/* ── panel ── */
+#panel{padding-top:18px; scroll-margin-top:74px}
+.sheet{
+  border-radius:var(--r); border:1px solid rgba(214,190,157,.55);
+  background:linear-gradient(175deg, rgba(255,255,255,.96), rgba(255,251,243,.9));
+  box-shadow:var(--shadow); overflow:hidden;
+  animation:rise .42s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sheet-top{padding:16px 16px 14px; display:flex; align-items:flex-start; gap:11px; border-bottom:1px dashed rgba(214,190,157,.7);
+  background:linear-gradient(135deg, var(--tint,#F7EFFB) 0%, rgba(255,255,255,0) 88%);}
+.sheet-top .ic{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:#fff;box-shadow:0 8px 16px -12px rgba(90,64,40,.9), inset 0 0 0 1px rgba(255,255,255,.9)}
+.sheet-top .tt{min-width:0}
+.sheet-top .kicker{font-size:10px;font-weight:850;letter-spacing:.09em;color:var(--c);text-transform:uppercase}
+.sheet-top h2{margin:2px 0 1px;font-size:17px;font-weight:850;letter-spacing:-0.03em}
+.sheet-top .role{font-size:11.5px;color:var(--muted);font-weight:700}
+.xbtn{margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted);
+  background:rgba(255,255,255,.7);border:1px solid var(--line);font-size:14px;line-height:1}
+.summary{margin:14px 16px 0;padding:12px 13px;border-radius:14px;font-size:13px;line-height:1.62;font-weight:650;color:var(--ink2);
+  background:var(--tint,#F7EFFB);border-left:3px solid var(--c)}
+.summary b{color:var(--ink);font-weight:850}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px 0}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:13px;padding:9px 8px;text-align:center}
+.stat .v{font-size:14.5px;font-weight:850;letter-spacing:-0.03em;color:var(--ink);line-height:1.2}
+.stat .k{font-size:10px;font-weight:750;color:var(--muted);margin-top:2px}
+.tasks{list-style:none;margin:14px 0 0;padding:0 16px}
+.tasks li{padding:13px 0;border-top:1px dashed rgba(214,190,157,.7);display:flex;gap:10px}
+.tasks li:first-child{border-top:0}
+.dot{margin-top:5px;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--c)}
+.tasks .body{min-width:0;flex:1}
+.tasks .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.tag{font-size:10px;font-weight:850;padding:3px 7px;border-radius:6px;letter-spacing:-0.01em}
+.t-urgent{background:#FDECEA;color:#C2543F}
+.t-soon{background:#FDF2DE;color:#A9792A}
+.t-normal{background:#EDF4EE;color:#4C7B5C}
+.tasks h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.42}
+.tasks p{margin:4px 0 0;font-size:12.3px;line-height:1.66;color:var(--ink2);font-weight:550}
+.tasks p em{font-style:normal;background:#FBF0D8;border-radius:4px;padding:0 3px;font-weight:750}
+.lnk{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--c);
+  text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--c) 40%, transparent);padding-bottom:1px}
+.wins{margin:14px 16px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.7)}
+.wins .wr{display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:12.2px;font-weight:700;color:var(--ink2);
+  border-top:1px dashed rgba(214,190,157,.65)}
+.wins .wr:first-child{border-top:0;background:rgba(255,247,235,.7);font-size:11px;font-weight:850;color:var(--muted);letter-spacing:.02em}
+.wins .wr .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750}
+.wins .wr .p{font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+.wins .wr .d{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.sheet-foot{padding:14px 16px calc(16px + env(safe-area-inset-bottom)/3);font-size:11px;color:var(--muted);font-weight:650;
+  display:flex;align-items:center;gap:6px}
+.timeline{list-style:none;margin:14px 0 0;padding:0 16px}
+.timeline li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;position:relative}
+.timeline li .dt{font-size:11.5px;font-weight:850;color:var(--c);line-height:1.5;letter-spacing:-0.02em}
+.timeline li .dt small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.timeline li .ev{font-size:12.4px;line-height:1.66;color:var(--ink2);font-weight:600;border-left:2px solid rgba(214,190,157,.6);padding-left:10px}
+.timeline li.today .ev{border-left-color:var(--c)}
+.timeline li .ev b{color:var(--ink);font-weight:850}
+.timeline li .ev span{display:block;font-weight:550;color:var(--muted);font-size:11.5px}
+
+/* ── chat ── */
+.sec{padding:30px 0 0; scroll-margin-top:78px}
+.sechead{display:flex;align-items:flex-end;gap:9px;margin-bottom:11px}
+.sechead h2{margin:0;font-size:18px;font-weight:850;letter-spacing:-0.035em}
+.sechead .n{font-size:11px;font-weight:800;color:var(--muted);margin-left:auto;white-space:nowrap}
+.chatcard{border-radius:var(--r);border:1px solid rgba(214,190,157,.55);overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(180deg,#FFFDF9,#FBF5EA)}
+.chatbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(214,190,157,.45);
+  background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,250,242,.7))}
+.chatbar .avs{display:flex}
+.chatbar .avs span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;margin-left:-6px;
+  border:2px solid #FFFDF8;background:#fff;box-shadow:0 2px 4px rgba(120,90,60,.12)}
+.chatbar .avs span:first-child{margin-left:0}
+.chatbar b{font-size:12.5px;font-weight:850;letter-spacing:-0.02em}
+.chatbar .live{margin-left:auto;font-size:10px;font-weight:850;color:#3F7A5C;background:rgba(224,241,229,.85);
+  border:1px solid rgba(120,175,140,.35);padding:3px 7px;border-radius:999px}
+.chatbody{padding:14px 12px 6px;background:
+  radial-gradient(circle at 20% 10%, rgba(255,255,255,.85), transparent 55%),
+  linear-gradient(180deg,#FBF6EC,#F8F0E3)}
+.datechip{display:flex;justify-content:center;margin:2px 0 14px}
+.datechip span{font-size:10.5px;font-weight:800;color:#8A7864;background:rgba(255,255,255,.8);border:1px solid var(--line);
+  padding:4px 11px;border-radius:999px;letter-spacing:-0.01em}
+.msg{display:flex;gap:8px;margin-bottom:13px;animation:rise .4s both}
+.msg .pf{width:32px;height:32px;flex:0 0 32px;border-radius:12px;display:grid;place-items:center;font-size:15px;
+  box-shadow:0 4px 10px -8px rgba(90,64,40,.9), inset 0 0 0 1px rgba(255,255,255,.6)}
+.msg .col{min-width:0;max-width:calc(100% - 44px)}
+.msg .who{font-size:10.5px;font-weight:800;color:var(--ink2);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.msg .who i{font-style:normal;font-size:9.5px;font-weight:750;color:#fff;background:var(--mc);padding:1px 5px;border-radius:4px;letter-spacing:-0.01em}
+.bubble{position:relative;display:inline-block;padding:9px 12px;border-radius:4px 14px 14px 14px;
+  background:#fff;border:1px solid rgba(222,203,176,.75);font-size:12.6px;line-height:1.62;font-weight:600;color:#4E3D2E;
+  box-shadow:0 4px 10px -10px rgba(90,64,40,.6);word-break:keep-all}
+.bubble b{font-weight:850}
+.bubble.hl{background:linear-gradient(160deg,#F6EFFD,#FBF1E6);border-color:rgba(169,139,214,.45)}
+.meta{font-size:9.5px;color:#A08F7B;font-weight:700;margin-top:4px}
+.typing{display:inline-flex;gap:3px;align-items:center;padding:10px 12px;background:#fff;border:1px solid rgba(222,203,176,.75);border-radius:4px 14px 14px 14px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#CBB79A;animation:blink 1.4s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.chatfoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom)/4);display:flex;align-items:center;gap:8px;
+  border-top:1px solid rgba(214,190,157,.4);background:rgba(255,253,248,.9)}
+.chatfoot .fake{flex:1;font-size:11.5px;color:#A79482;font-weight:700;background:rgba(255,255,255,.85);border:1px solid var(--line);
+  padding:9px 12px;border-radius:999px}
+.chatfoot .free{font-size:9.5px;font-weight:850;color:#3F7A5C;white-space:nowrap}
+
+/* ── links ── */
+.links{display:grid;gap:9px}
+.linkrow{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;text-decoration:none;
+  background:rgba(255,253,248,.92);border:1px solid var(--line);box-shadow:0 10px 22px -22px rgba(90,64,40,.9);
+  transition:transform .16s, box-shadow .16s}
+.linkrow:active{transform:scale(.985)}
+.linkrow .li{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#F7EFE3}
+.linkrow .lt{min-width:0;flex:1}
+.linkrow .lt b{display:block;font-size:13px;font-weight:800;letter-spacing:-0.02em}
+.linkrow .lt span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linkrow .go{color:#B9A48C;font-size:15px;font-weight:700}
+
+.tip{margin-top:16px;display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(135deg,#FFF8EC,#F7F0FA);border:1px dashed rgba(190,162,128,.6);font-size:11.5px;line-height:1.6;
+  color:var(--ink2);font-weight:600}
+.tip b{font-weight:850;color:var(--ink)}
+.foot{padding:22px 0 6px;text-align:center;font-size:10.5px;color:#A8967F;font-weight:650;line-height:1.7}
+
+/* ── tabbar ── */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;gap:2px;padding:5px;border-radius:999px;
+  background:rgba(255,252,246,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(206,181,148,.55);box-shadow:0 14px 34px -18px rgba(84,58,32,.65), 0 2px 8px -6px rgba(84,58,32,.3);
+}
+.tabbar button{display:flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;font-size:11.5px;font-weight:800;color:#8E7C68;transition:background .18s,color .18s}
+.tabbar button.on{background:#4A382A;color:#FFF9EF}
+.tabbar .e{font-size:12px}
+
+/* ── responsive ── */
+@media (min-width:620px){
+  .badges{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:32px}
+  .wrap{padding:0 24px}
+  .mapcard{padding:12px}
+  .summary,.stats,.tasks,.wins,.timeline{max-width:none}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet-top{padding:20px 22px 16px}
+  .summary{margin:16px 22px 0}
+  .stats{margin:14px 22px 0}
+  .tasks{padding:0 22px}
+  .wins{margin:16px 22px 0}
+  .timeline{padding:0 22px}
+  .sheet-foot{padding:16px 22px 18px}
+  .links{grid-template-columns:repeat(2,1fr)}
+  .chatbody{padding:18px 18px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">✨</div>
+    <div class="brand">
+      <b>은정T 비서실 오피스</b>
+      <span>2026. 11. 30 (월) · 오늘의 비서실</span>
+    </div>
+    <div class="status"><span class="pulse"></span>근무중 6명 · 유료API 0원</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══ 오피스 ═══ -->
+  <section class="hero" id="office">
+    <div class="eyebrow"><i></i>SECRETARY OFFICE · 24H</div>
+    <h1>원장님의 여섯 자리,<br><em>한 장에 다 모였어요</em></h1>
+    <div class="sub">
+      <span class="pill">🗓 <b>2026.11.30</b> 월요일</span>
+      <span class="pill">🧑‍💼 근무중 <b>6명</b></span>
+      <span class="pill">💸 유료 API <b>0원</b></span>
+    </div>
+
+    <div class="mapcard">
+      <div class="mapwrap" id="mapwrap">
+        <img src="office-map.png" alt="은정T 비서실 3D 아이소메트릭 오피스 지도" width="1254" height="1254">
+        <div class="mapglow"></div>
+        <!-- markers injected -->
+      </div>
+      <div class="hint">👆 지도 위 파트를 탭하면 오늘 브리핑이 열려요</div>
+    </div>
+
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <!-- ═══ 패널 ═══ -->
+  <section id="panel" aria-live="polite"></section>
+
+  <!-- ═══ 단톡방 ═══ -->
+  <section class="sec" id="chat">
+    <div class="sechead">
+      <h2>💬 AI 비서실 단톡방</h2>
+      <span class="n">오늘 보고 6건</span>
+    </div>
+    <div class="chatcard">
+      <div class="chatbar">
+        <div class="avs">
+          <span style="background:#F3E8FB">🟣</span>
+          <span style="background:#E7F1E9">🎓</span>
+          <span style="background:#FBEDE7">🎁</span>
+          <span style="background:#E8F1F8">📈</span>
+          <span style="background:#FBF1E2">📅</span>
+        </div>
+        <b>은정T 비서실</b>
+        <span class="live">● LIVE</span>
+      </div>
+      <div class="chatbody" id="chatbody"></div>
+      <div class="chatfoot">
+        <span class="fake">대장에게 바로 물어보기…</span>
+        <span class="free">💸 무료</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 링크 ═══ -->
+  <section class="sec" id="links">
+    <div class="sechead">
+      <h2>🔗 바로 가는 문</h2>
+      <span class="n">확인된 링크만</span>
+    </div>
+    <div class="links">
+      <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin/" target="_blank" rel="noopener">
+        <span class="li">🏫</span>
+        <span class="lt"><b>천진영수학원 홈페이지</b><span>모던 3D 홈페이지 · 무료 학습 진단</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/" target="_blank" rel="noopener">
+        <span class="li">📚</span>
+        <span class="lt"><b>교육웹툰 40편 웹앱</b><span>제목·본문·해시태그 원클릭 복사</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="linkrow" href="https://map.naver.com/p/entry/place/1159634736" target="_blank" rel="noopener">
+        <span class="li">📍</span>
+        <span class="lt"><b>네이버 플레이스</b><span>사진 18장 · 소식 · 원비 안내</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="linkrow" href="https://github.com/chriatmaspig-blip/eunjeong-tools" target="_blank" rel="noopener">
+        <span class="li">🗂</span>
+        <span class="lt"><b>작업 저장소</b><span>eunjeong-tools · 웹앱 보관함</span></span>
+        <span class="go">›</span>
+      </a>
+    </div>
+
+    <div class="tip">
+      <span style="font-size:16px;line-height:1.2">📲</span>
+      <div><b>홈 화면에 추가하면 앱처럼!</b> 사파리에서 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 주소창 없이 열려요. 로그인·결제·API 키 전혀 필요 없어요.</div>
+    </div>
+  </section>
+
+  <div class="foot">
+    은정T 비서실 오피스 · 2026.11.30 00:10 기준<br>
+    데이터: 학원·체험단·당첨 달력·보유 종목 기록 / 외부 유료 API 0원
+  </div>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-go="office" class="on"><span class="e">🏢</span>오피스</button>
+  <button data-go="chat"><span class="e">💬</span>단톡방</button>
+  <button data-go="links"><span class="e">🔗</span>링크</button>
+</nav>
+
+<script>
+const PARTS = [
+  {
+    id:'command', emoji:'🟣', name:'지휘 데스크', role:'20억 대장 · 판단과 결재',
+    c:'#A98BD6', tint:'#F6EFFC',
+    x:46, y:21, urgent:true,
+    badge:'급한 결정 3',
+    kicker:'PART 01 · 오늘의 결재',
+    summary:'오늘은 <b>돈 나가는 문 3개를 닫는 날</b>이에요. 당근 광고 종료 · 임대차 통보 시한 · 12/1 노란우산 300만. 나머지 실행은 제가 다 돌려놨어요.',
+    stats:[['4건','이번 주 당첨'],['216,000원','당첨 금액'],['3개','원장님 결정']],
+    tasks:[
+      {tag:'오늘 23:59', tone:'urgent', h:'당근 디스플레이 광고 — 연장할까요?',
+       p:'11/27 00:00~11/30 23:59 예약분이 오늘 밤 끝나요. 무료캐시 <em>13,000원</em>은 12/1 소멸, 광고 잔액 11,153원(11/27 확인). 사장님 캐시백 5,250원은 11/29 수령 완료.'},
+      {tag:'오늘~내일', tone:'urgent', h:'3층 36평 임대차 만기 통보 시한',
+       p:'2027-01-01 만기예요. 무권리 양도로 넘길지, 철거·원상복구하고 나올지 정하시면 <em>통보 문안</em>은 제가 바로 써드려요.'},
+      {tag:'12/01 09:30', tone:'soon', h:'노란우산공제 300만 원 추가납입',
+       p:'12월분 정기부금 5만 원 먼저 선납 후 300만 원 추가납입이에요. 노란우산 앱 또는 1666-9988. 알림 이미 등록돼 있어요.'},
+      {tag:'오늘', tone:'normal', h:'알바 지원처 3곳 중 고르기',
+       p:'성심당본점 10,800원 · 버거킹 대전가오점 10,320원 · 아이센스PC방 — 모두 <em>오늘 11/30 마감</em>. 고르시면 지원 문자 바로 써드릴게요.'}
+    ]
+  },
+  {
+    id:'academy', emoji:'🎓', name:'천진영수학원', role:'학원실장 · 모집과 채널',
+    c:'#6E9E7E', tint:'#EDF4EE',
+    x:19, y:26, urgent:true,
+    badge:'오늘 밤 광고 종료',
+    kicker:'PART 02 · 학원',
+    summary:'원생 9명 · 중3 둘 졸업 대비가 급해요. 오늘은 <b>당근 광고 종료</b>, 내일은 <b>플레이스 수정</b>이 열려요.',
+    stats:[['9명','현재 원생'],['40편','교육 웹툰'],['12/1','플레이스 수정']],
+    tasks:[
+      {tag:'12/01', tone:'soon', h:'네이버 플레이스 오타·업종 정리',
+       p:'상세소개 "제2동3322호" → <em>"제2동 13322호"</em> 교정, 업종은 "영어교육-일반" 저장 확인. 기본정보 주 5회 제한이 풀리는 12/1 이후에 가능해요.'},
+      {tag:'오늘 23:59', tone:'urgent', h:'당근 광고 종료 · 잔액·캐시백',
+       p:'11/27~11/30 광고가 오늘 밤 종료돼요. 무료캐시 13,000원은 12/1 소멸, 남은 잔액 11,153원. 캐시백 5,250원은 받았어요.'},
+      {tag:'오늘~내일', tone:'urgent', h:'임대차 만기 통보 결정',
+       p:'통보 시한이 11/30~12/1이에요. 정해지면 내용증명 문안까지 준비합니다.'},
+      {tag:'상시', tone:'normal', h:'블로그 · 클립 · 웹툰 40편',
+       p:'학원 블로그는 매일 14:30 업로드 알림(자동 임시저장은 하지 않아요). 클립 챌린지는 오늘 10:35 알림. 웹툰 40편은 웹앱에서 복사·저장.',
+       link:{href:'https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/', t:'교육웹툰 40편 웹앱 열기'}}
+    ]
+  },
+  {
+    id:'gifts', emoji:'🎁', name:'체험단 · 당첨', role:'체험단헌터 · 신청과 발표',
+    c:'#E0937B', tint:'#FBEDE7',
+    x:81, y:31, urgent:false,
+    badge:'당첨 4건 · 21.6만',
+    kicker:'PART 03 · 체험단',
+    summary:'3일 만에 <b>4건 · 216,000원</b> 당첨! 오늘 간장게장이 당일 생산으로 나가요. 누적 신청은 <b>61건</b>이에요.',
+    stats:[['4건','당첨'],['216,000원','당첨 금액'],['61건','누적 신청']],
+    wins:[
+      ['브레인시그널 60캡슐','107,000원','인스타 릴스'],
+      ['오롯이담은생강 시트러스','14,000원','7일 내 후기'],
+      ['라라코스트 가오점','35,000원','12/3 방문'],
+      ['백령도식 알배기 간장게장 2마리','60,000원','오늘 발송']
+    ],
+    tasks:[
+      {tag:'오늘', tone:'urgent', h:'간장게장 2마리 — 오늘 당일 생산 발송',
+       p:'60,000원 당첨. 화~수 도착 예정이에요. 도착하면 사진 찍어 주세요. 블로그 첫 줄 필수 문구와 키워드(간장게장·알배기게장·꽃게장·양념게장)는 정리해뒀어요.'},
+      {tag:'12/3 19:30', tone:'soon', h:'라라코스트 가오점 방문',
+       p:'35,000원 상당. 방문 후 <em>12/14 23시까지</em> 리뷰 등록. 12/3 19:30 알림 등록돼 있어요.'},
+      {tag:'진행 중', tone:'normal', h:'브레인시그널 릴스 · 오롯이담은생강',
+       p:'브레인시그널은 릴스 1건 — 촬영리스트 6~7컷 전달 완료. 오롯이생강은 수령 후 7일 내 피드/릴스, 해시태그 2개 필수.'},
+      {tag:'12/1~12/8', tone:'normal', h:'발표 일정 도착',
+       p:'12/1 아이레시피 → 12/2 → 12/3 → 12/4 참가격·교통안전TV → 12/6 → 12/7 정원쌈밥·페노비스·달항아리·아르베라. 매일 11:00에 자동 확인해 먼저 알려드려요.'}
+    ]
+  },
+  {
+    id:'stocks', emoji:'📈', name:'주식 · 코인', role:'투자팀장 · 보유 종목',
+    c:'#7FA6C6', tint:'#E9F1F8',
+    x:17, y:55, urgent:false,
+    badge:'BTQ -84%',
+    kicker:'PART 04 · 투자',
+    summary:'매일 <b>08:00</b> 야간선물·국장 브리핑. BTQ는 <b>$1 미달 상장 유지 리스크</b> 구간이에요.',
+    stats:[['-84%','BTQ'],['3만원','퓨얼셀 평단'],['-90%','베이비도지']],
+    tasks:[
+      {tag:'매일 08:00', tone:'normal', h:'야간선물 · 국장 오전 브리핑',
+       p:'코스피200 야간선물, 미 3대 지수, 원/달러, 보유 종목 장전 흐름, 오늘 국장 예상 출발을 수치로 보고해요.'},
+      {tag:'BTQ', tone:'normal', h:'나스닥 BTQ — 5분기 매출 0',
+       p:'현금 소진, ATM 유증 여력 약 1.15억 CAD, 계속기업 불확실성 문구. 유료 계약이 공시로 찍히기 전엔 5배 상승은 어렵다고 봤어요.'},
+      {tag:'국장', tone:'normal', h:'삼성전기 · SK스퀘어 · 두산퓨얼셀',
+       p:'두산퓨얼셀 평단 3만 원 — 내년 하반기 흑자 전환과 수주 9,323억 모멘텀, 시간이 필요한 종목이에요.'},
+      {tag:'코인', tone:'normal', h:'바이낸스 베이비도지 -90%',
+       p:'본전 복구보다 반등 시 손실 축소·정리 관점. 추가 물타기는 권하지 않았어요.'}
+    ]
+  },
+  {
+    id:'schedule', emoji:'📅', name:'이번 주 마감', role:'일정매니저 · 마감과 약속',
+    c:'#D9A057', tint:'#FBF1E2',
+    x:85, y:57, urgent:true,
+    badge:'오늘 마감 5건',
+    kicker:'PART 05 · 일정',
+    summary:'오늘 마감이 <b>5건</b>, 내일이 <b>3건</b>이에요. 놓치면 돈이 새는 것부터 위에 뒀어요.',
+    timeline:[
+      {d:'11/30', w:'월 · 오늘', today:true, ev:'<b>알바 3곳 마감</b> · 성심당 10,800원 / 버거킹 가오점 10,320원 / 아이센스PC방', s:'고르시면 지원 문자 · 클립 챌린지 10:35 · 간장게장 발송 · 당근 광고 23:59 종료 · 임대차 통보 기한'},
+      {d:'12/01', w:'화', ev:'<b>노란우산 300만 추가납입 09:30</b> · 플레이스 오타·업종 수정', s:'무료캐시 13,000원 소멸 · 아이레시피 발표'},
+      {d:'12/03', w:'목', ev:'<b>라라코스트 가오점 19:30</b>', s:'35,000원 체험 · 리뷰는 12/14 23시까지'},
+      {d:'12/04', w:'금', ev:'참가격 · 교통안전TV 발표 14:04', s:'11:00 루틴에서 자동 확인'},
+      {d:'12/06', w:'일', ev:'유성구의회 성심당 초성퀴즈 마감', s:'정답 2번 · 성심당 교환권 60명'},
+      {d:'12/07', w:'월', ev:'아르베라 발표 14:05 · 정원쌈밥·페노비스·달항아리 발표', s:''},
+      {d:'12/14', w:'월', ev:'라라코스트 리뷰 마감 23시', s:''},
+      {d:'12/31', w:'목', ev:'충남여중 종업식 · 겨울방학 시작', s:'대성중은 2027-01-08 · 임대차 만기 2027-01-01'}
+    ]
+  },
+  {
+    id:'cats', emoji:'🐱', name:'고양이 라운지', role:'인삼이 · 구십이 · 대경이',
+    c:'#C3936A', tint:'#F8EFE5',
+    x:47, y:75, urgent:false,
+    badge:'3마리 · 응원 대기',
+    kicker:'PART 06 · 라운지',
+    summary:'오늘의 응원 — <b>“원장님, 벌써 21만 6천 원어치 당첨됐어요. 남은 건 결정 3개뿐이에요.”</b>',
+    stats:[['🐈','인삼이'],['🐈‍⬛','구십이'],['🐈','대경이']],
+    tasks:[
+      {tag:'간식', tone:'normal', h:'인삼이 (갈색 막내)', p:'제일 먼저 밥그릇 앞에 앉아 있어요. 오늘도 잘 먹었습니다.'},
+      {tag:'낮잠', tone:'normal', h:'구십이 (회색)', p:'둥근 방석을 독점 중. 카메라 들면 눈만 뜨고 안 일어나요.'},
+      {tag:'순찰', tone:'normal', h:'대경이 (주황)', p:'오피스 순찰 담당. 책상 위 서류는 원래 그 자리였다고 주장합니다.'}
+    ]
+  }
+];
+
+const CHAT = [
+  {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', emoji:'📅', t:'00:02',
+   msg:'오늘 마감 <b>5건</b> 정리해서 올렸어요. 당근광고 23:59, 알바 3곳 11/30, 간장게장 발송, 임대차 통보 기한이에요.'},
+  {who:'학원실장', role:'학원', c:'#6E9E7E', bg:'#E7F1E9', emoji:'🎓', t:'00:03',
+   msg:'플레이스 상세소개 <b>제2동3322호</b> 오타는 12/1 수정 횟수가 돌아오면 바로 잡을게요. 업종도 영어교육-일반으로 확인할게요.'},
+  {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', emoji:'🎁', t:'00:03',
+   msg:'간장게장 <b>오늘 당일 생산 발송</b>이에요! 도착하면 사진만 찍어 주세요. 블로그 첫 줄·키워드는 제가 준비해뒀어요. 12/1 아이레시피 발표도 예약.'},
+  {who:'투자팀장', role:'투자', c:'#7FA6C6', bg:'#E8F1F8', emoji:'📈', t:'00:04',
+   msg:'08:00 브리핑 준비 완료. BTQ는 <b>$1 미달</b> 구간이라 신규 매수는 말렸고, 두산퓨얼셀은 내년 하반기 흑자 전환 관점으로 봅니다.'},
+  {who:'20억', role:'대장', c:'#A98BD6', bg:'#F3E8FB', emoji:'🟣', t:'00:05', hl:true,
+   msg:'원장님, 오늘 결정은 <b>3개</b>만 하시면 돼요. ① 당근 광고 연장? ② 임대차 통보? ③ 노란우산 300만? 나머지 61건 신청·발표 확인은 제가 다 돌립니다.'},
+  {who:'인삼이', role:'고양이', c:'#C3936A', bg:'#F8EFE5', emoji:'🐱', t:'00:05',
+   msg:'야옹. (원장님 오늘도 화이팅)'}
+];
+
+/* ── render ── */
+const wrap = document.getElementById('mapwrap');
+const badgesEl = document.getElementById('badges');
+const panelEl = document.getElementById('panel');
+
+PARTS.forEach(p=>{
+  const m = document.createElement('button');
+  m.className = 'marker' + (p.urgent?' urgent':'');
+  m.style.left = p.x+'%'; m.style.top = p.y+'%';
+  m.style.color = p.c;
+  m.dataset.part = p.id;
+  m.setAttribute('aria-label', p.name);
+  m.innerHTML = `<span class="ring"></span><span style="position:relative">${p.emoji}</span>`;
+  m.addEventListener('click', ()=>select(p.id, true));
+  wrap.appendChild(m);
+
+  const b = document.createElement('button');
+  b.className = 'badge'; b.dataset.part = p.id;
+  b.style.setProperty('--c', p.c);
+  b.style.setProperty('--cb', p.tint);
+  b.innerHTML = `<span class="ico">${p.emoji}</span><span class="txt"><span class="nm">${p.name}</span><span class="st">${p.badge}</span></span>`;
+  b.addEventListener('click', ()=>select(p.id, true));
+  badgesEl.appendChild(b);
+});
+
+function toneClass(t){return t==='urgent'?'t-urgent':t==='soon'?'t-soon':'t-normal'}
+
+function renderSheet(p){
+  const stats = p.stats ? `<div class="stats">${p.stats.map(s=>`<div class="stat"><div class="v">${s[0]}</div><div class="k">${s[1]}</div></div>`).join('')}</div>` : '';
+  const wins = p.wins ? `<div class="wins">
+      <div class="wr"><span class="n">당첨 내역</span><span class="p" style="font-size:11px">금액</span><span class="d">조건</span></div>
+      ${p.wins.map(w=>`<div class="wr"><span class="n">${w[0]}</span><span class="p">${w[1]}</span><span class="d">${w[2]}</span></div>`).join('')}
+    </div>` : '';
+  const tasks = p.tasks ? `<ul class="tasks">${p.tasks.map(t=>`
+      <li>
+        <span class="dot" style="background:${t.tone==='urgent'?'#D9705A':t.tone==='soon'?'#D9A057':p.c}"></span>
+        <div class="body">
+          <div class="row"><span class="tag ${toneClass(t.tone)}">${t.tag}</span></div>
+          <h3>${t.h}</h3>
+          <p>${t.p}</p>
+          ${t.link?`<a class="lnk" href="${t.link.href}" target="_blank" rel="noopener">${t.link.t} ↗</a>`:''}
+        </div>
+      </li>`).join('')}</ul>` : '';
+  const timeline = p.timeline ? `<ul class="timeline">${p.timeline.map(x=>`
+      <li class="${x.today?'today':''}">
+        <div class="dt">${x.d}<small>${x.w}</small></div>
+        <div class="ev">${x.ev}${x.s?`<span>${x.s}</span>`:''}</div>
+      </li>`).join('')}</ul>` : '';
+
+  return `<article class="sheet" style="--c:${p.c};--tint:${p.tint}">
+    <div class="sheet-top">
+      <div class="ic">${p.emoji}</div>
+      <div class="tt">
+        <div class="kicker">${p.kicker}</div>
+        <h2>${p.name}</h2>
+        <div class="role">${p.role}</div>
+      </div>
+      <button class="xbtn" aria-label="닫기" onclick="closePanel()">✕</button>
+    </div>
+    <div class="summary">${p.summary}</div>
+    ${stats}${wins}${tasks}${timeline}
+    <div class="sheet-foot"><span>🤖</span> 이 보고는 원장님 기록에서 자동으로 다시 그려져요 · 무료</div>
+  </article>`;
+}
+
+function select(id, scroll){
+  const p = PARTS.find(x=>x.id===id);
+  if(!p) return;
+  document.querySelectorAll('.badge').forEach(b=>b.classList.toggle('on', b.dataset.part===id));
+  document.querySelectorAll('.marker').forEach(m=>m.classList.toggle('on', m.dataset.part===id));
+  panelEl.innerHTML = renderSheet(p);
+  if(scroll){
+    const y = panelEl.getBoundingClientRect().top + window.scrollY - 64;
+    window.scrollTo({top:y, behavior:'smooth'});
+  }
+}
+function closePanel(){
+  panelEl.innerHTML = '';
+  document.querySelectorAll('.badge,.marker').forEach(el=>el.classList.remove('on'));
+}
+window.closePanel = closePanel;
+select('command', false);
+
+/* chat */
+document.getElementById('chatbody').innerHTML =
+  `<div class="datechip"><span>2026년 11월 30일 월요일</span></div>` +
+  CHAT.map(m=>`
+    <div class="msg">
+      <div class="pf" style="background:${m.bg}">${m.emoji}</div>
+      <div class="col">
+        <div class="who">${m.who} <i style="background:${m.c}">${m.role}</i></div>
+        <div class="bubble ${m.hl?'hl':''}">${m.msg}</div>
+        <div class="meta">${m.t}</div>
+      </div>
+    </div>`).join('') +
+  `<div class="msg"><div class="pf" style="background:#F3EEE6">🟣</div>
+     <div class="col"><div class="who">20억 <i style="background:#A98BD6">대장</i></div>
+     <div class="typing"><i></i><i></i><i></i></div></div></div>`;
+
+/* tabbar */
+const sections = ['office','chat','links'];
+document.querySelectorAll('#tabbar button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const el = document.getElementById(btn.dataset.go);
+    window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 62, behavior:'smooth'});
+    document.querySelectorAll('#tabbar button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY + 140;
+  let cur = 'office';
+  sections.forEach(s=>{ const el=document.getElementById(s); if(el && el.offsetTop <= y) cur = s; });
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.go===cur));
+},{passive:true});
+</script>
+</body>
+</html>
