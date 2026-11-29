@@ -137,19 +137,6 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 /* ── panel ── */
 .layout{display:block}
 .panelcol{padding-top:18px; scroll-margin-top:74px}
-@media (min-width:900px){
-  .wrap{max-width:1060px}
-  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:18px}
-  .mapcol .mapcard{margin-top:0}
-  .panelcol{padding-top:0;position:sticky;top:84px;max-height:calc(100vh - 176px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
-  .panelcol::-webkit-scrollbar{width:6px}
-  .panelcol::-webkit-scrollbar-thumb{background:rgba(180,155,125,.45);border-radius:99px}
-  .panelcol:empty{display:none}
-  .badges{grid-template-columns:repeat(3,1fr)}
-  h1{font-size:36px}
-  .panelcol{max-height:calc(100vh - 200px)}
-  .tabbar{left:26px;transform:none}
-}
 .sheet{
   border-radius:var(--r); border:1px solid rgba(214,190,157,.55);
   background:linear-gradient(175deg, rgba(255,255,255,.96), rgba(255,251,243,.9));
@@ -297,6 +284,19 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   .sheet-foot{padding:16px 22px 18px}
   .links{grid-template-columns:repeat(2,1fr)}
   .chatbody{padding:18px 18px 8px}
+}
+@media (min-width:900px){
+  .wrap{max-width:1060px;padding:0 24px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:18px}
+  .mapcol .mapcard{margin-top:0}
+  .panelcol{padding-top:0;position:sticky;top:84px;max-height:calc(100vh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+  .panelcol:empty{display:none}
+  .panelcol::-webkit-scrollbar{width:6px}
+  .panelcol::-webkit-scrollbar-thumb{background:rgba(180,155,125,.45);border-radius:99px}
+  .badges{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:36px}
+  .foot{font-size:11px}
+  .tabbar{left:26px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
