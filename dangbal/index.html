@@ -633,7 +633,9 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['fr-foodpolis','free','식품진흥원 영문명칭 공모전 (KFIA)','커피 5만/5천원','2026-12-28','wait',0]
   ];
 
-  var LABEL_OVERRIDE = { 'fr-foodpolis':'12/28~31' };
+  var DATE_LABEL = {
+    '2026-12-28': { md:'12/28~31', long:'12월 28일 ~ 31일 (월~목)' }
+  };
   var KEY = 'eunjeong.dangbal.v1';
 
   /* ── 상태 ── */
@@ -664,11 +666,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   function sameDay(a,b){ return dnum(a) === dnum(b); }
   function md(d){ return (d.getMonth()+1) + '/' + String(d.getDate()).padStart(2,'0'); }
   function mdLabel(iso){
-    if (LABEL_OVERRIDE[iso]) return LABEL_OVERRIDE[iso];
+    if (DATE_LABEL[iso]) return DATE_LABEL[iso].md;
     var d = parseD(iso);
     return md(d);
   }
   function longDate(iso){
+    if (DATE_LABEL[iso]) return DATE_LABEL[iso].long;
     var d = parseD(iso);
     return (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + DAY[d.getDay()] + ')';
   }
@@ -711,7 +714,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     var todayItems = items.filter(function(it){ return sameDay(parseD(it.date), t); });
     var soon = items.filter(function(it){
       var d = parseD(it.date);
-      return dnum(d) >= dnum(t) && stateOf(it) === 'wait';
+      return dnum(d) > dnum(t) && stateOf(it) === 'wait';
     }).sort(function(a,b){ return parseD(a.date) - parseD(b.date); });
     var nextDate = null, nextCount = 0;
     if (soon.length){
