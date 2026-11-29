@@ -97,6 +97,10 @@ nav.filters{
   position:sticky;top:var(--headH,0px);z-index:20;padding:12px 0 9px;margin-top:6px;
   background:linear-gradient(to bottom,var(--bg) 62%,rgba(246,243,236,.86));
 }
+nav.filters::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:26px;pointer-events:none;
+  background:linear-gradient(to left,rgba(246,243,236,.98),rgba(246,243,236,0));
+}
 .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{
@@ -205,7 +209,7 @@ details[open] summary .caret{transform:rotate(180deg)}
 #lb .savehint{color:#fff;font-size:13px;line-height:1.5;margin:0 0 10px;font-weight:600}
 #lb .savehint em{color:#E3CB92;font-style:normal}
 #lb .lb-btns{display:flex;gap:8px}
-#lb .lb-btns .btn{flex:1;min-height:46px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+#lb .lb-btns .btn{flex:1;min-height:46px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff;text-decoration:none}
 #lb .lb-btns .btn.gold{background:linear-gradient(180deg,#C9AC70,#B8964F);color:#2A210F;border-color:#B8964F}
 
 /* copy fallback sheet */
