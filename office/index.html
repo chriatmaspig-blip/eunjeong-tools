@@ -141,7 +141,10 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   .wrap{max-width:1060px}
   .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:18px}
   .mapcol .mapcard{margin-top:0}
-  .panelcol{padding-top:0;position:sticky;top:84px}
+  .panelcol{padding-top:0;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+  .panelcol::-webkit-scrollbar{width:6px}
+  .panelcol::-webkit-scrollbar-thumb{background:rgba(180,155,125,.45);border-radius:99px}
+  .panelcol:empty{display:none}
   .badges{grid-template-columns:repeat(2,1fr)}
   h1{font-size:36px}
 }
@@ -619,8 +622,11 @@ function select(id, scroll){
   document.querySelectorAll('.marker').forEach(m=>m.classList.toggle('on', m.dataset.part===id));
   panelEl.innerHTML = renderSheet(p);
   if(scroll){
-    const y = panelEl.getBoundingClientRect().top + window.scrollY - 64;
-    window.scrollTo({top:y, behavior:'smooth'});
+    panelEl.scrollTop = 0;
+    if(window.innerWidth < 900){
+      const y = panelEl.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({top:y, behavior:'smooth'});
+    }
   }
 }
 function closePanel(){
