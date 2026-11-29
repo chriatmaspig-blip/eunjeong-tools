@@ -8,7 +8,7 @@
   "theme_color": "#FBF4E7",
   "orientation": "portrait",
   "icons": [
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }

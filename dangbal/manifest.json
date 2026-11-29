@@ -1,0 +1,14 @@
+{
+  "name": "은정T 당발 트래커",
+  "short_name": "당발",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF5E9",
+  "theme_color": "#FBF4E7",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
