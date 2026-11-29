@@ -47,6 +47,27 @@ body::before{
 a{color:inherit}
 button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
 
+/* ── custom icons (no OS emoji) ── */
+svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
+svg.ic{display:block;flex:0 0 auto;overflow:visible}
+.logo svg.ic{width:20px;height:20px}
+.pill svg.ic{width:13px;height:13px;opacity:.95}
+.marker svg.ic{width:64%;height:64%}
+.badge .ico svg.ic{width:19px;height:19px}
+.sheet-top .ic svg.ic{width:23px;height:23px}
+.chatbar .avs span svg.ic{width:13px;height:13px}
+.msg .pf svg.ic{width:18px;height:18px}
+.linkrow .li svg.ic{width:19px;height:19px}
+.tabbar .e{display:inline-flex;align-items:center}
+.tabbar .e svg.ic{width:14px;height:14px}
+.sechead h2 svg.ic{width:18px;height:18px;flex:0 0 18px}
+.hint svg.ic{width:14px;height:14px;opacity:.85}
+.tip .ti svg.ic{width:18px;height:18px}
+.xbtn svg.ic{width:12px;height:12px}
+.sheet-foot svg.ic{width:14px;height:14px}
+.stat .v svg.ic{width:20px;height:20px;display:inline-block;vertical-align:-4px}
+.chatfoot .free svg.ic{width:13px;height:13px;display:inline-block;vertical-align:-2px}
+
 /* ── header ── */
 .topbar{
   position:sticky; top:0; z-index:40;
@@ -101,16 +122,18 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 }
 .marker{
   position:absolute; transform:translate(-50%,-50%); z-index:3;
-  width:clamp(28px,7.6vw,38px); height:clamp(28px,7.6vw,38px); border-radius:50%;
-  display:grid; place-items:center; font-size:clamp(13px,3.7vw,18px);
-  background:rgba(255,253,248,.94); border:2px solid #fff;
-  box-shadow:0 6px 14px -6px rgba(80,54,30,.55), 0 0 0 1px rgba(120,90,60,.12);
-  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
+  width:clamp(31px,8.4vw,45px); height:clamp(31px,8.4vw,45px); border-radius:42%;
+  display:grid; place-items:center; padding:0;
+  background:var(--mt,#FFF6E8);
+  background:color-mix(in srgb, var(--mt,#FFF6E8) 84%, #fff);
+  border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 18px -10px rgba(80,54,30,.6), 0 2px 6px -4px rgba(80,54,30,.4), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(3px) saturate(1.15); -webkit-backdrop-filter:blur(3px) saturate(1.15);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s, background .22s;
 }
-.marker:hover{transform:translate(-50%,-50%) scale(1.1)}
-.marker.on{transform:translate(-50%,-50%) scale(1.16); box-shadow:0 10px 18px -6px rgba(80,54,30,.6), 0 0 0 3px rgba(255,255,255,.85)}
-.marker{background:var(--mt,#fff)}
-.marker .ring{position:absolute; inset:-6px; border-radius:50%; border:2px solid currentColor; opacity:.0; animation:ring 2.8s infinite}
+.marker:hover{transform:translate(-50%,-50%) scale(1.09)}
+.marker.on{transform:translate(-50%,-50%) scale(1.14); background:color-mix(in srgb, var(--mt,#FFF6E8) 96%, #fff); box-shadow:0 16px 24px -12px rgba(80,54,30,.62), 0 0 0 4px rgba(255,255,255,.9)}
+.marker .ring{position:absolute; inset:-7px; border-radius:44%; border:2px solid currentColor; opacity:.0; animation:ring 2.8s infinite}
 .marker.urgent .ring{opacity:.55}
 @keyframes ring{0%{transform:scale(.82);opacity:.5}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
 .mapglow{position:absolute; inset:auto 0 0 0; height:38%; pointer-events:none;
@@ -197,7 +220,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 /* ── chat ── */
 .sec{padding:30px 0 0; scroll-margin-top:78px}
 .sechead{display:flex;align-items:flex-end;gap:9px;margin-bottom:11px}
-.sechead h2{margin:0;font-size:18px;font-weight:850;letter-spacing:-0.035em}
+.sechead h2{margin:0;font-size:18px;font-weight:850;letter-spacing:-0.035em;display:flex;align-items:center;gap:7px}
 .sechead .n{font-size:11px;font-weight:800;color:var(--muted);margin-left:auto;white-space:nowrap}
 .chatcard{border-radius:var(--r);border:1px solid rgba(214,190,157,.55);overflow:hidden;box-shadow:var(--shadow);
   background:linear-gradient(180deg,#FFFDF9,#FBF5EA)}
@@ -304,9 +327,213 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 </head>
 <body>
 
+<svg class="sprite" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="gLilac" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#D4BDEF"/><stop offset="1" stop-color="#A98BD6"/></linearGradient>
+  <linearGradient id="gSage" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#B6CEBB"/><stop offset="1" stop-color="#6E9E7E"/></linearGradient>
+  <linearGradient id="gRose" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#F8C8B4"/><stop offset="1" stop-color="#E0937B"/></linearGradient>
+  <linearGradient id="gSky" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#BFD6E9"/><stop offset="1" stop-color="#7FA6C6"/></linearGradient>
+  <linearGradient id="gAmber" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#F5D7A8"/><stop offset="1" stop-color="#D9A057"/></linearGradient>
+  <linearGradient id="gCaramel" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#E4C09E"/><stop offset="1" stop-color="#C3936A"/></linearGradient>
+  <linearGradient id="gCream" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#F3E4CB"/></linearGradient>
+  <linearGradient id="gWhite" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAF1E3"/></linearGradient>
+  <linearGradient id="gGray" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#DAD6CF"/><stop offset="1" stop-color="#A9A49C"/></linearGradient>
+  <linearGradient id="gOrange" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#F9CD9D"/><stop offset="1" stop-color="#E39A55"/></linearGradient>
+</defs>
+
+<symbol id="ic-sparkle" viewBox="0 0 24 24">
+  <path d="M10.6 2.2c.62 4.3 2.4 6.08 6.7 6.7-4.3.62-6.08 2.4-6.7 6.7-.62-4.3-2.4-6.08-6.7-6.7 4.3-.62 6.08-2.4 6.7-6.7Z" fill="url(#gAmber)"/>
+  <path d="M18.5 13.4c.3 2.1 1.15 2.95 3.25 3.25-2.1.3-2.95 1.15-3.25 3.25-.3-2.1-1.15-2.95-3.25-3.25 2.1-.3 2.95-1.15 3.25-3.25Z" fill="#B79AE0"/>
+  <circle cx="10.4" cy="7.5" r="1.05" fill="#fff" opacity=".5"/>
+</symbol>
+
+<symbol id="ic-face" viewBox="0 0 24 24">
+  <circle cx="12" cy="12.6" r="9.1" fill="url(#gLilac)"/>
+  <ellipse cx="8.7" cy="10.1" rx="2.7" ry="1.7" fill="#fff" opacity=".26" transform="rotate(-24 8.7 10.1)"/>
+  <ellipse cx="9.5" cy="11.9" rx="1.02" ry="1.32" fill="#453425"/>
+  <ellipse cx="14.5" cy="11.9" rx="1.02" ry="1.32" fill="#453425"/>
+  <circle cx="7.4" cy="14.5" r="1.4" fill="#E0937B" opacity=".42"/>
+  <circle cx="16.6" cy="14.5" r="1.4" fill="#E0937B" opacity=".42"/>
+  <path d="M10.4 15.3c.55.8 1.25 1.15 1.6 1.15s1.05-.35 1.6-1.15" fill="none" stroke="#453425" stroke-width="1.25" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="ic-mortarboard" viewBox="0 0 24 24">
+  <path d="M2.4 8.4 12 4.1l9.6 4.3-9.6 4.3-9.6-4.3Z" fill="url(#gSage)"/>
+  <path d="M5.6 10.6v3.9c0 1.9 2.9 3.2 6.4 3.2s6.4-1.3 6.4-3.2v-3.9L12 13.5l-6.4-2.9Z" fill="#8FB49A"/>
+  <path d="M19.3 9.4v4.9" stroke="#D9A057" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="19.3" cy="15" r="1.15" fill="#D9A057"/>
+  <path d="M4.6 8.4 12 5.1l7.4 3.3" fill="none" stroke="#fff" stroke-width="1" opacity=".45" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="ic-gift" viewBox="0 0 24 24">
+  <ellipse cx="9.1" cy="5.9" rx="2.9" ry="1.9" fill="#FBE0D0" transform="rotate(-16 9.1 5.9)"/>
+  <ellipse cx="14.9" cy="5.9" rx="2.9" ry="1.9" fill="#FBE0D0" transform="rotate(16 14.9 5.9)"/>
+  <rect x="3.4" y="7.4" width="17.2" height="4.2" rx="1.5" fill="#F2B49D"/>
+  <rect x="4.6" y="10.6" width="14.8" height="9.6" rx="2" fill="url(#gRose)"/>
+  <rect x="10.5" y="7.4" width="3" height="12.8" rx=".6" fill="#FFF4E6"/>
+  <rect x="10.5" y="7.4" width="1" height="12.8" rx=".5" fill="#fff" opacity=".55"/>
+  <circle cx="12" cy="6.6" r="1.3" fill="#FFF4E6"/>
+</symbol>
+
+<symbol id="ic-chart" viewBox="0 0 24 24">
+  <rect x="2.8" y="13.8" width="4.2" height="6.9" rx="1.5" fill="#BFD6E9"/>
+  <rect x="9.2" y="10" width="4.2" height="10.7" rx="1.5" fill="#9FC0DA"/>
+  <rect x="15.6" y="6.2" width="4.2" height="14.5" rx="1.5" fill="url(#gSky)"/>
+  <path d="M3 9.4c2.9-.2 5.5-1.7 7.4-3.9C11.9 3.8 13.6 2.9 15.5 2.8" fill="none" stroke="#6E9E7E" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M12.9 2.4h3.6v3.4" fill="none" stroke="#6E9E7E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="ic-calendar" viewBox="0 0 24 24">
+  <rect x="3.2" y="5.2" width="17.6" height="15.6" rx="3.2" fill="url(#gCream)"/>
+  <path d="M3.2 9.6h17.6V8.4a3.2 3.2 0 0 0-3.2-3.2H6.4a3.2 3.2 0 0 0-3.2 3.2v1.2Z" fill="url(#gAmber)"/>
+  <rect x="7.3" y="2.8" width="2" height="4.6" rx="1" fill="#C3936A"/>
+  <rect x="14.7" y="2.8" width="2" height="4.6" rx="1" fill="#C3936A"/>
+  <circle cx="8.4" cy="13.4" r="1.15" fill="#E7CFAE"/>
+  <circle cx="12" cy="13.4" r="1.15" fill="#D9A057"/>
+  <circle cx="15.6" cy="13.4" r="1.15" fill="#E7CFAE"/>
+  <circle cx="8.4" cy="17.2" r="1.15" fill="#E7CFAE"/>
+  <circle cx="12" cy="17.2" r="1.15" fill="#E7CFAE"/>
+  <circle cx="15.6" cy="17.2" r="1.15" fill="#E7CFAE"/>
+  <rect x="3.2" y="5.2" width="17.6" height="15.6" rx="3.2" fill="none" stroke="#DCC3A0" stroke-width=".9"/>
+</symbol>
+
+<symbol id="ic-cat-caramel" viewBox="0 0 24 24">
+  <path d="M5.4 10.4 4.2 4.5c-.14-.73.62-1.3 1.27-1l4.6 2.2-4.67 4.7Z" fill="url(#gCaramel)"/>
+  <path d="M18.6 10.4 19.8 4.5c.14-.73-.62-1.3-1.27-1l-4.6 2.2 4.67 4.7Z" fill="url(#gCaramel)"/>
+  <path d="M6.2 9 5.8 6.1l2.5 1.3-2.1 1.6Z" fill="#F5DAC3"/>
+  <path d="M17.8 9l.4-2.9-2.5 1.3 2.1 1.6Z" fill="#F5DAC3"/>
+  <circle cx="12" cy="13.3" r="7.2" fill="url(#gCaramel)"/>
+  <ellipse cx="9.3" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <ellipse cx="14.7" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <path d="M11 15h2l-1 1.15L11 15Z" fill="#E0937B"/>
+  <path d="M10.3 16.8c.45.55 1.02.82 1.7.82s1.25-.27 1.7-.82" fill="none" stroke="#4A382A" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+  <path d="M2.7 12.9h2.5M2.8 15.2l2.4.6M21.3 12.9h-2.5M21.2 15.2l-2.4.6" stroke="#F0DCC8" stroke-width="1" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="ic-cat-gray" viewBox="0 0 24 24">
+  <path d="M5.4 10.4 4.2 4.5c-.14-.73.62-1.3 1.27-1l4.6 2.2-4.67 4.7Z" fill="url(#gGray)"/>
+  <path d="M18.6 10.4 19.8 4.5c.14-.73-.62-1.3-1.27-1l-4.6 2.2 4.67 4.7Z" fill="url(#gGray)"/>
+  <path d="M6.2 9 5.8 6.1l2.5 1.3-2.1 1.6Z" fill="#EFEDE8"/>
+  <path d="M17.8 9l.4-2.9-2.5 1.3 2.1 1.6Z" fill="#EFEDE8"/>
+  <circle cx="12" cy="13.3" r="7.2" fill="url(#gGray)"/>
+  <ellipse cx="9.3" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <ellipse cx="14.7" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <path d="M11 15h2l-1 1.15L11 15Z" fill="#E0937B"/>
+  <path d="M10.3 16.8c.45.55 1.02.82 1.7.82s1.25-.27 1.7-.82" fill="none" stroke="#4A382A" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+  <path d="M2.7 12.9h2.5M2.8 15.2l2.4.6M21.3 12.9h-2.5M21.2 15.2l-2.4.6" stroke="#F0EDE7" stroke-width="1" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="ic-cat-orange" viewBox="0 0 24 24">
+  <path d="M5.4 10.4 4.2 4.5c-.14-.73.62-1.3 1.27-1l4.6 2.2-4.67 4.7Z" fill="url(#gOrange)"/>
+  <path d="M18.6 10.4 19.8 4.5c.14-.73-.62-1.3-1.27-1l-4.6 2.2 4.67 4.7Z" fill="url(#gOrange)"/>
+  <path d="M6.2 9 5.8 6.1l2.5 1.3-2.1 1.6Z" fill="#FBE4CE"/>
+  <path d="M17.8 9l.4-2.9-2.5 1.3 2.1 1.6Z" fill="#FBE4CE"/>
+  <circle cx="12" cy="13.3" r="7.2" fill="url(#gOrange)"/>
+  <ellipse cx="9.3" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <ellipse cx="14.7" cy="12.2" rx=".95" ry="1.25" fill="#4A382A"/>
+  <path d="M11 15h2l-1 1.15L11 15Z" fill="#C97A5C"/>
+  <path d="M10.3 16.8c.45.55 1.02.82 1.7.82s1.25-.27 1.7-.82" fill="none" stroke="#4A382A" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+  <path d="M2.7 12.9h2.5M2.8 15.2l2.4.6M21.3 12.9h-2.5M21.2 15.2l-2.4.6" stroke="#FBE9D8" stroke-width="1" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="ic-chat" viewBox="0 0 24 24">
+  <path d="M5.6 4.2h12.8a3.2 3.2 0 0 1 3.2 3.2v6a3.2 3.2 0 0 1-3.2 3.2h-6.2l-4.1 2.9c-.5.35-1.2 0-1.2-.62v-2.28H5.6a3.2 3.2 0 0 1-3.2-3.2v-6a3.2 3.2 0 0 1 3.2-3.2Z" fill="url(#gWhite)" stroke="#E4D5BE" stroke-width="1"/>
+  <circle cx="8.1" cy="10.4" r="1.22" fill="#C6AC8E"/>
+  <circle cx="12" cy="10.4" r="1.22" fill="#C6AC8E"/>
+  <circle cx="15.9" cy="10.4" r="1.22" fill="#C6AC8E"/>
+</symbol>
+
+<symbol id="ic-link" viewBox="0 0 24 24">
+  <rect x="2.2" y="9.2" width="11.4" height="5.6" rx="2.8" fill="none" stroke="url(#gCaramel)" stroke-width="2.2" transform="rotate(-35 7.9 12)"/>
+  <rect x="10.4" y="9.2" width="11.4" height="5.6" rx="2.8" fill="none" stroke="#E4C5A5" stroke-width="2.2" transform="rotate(-35 16.1 12)"/>
+</symbol>
+
+<symbol id="ic-school" viewBox="0 0 24 24">
+  <path d="M2.2 8.6 12 3.2l9.8 5.4H2.2Z" fill="url(#gSage)"/>
+  <rect x="4.4" y="8.4" width="15.2" height="12.2" rx="1.8" fill="#EDF4EE"/>
+  <rect x="4.4" y="8.4" width="15.2" height="2.6" fill="#A9C7B0"/>
+  <rect x="10.3" y="14" width="3.4" height="6.6" rx="1" fill="#8FB49A"/>
+  <rect x="6.2" y="12.6" width="2.6" height="2.6" rx=".8" fill="#C8DCCD"/>
+  <rect x="15.2" y="12.6" width="2.6" height="2.6" rx=".8" fill="#C8DCCD"/>
+  <rect x="6.2" y="17.2" width="2.6" height="2.6" rx=".8" fill="#C8DCCD"/>
+  <rect x="15.2" y="17.2" width="2.6" height="2.6" rx=".8" fill="#C8DCCD"/>
+</symbol>
+
+<symbol id="ic-books" viewBox="0 0 24 24">
+  <rect x="3.2" y="14.2" width="17.6" height="4.6" rx="1.5" fill="url(#gSage)"/>
+  <rect x="4.4" y="9.4" width="15.2" height="4.6" rx="1.5" fill="#EFC9AE"/>
+  <rect x="5.6" y="4.6" width="12.8" height="4.6" rx="1.5" fill="url(#gSky)"/>
+  <rect x="12.4" y="14.2" width="1" height="4.6" fill="#FFF8EC" opacity=".85"/>
+  <rect x="11.8" y="9.4" width="1" height="4.6" fill="#FFF8EC" opacity=".85"/>
+  <rect x="11.2" y="4.6" width="1" height="4.6" fill="#FFF8EC" opacity=".85"/>
+</symbol>
+
+<symbol id="ic-pin" viewBox="0 0 24 24">
+  <path d="M12 2.5c3.9 0 7.05 3.1 7.05 6.9 0 4.9-5.25 10.4-6.4 11.55-.36.36-.94.36-1.3 0C10.2 19.8 4.95 14.3 4.95 9.4c0-3.8 3.15-6.9 7.05-6.9Z" fill="url(#gRose)"/>
+  <circle cx="12" cy="9.3" r="2.65" fill="#FFF7EC"/>
+</symbol>
+
+<symbol id="ic-folder" viewBox="0 0 24 24">
+  <path d="M3 7.2c0-1.2.95-2.2 2.1-2.2h3.6c.6 0 1.15.25 1.55.7l1.3 1.5h6.35c1.15 0 2.1 1 2.1 2.2v8.2c0 1.2-.95 2.2-2.1 2.2H5.1c-1.15 0-2.1-1-2.1-2.2V7.2Z" fill="url(#gAmber)"/>
+  <path d="M4.3 10.6h15.4c.95 0 1.65.85 1.45 1.75l-1.15 5.5c-.15.75-.8 1.3-1.55 1.3H5.55c-.75 0-1.4-.55-1.55-1.3l-1.15-5.5c-.2-.9.5-1.75 1.45-1.75Z" fill="#F6DFB4"/>
+</symbol>
+
+<symbol id="ic-phone" viewBox="0 0 24 24">
+  <rect x="6.2" y="2.4" width="11.6" height="19.2" rx="3" fill="url(#gSky)"/>
+  <rect x="7.9" y="5" width="8.2" height="12.2" rx="1.4" fill="#FFFDF8"/>
+  <path d="M12 7.3v5.4m0 0 2.1-2.1M12 12.7 9.9 10.6" fill="none" stroke="#7FA6C6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="19.4" r="1.05" fill="#EAF2F9"/>
+</symbol>
+
+<symbol id="ic-office" viewBox="0 0 24 24">
+  <rect x="4.2" y="3.4" width="15.6" height="18" rx="2.4" fill="url(#gCaramel)"/>
+  <rect x="7" y="6.4" width="3.3" height="3.3" rx="1" fill="#FFF7EA"/>
+  <rect x="13.7" y="6.4" width="3.3" height="3.3" rx="1" fill="#FFF7EA"/>
+  <rect x="7" y="11.9" width="3.3" height="3.3" rx="1" fill="#FFF7EA"/>
+  <rect x="13.7" y="11.9" width="3.3" height="3.3" rx="1" fill="#FFF7EA"/>
+  <rect x="10" y="17.4" width="4" height="4" rx="1.3" fill="#F6E0C8"/>
+</symbol>
+
+<symbol id="ic-carrot" viewBox="0 0 24 24">
+  <g transform="rotate(24 12 13)">
+    <path d="M12 8c-1.75 0-2.8 1.1-2.8 2.8 0 3.2 1.4 6.5 2.15 8.7.2.6 1.1.6 1.3 0 .75-2.2 2.15-5.5 2.15-8.7C14.8 9.1 13.75 8 12 8Z" fill="url(#gOrange)"/>
+    <path d="M10.1 12h3.8M10.4 14.6h3.2M11.1 16.9h1.8" stroke="#FFF3E4" stroke-width=".9" stroke-linecap="round" opacity=".65"/>
+    <path d="M12 8.1c-.15-1.9.85-3.4 2.55-4.1-.1 1.85-.9 3.3-2.55 4.1Z" fill="#8CB596"/>
+    <path d="M12 8.1c-1.65-1-2.25-2.6-1.5-4.1 1.4 1.1 2.1 2.6 1.5 4.1Z" fill="#6E9E7E"/>
+  </g>
+</symbol>
+
+<symbol id="ic-bot" viewBox="0 0 24 24">
+  <path d="M12 2.7v1.9" stroke="#C6AC8E" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="12" cy="2.5" r="1.1" fill="#D9A057"/>
+  <rect x="4" y="4.9" width="16" height="13.4" rx="4.4" fill="url(#gLilac)"/>
+  <circle cx="9.2" cy="11" r="1.5" fill="#FFF9EF"/>
+  <circle cx="14.8" cy="11" r="1.5" fill="#FFF9EF"/>
+  <path d="M9.8 14.2c.6.7 1.3 1 2.2 1s1.6-.3 2.2-1" fill="none" stroke="#FFF9EF" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="2.1" y="8.6" width="2.2" height="6" rx="1.1" fill="#CBB2EA"/>
+  <rect x="19.7" y="8.6" width="2.2" height="6" rx="1.1" fill="#CBB2EA"/>
+</symbol>
+
+<symbol id="ic-cash" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="8.6" fill="url(#gAmber)"/>
+  <circle cx="12" cy="12" r="6.2" fill="#FCEBCB"/>
+  <path d="M9.3 8.6 12 12.4l2.7-3.8M12 12.4v4.2M9.7 12.9h4.6M9.7 14.9h4.6" fill="none" stroke="#C08A44" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="ic-tap" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="2.7" fill="url(#gRose)"/>
+  <circle cx="12" cy="12" r="5.9" fill="none" stroke="#E0937B" stroke-width="1.2" opacity=".45"/>
+  <circle cx="12" cy="12" r="9" fill="none" stroke="#E0937B" stroke-width="1.1" opacity=".22"/>
+</symbol>
+
+<symbol id="ic-close" viewBox="0 0 24 24">
+  <path d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+</symbol>
+</svg>
+
 <header class="topbar">
   <div class="wrap">
-    <div class="logo">✨</div>
+    <div class="logo"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#ic-sparkle"></use></svg></div>
     <div class="brand">
       <b>은정T 비서실 오피스</b>
       <span>2026. 11. 30 (월) · 오늘의 비서실</span>
@@ -322,9 +549,9 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <div class="eyebrow"><i></i>SECRETARY OFFICE · 24H</div>
     <h1>원장님의 여섯 자리,<br><em>한 장에 다 모였어요</em></h1>
     <div class="sub">
-      <span class="pill">🗓 <b>2026.11.30</b> 월요일</span>
-      <span class="pill">📌 오늘 마감 <b>5건</b></span>
-      <span class="pill">🎁 당첨 <b>216,000원</b></span>
+      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-calendar"></use></svg><b>2026.11.30</b> 월요일</span>
+      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-pin"></use></svg>오늘 마감 <b>6건</b></span>
+      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-gift"></use></svg>당첨 <b>216,000원</b></span>
     </div>
 
     <div class="layout">
@@ -335,7 +562,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
         <div class="mapglow"></div>
         <!-- markers injected -->
       </div>
-      <div class="hint">👆 지도 위 파트를 탭하면 오늘 브리핑이 열려요</div>
+      <div class="hint"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#ic-tap"></use></svg> 지도 위 파트를 탭하면 오늘 브리핑이 열려요</div>
     </div>
 
     <div class="badges" id="badges"></div>
@@ -348,17 +575,17 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <!-- ═══ 단톡방 ═══ -->
   <section class="sec" id="chat">
     <div class="sechead">
-      <h2>💬 AI 비서실 단톡방</h2>
+      <h2><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#ic-chat"></use></svg>AI 비서실 단톡방</h2>
       <span class="n">오늘 보고 6건</span>
     </div>
     <div class="chatcard">
       <div class="chatbar">
         <div class="avs">
-          <span style="background:#F3E8FB">🟣</span>
-          <span style="background:#E7F1E9">🎓</span>
-          <span style="background:#FBEDE7">🎁</span>
-          <span style="background:#E8F1F8">📈</span>
-          <span style="background:#FBF1E2">📅</span>
+          <span style="background:#F3E8FB"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-face"></use></svg></span>
+          <span style="background:#E7F1E9"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-mortarboard"></use></svg></span>
+          <span style="background:#FBEDE7"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-gift"></use></svg></span>
+          <span style="background:#E8F1F8"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-chart"></use></svg></span>
+          <span style="background:#FBF1E2"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-calendar"></use></svg></span>
         </div>
         <b>은정T 비서실</b>
         <span class="live">● LIVE</span>
@@ -366,7 +593,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       <div class="chatbody" id="chatbody"></div>
       <div class="chatfoot">
         <span class="fake">대장에게 바로 물어보기…</span>
-        <span class="free">💸 무료</span>
+        <span class="free"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-cash"></use></svg> 무료</span>
       </div>
     </div>
   </section>
@@ -374,34 +601,39 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <!-- ═══ 링크 ═══ -->
   <section class="sec" id="links">
     <div class="sechead">
-      <h2>🔗 바로 가는 문</h2>
+      <h2><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#ic-link"></use></svg>바로 가는 문</h2>
       <span class="n">확인된 링크만</span>
     </div>
     <div class="links">
       <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin/" target="_blank" rel="noopener">
-        <span class="li">🏫</span>
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-school"></use></svg></span>
         <span class="lt"><b>천진영수학원 홈페이지</b><span>모던 3D 홈페이지 · 무료 학습 진단</span></span>
         <span class="go">›</span>
       </a>
       <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/" target="_blank" rel="noopener">
-        <span class="li">📚</span>
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-books"></use></svg></span>
         <span class="lt"><b>교육웹툰 40편 웹앱</b><span>제목·본문·해시태그 원클릭 복사</span></span>
         <span class="go">›</span>
       </a>
       <a class="linkrow" href="https://map.naver.com/p/entry/place/1159634736" target="_blank" rel="noopener">
-        <span class="li">📍</span>
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-pin"></use></svg></span>
         <span class="lt"><b>네이버 플레이스</b><span>사진 18장 · 소식 · 원비 안내</span></span>
         <span class="go">›</span>
       </a>
+      <a class="linkrow" href="https://www.daangn.com/kr/local-profile/20223000/" target="_blank" rel="noopener">
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-carrot"></use></svg></span>
+        <span class="lt"><b>당근 비즈프로필</b><span>천진초등영수학원 · 동네 이웃에게 보이기</span></span>
+        <span class="go">›</span>
+      </a>
       <a class="linkrow" href="https://github.com/chriatmaspig-blip/eunjeong-tools" target="_blank" rel="noopener">
-        <span class="li">🗂</span>
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-folder"></use></svg></span>
         <span class="lt"><b>작업 저장소</b><span>eunjeong-tools · 웹앱 보관함</span></span>
         <span class="go">›</span>
       </a>
     </div>
 
     <div class="tip">
-      <span style="font-size:16px;line-height:1.2">📲</span>
+      <span class="ti"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#ic-phone"></use></svg></span>
       <div><b>홈 화면에 추가하면 앱처럼!</b> 사파리에서 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 주소창 없이 열려요. 로그인·결제·API 키 전혀 필요 없어요.</div>
     </div>
   </section>
@@ -413,22 +645,28 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 </main>
 
 <nav class="tabbar" id="tabbar">
-  <button data-go="office" class="on"><span class="e">🏢</span>오피스</button>
-  <button data-go="chat"><span class="e">💬</span>단톡방</button>
-  <button data-go="links"><span class="e">🔗</span>링크</button>
+  <button data-go="office" class="on"><span class="e"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#ic-office"></use></svg></span>오피스</button>
+  <button data-go="chat"><span class="e"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#ic-chat"></use></svg></span>단톡방</button>
+  <button data-go="links"><span class="e"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#ic-link"></use></svg></span>링크</button>
 </nav>
 
 <script>
+const I = (n,s)=>`<svg class="ic" width="${s||18}" height="${s||18}" aria-hidden="true"><use href="#ic-${n}"></use></svg>`;
+
 const PARTS = [
   {
-    id:'command', emoji:'🟣', name:'지휘 데스크', role:'20억 대장 · 판단과 결재',
+    id:'command', icon:'face', name:'지휘 데스크', role:'20억 대장 · 판단과 결재',
     c:'#A98BD6', tint:'#F6EFFC',
     x:46, y:21, urgent:true,
     badge:'급한 결정 3',
     kicker:'PART 01 · 오늘의 결재',
-    summary:'오늘은 <b>돈 나가는 문 3개를 닫는 날</b>이에요. 당근 광고 종료 · 임대차 통보 시한 · 12/1 노란우산 300만. 나머지 실행은 제가 다 돌려놨어요.',
+    summary:'오늘은 <b>돈 나가는 문 3개를 닫는 날</b>이에요 — 당근 광고 종료 · 임대차 통보 시한 · 12/1 노란우산 300만. 여기에 <b>오늘 마감인 간이지급명세서</b>(10월 지급분)와 12/1 18:30 학생 상담이 더해졌어요. 나머지 실행은 제가 다 돌려놨어요.',
     stats:[['4건','이번 주 당첨'],['216,000원','당첨 금액'],['3개','원장님 결정']],
     tasks:[
+      {tag:'오늘 23:59', tone:'urgent', h:'국세청 간이지급명세서 — 10월 지급분 오늘 마감',
+       p:'홈택스 → 세금신고 → 간이지급명세서(사업·기타소득)에 <em>10월 지급분</em>이 이미 올라가 있는지부터 봐 주세요. 사업·기타소득은 지급한 달의 <em>다음 달 말일</em>이 기한이라 10월분은 <b>오늘 11/30(월)</b>이에요. 11월분은 원천세 신고 <em>12/10</em>·간이지급명세서 <em>12/31(목)</em>이라 아직 여유가 있어요. 미제출 가산세는 지급액의 0.25%(기한 후 1개월 내 0.125%).'},
+      {tag:'12/1 18:30', tone:'soon', h:'학생 상담 — 12/1(화) 18:30',
+       p:'상담 자료(원생 9명 현황 · 중3 졸업 대비 · 원비 안내)가 필요하면 말씀만 주세요. 상담 대상과 장소도 알려주시면 질문지까지 맞춰 둘게요.'},
       {tag:'오늘 23:59', tone:'urgent', h:'당근 디스플레이 광고 — 연장할까요?',
        p:'11/27 00:00~11/30 23:59 예약분이 오늘 밤 끝나요. 무료캐시 <em>13,000원</em>은 12/1 소멸, 광고 잔액 11,153원(11/27 확인). 사장님 캐시백 5,250원은 11/29 수령 완료.'},
       {tag:'오늘~내일', tone:'urgent', h:'3층 36평 임대차 만기 통보 시한',
@@ -440,14 +678,16 @@ const PARTS = [
     ]
   },
   {
-    id:'academy', emoji:'🎓', name:'천진영수학원', role:'학원실장 · 모집과 채널',
+    id:'academy', icon:'mortarboard', name:'천진영수학원', role:'학원실장 · 모집과 채널',
     c:'#6E9E7E', tint:'#EDF4EE',
     x:19, y:26, urgent:true,
     badge:'오늘 밤 광고 종료',
     kicker:'PART 02 · 학원',
-    summary:'원생 9명 · 중3 둘 졸업 대비가 급해요. 오늘은 <b>당근 광고 종료</b>, 내일은 <b>플레이스 수정</b>이 열려요.',
+    summary:'원생 9명 · 중3 둘 졸업 대비가 급해요. 오늘은 <b>당근 광고 종료</b>, 내일은 <b>플레이스 수정</b>과 <b>18:30 학생 상담</b>이 있어요.',
     stats:[['9명','현재 원생'],['40편','교육 웹툰'],['12/1','플레이스 수정']],
     tasks:[
+      {tag:'12/1 18:30', tone:'soon', h:'학생 상담 — 12/1(화) 18:30',
+       p:'상담 전에 챙길 것: 원생 9명 현황, 중3 졸업 대비 반 편성, 원비·시간표 안내. 상담 대상·장소 알려주시면 질문지까지 맞춰 준비할게요.'},
       {tag:'12/01', tone:'soon', h:'네이버 플레이스 오타·업종 정리',
        p:'상세소개 "제2동3322호" → <em>"제2동 13322호"</em> 교정, 업종은 "영어교육-일반" 저장 확인. 기본정보 주 5회 제한이 풀리는 12/1 이후에 가능해요.'},
       {tag:'오늘 23:59', tone:'urgent', h:'당근 광고 종료 · 잔액·캐시백',
@@ -460,7 +700,7 @@ const PARTS = [
     ]
   },
   {
-    id:'gifts', emoji:'🎁', name:'체험단 · 당첨', role:'체험단헌터 · 신청과 발표',
+    id:'gifts', icon:'gift', name:'체험단 · 당첨', role:'체험단헌터 · 신청과 발표',
     c:'#E0937B', tint:'#FBEDE7',
     x:81, y:31, urgent:false,
     badge:'4건 · 21.6만',
@@ -485,7 +725,7 @@ const PARTS = [
     ]
   },
   {
-    id:'stocks', emoji:'📈', name:'주식 · 코인', role:'투자팀장 · 보유 종목',
+    id:'stocks', icon:'chart', name:'주식 · 코인', role:'투자팀장 · 보유 종목',
     c:'#7FA6C6', tint:'#E9F1F8',
     x:17, y:55, urgent:false,
     badge:'BTQ -84%',
@@ -504,15 +744,15 @@ const PARTS = [
     ]
   },
   {
-    id:'schedule', emoji:'📅', name:'이번 주 마감', role:'일정매니저 · 마감과 약속',
+    id:'schedule', icon:'calendar', name:'이번 주 마감', role:'일정매니저 · 마감과 약속',
     c:'#D9A057', tint:'#FBF1E2',
     x:85, y:57, urgent:true,
-    badge:'오늘 마감 5건',
+    badge:'오늘 마감 6건',
     kicker:'PART 05 · 일정',
-    summary:'오늘 마감이 <b>5건</b>, 내일이 <b>3건</b>이에요. 놓치면 돈이 새는 것부터 위에 뒀어요.',
+    summary:'오늘 마감이 <b>6건</b>, 내일이 <b>4건</b>이에요. 놓치면 돈이 새는 것부터 위에 뒀어요.',
     timeline:[
-      {d:'11/30', w:'월 · 오늘', today:true, ev:'<b>알바 3곳 마감</b> · 성심당 10,800원 / 버거킹 가오점 10,320원 / 아이센스PC방', s:'고르시면 지원 문자 · 클립 챌린지 10:35 · 간장게장 발송 · 당근 광고 23:59 종료 · 임대차 통보 기한'},
-      {d:'12/01', w:'화', ev:'<b>노란우산 300만 추가납입 09:30</b> · 플레이스 오타·업종 수정', s:'무료캐시 13,000원 소멸 · 아이레시피 발표'},
+      {d:'11/30', w:'월 · 오늘', today:true, ev:'<b>알바 3곳 마감</b> · <b>간이지급명세서(10월분) 마감</b> · 성심당 10,800원 / 버거킹 가오점 10,320원 / 아이센스PC방', s:'고르시면 지원 문자 · 클립 챌린지 10:35 · 간장게장 발송 · 당근 광고 23:59 종료 · 임대차 통보 기한 · 11월분 간이는 12/10 원천세·12/31 제출'},
+      {d:'12/01', w:'화', ev:'<b>노란우산 300만 추가납입 09:30</b> · <b>학생 상담 18:30</b> · 플레이스 오타·업종 수정', s:'무료캐시 13,000원 소멸 · 아이레시피 발표 · 상담 자료 준비'},
       {d:'12/03', w:'목', ev:'<b>라라코스트 가오점 19:30</b>', s:'35,000원 체험 · 리뷰는 12/14 23시까지'},
       {d:'12/04', w:'금', ev:'참가격 · 교통안전TV 발표 14:04', s:'11:00 루틴에서 자동 확인'},
       {d:'12/06', w:'일', ev:'유성구의회 성심당 초성퀴즈 마감', s:'정답 2번 · 성심당 교환권 60명'},
@@ -522,13 +762,13 @@ const PARTS = [
     ]
   },
   {
-    id:'cats', emoji:'🐱', name:'고양이 라운지', role:'인삼이 · 구십이 · 대경이',
+    id:'cats', icon:'cat-caramel', name:'고양이 라운지', role:'인삼이 · 구십이 · 대경이',
     c:'#C3936A', tint:'#F8EFE5',
     x:47, y:75, urgent:false,
     badge:'3마리 · 응원 대기',
     kicker:'PART 06 · 라운지',
     summary:'오늘의 응원 — <b>“원장님, 벌써 21만 6천 원어치 당첨됐어요. 남은 건 결정 3개뿐이에요.”</b>',
-    stats:[['🐈','인삼이'],['🐈‍⬛','구십이'],['🐈','대경이']],
+    stats:[[I('cat-caramel',20),'인삼이'],[I('cat-gray',20),'구십이'],[I('cat-orange',20),'대경이']],
     tasks:[
       {tag:'간식', tone:'normal', h:'인삼이 (갈색 막내)', p:'제일 먼저 밥그릇 앞에 앉아 있어요. 오늘도 잘 먹었습니다.'},
       {tag:'낮잠', tone:'normal', h:'구십이 (회색)', p:'둥근 방석을 독점 중. 카메라 들면 눈만 뜨고 안 일어나요.'},
@@ -538,17 +778,17 @@ const PARTS = [
 ];
 
 const CHAT = [
-  {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', emoji:'📅', t:'00:02',
-   msg:'오늘 마감 <b>5건</b> 정리해서 올렸어요. 당근광고 23:59, 알바 3곳 11/30, 간장게장 발송, 임대차 통보 기한이에요.'},
-  {who:'학원실장', role:'학원', c:'#6E9E7E', bg:'#E7F1E9', emoji:'🎓', t:'00:03',
+  {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', icon:'calendar', t:'00:02',
+   msg:'오늘 마감 <b>6건</b> 정리해서 올렸어요. <b>간이지급명세서 10월분</b>(오늘)·당근광고 23:59·알바 3곳 11/30·간장게장 발송·임대차 통보 기한, 그리고 내일 <b>18:30 학생 상담</b>이에요.'},
+  {who:'학원실장', role:'학원', c:'#6E9E7E', bg:'#E7F1E9', icon:'mortarboard', t:'00:03',
    msg:'플레이스 상세소개 <b>제2동3322호</b> 오타는 12/1 수정 횟수가 돌아오면 바로 잡을게요. 업종도 영어교육-일반으로 확인할게요.'},
-  {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', emoji:'🎁', t:'00:03',
+  {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', icon:'gift', t:'00:03',
    msg:'간장게장 <b>오늘 당일 생산 발송</b>이에요! 도착하면 사진만 찍어 주세요. 블로그 첫 줄·키워드는 제가 준비해뒀어요. 12/1 아이레시피 발표도 예약.'},
-  {who:'투자팀장', role:'투자', c:'#7FA6C6', bg:'#E8F1F8', emoji:'📈', t:'00:04',
+  {who:'투자팀장', role:'투자', c:'#7FA6C6', bg:'#E8F1F8', icon:'chart', t:'00:04',
    msg:'08:00 브리핑 준비 완료. BTQ는 <b>$1 미달</b> 구간이라 신규 매수는 말렸고, 두산퓨얼셀은 내년 하반기 흑자 전환 관점으로 봅니다.'},
-  {who:'20억', role:'대장', c:'#A98BD6', bg:'#F3E8FB', emoji:'🟣', t:'00:05', hl:true,
+  {who:'20억', role:'대장', c:'#A98BD6', bg:'#F3E8FB', icon:'face', t:'00:05', hl:true,
    msg:'원장님, 오늘 결정은 <b>3개</b>만 하시면 돼요. ① 당근 광고 연장? ② 임대차 통보? ③ 노란우산 300만? 나머지 61건 신청·발표 확인은 제가 다 돌립니다.'},
-  {who:'인삼이', role:'고양이', c:'#C3936A', bg:'#F8EFE5', emoji:'🐱', t:'00:05',
+  {who:'인삼이', role:'고양이', c:'#C3936A', bg:'#F8EFE5', icon:'cat-caramel', t:'00:05',
    msg:'야옹. (원장님 오늘도 화이팅)'}
 ];
 
@@ -565,7 +805,7 @@ PARTS.forEach(p=>{
   m.style.setProperty('--mt', p.tint);
   m.dataset.part = p.id;
   m.setAttribute('aria-label', p.name);
-  m.innerHTML = `<span class="ring"></span><span style="position:relative">${p.emoji}</span>`;
+  m.innerHTML = `<span class="ring"></span>${I(p.icon,22)}`;
   m.addEventListener('click', ()=>select(p.id, true));
   wrap.appendChild(m);
 
@@ -573,7 +813,7 @@ PARTS.forEach(p=>{
   b.className = 'badge'; b.dataset.part = p.id;
   b.style.setProperty('--c', p.c);
   b.style.setProperty('--cb', p.tint);
-  b.innerHTML = `<span class="ico">${p.emoji}</span><span class="txt"><span class="nm">${p.name}</span><span class="st">${p.badge}</span></span>`;
+  b.innerHTML = `<span class="ico">${I(p.icon,19)}</span><span class="txt"><span class="nm">${p.name}</span><span class="st">${p.badge}</span></span>`;
   b.addEventListener('click', ()=>select(p.id, true));
   badgesEl.appendChild(b);
 });
@@ -604,17 +844,17 @@ function renderSheet(p){
 
   return `<article class="sheet" style="--c:${p.c};--tint:${p.tint}">
     <div class="sheet-top">
-      <div class="ic">${p.emoji}</div>
+      <div class="ic">${I(p.icon,23)}</div>
       <div class="tt">
         <div class="kicker">${p.kicker}</div>
         <h2>${p.name}</h2>
         <div class="role">${p.role}</div>
       </div>
-      <button class="xbtn" aria-label="닫기" onclick="closePanel()">✕</button>
+      <button class="xbtn" aria-label="닫기" onclick="closePanel()"><svg class="ic" width="12" height="12" aria-hidden="true"><use href="#ic-close"></use></svg></button>
     </div>
     <div class="summary">${p.summary}</div>
     ${stats}${wins}${tasks}${timeline}
-    <div class="sheet-foot"><span>🤖</span> 이 보고는 원장님 기록에서 자동으로 다시 그려져요 · 무료</div>
+    <div class="sheet-foot">${I('bot',14)} 이 보고는 원장님 기록에서 자동으로 다시 그려져요 · 무료</div>
   </article>`;
 }
 
@@ -644,14 +884,14 @@ document.getElementById('chatbody').innerHTML =
   `<div class="datechip"><span>2026년 11월 30일 월요일</span></div>` +
   CHAT.map(m=>`
     <div class="msg">
-      <div class="pf" style="background:${m.bg}">${m.emoji}</div>
+      <div class="pf" style="background:${m.bg}">${I(m.icon,18)}</div>
       <div class="col">
         <div class="who">${m.who} <i style="background:${m.c}">${m.role}</i></div>
         <div class="bubble ${m.hl?'hl':''}">${m.msg}</div>
         <div class="meta">${m.t}</div>
       </div>
     </div>`).join('') +
-  `<div class="msg"><div class="pf" style="background:#F3EEE6">🟣</div>
+  `<div class="msg"><div class="pf" style="background:#F3EEE6">${I('face',18)}</div>
      <div class="col"><div class="who">20억 <i style="background:#A98BD6">대장</i></div>
      <div class="typing"><i></i><i></i><i></i></div></div></div>`;
 
