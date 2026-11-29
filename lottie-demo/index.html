@@ -92,9 +92,12 @@ h1 .thin{display:block;font-weight:600;color:var(--ink2);font-size:.62em;letter-
 .steps h4{margin:2px 0 0;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
 .steps p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .code{margin:18px 0 0;border-top:1px dashed #E7D8C2;padding-top:14px}
-.code summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#7A6350;list-style:none}
+.code summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#7A6350;list-style:none;display:inline-flex;align-items:center;gap:7px}
 .code summary::-webkit-details-marker{display:none}
-.code summary::before{content:"</> ";color:#B39B84;font-weight:800}
+.code summary::marker{content:""}
+.code summary::before{content:"</>";color:#B39B84;font-weight:800;font-size:11.5px}
+.code summary::after{content:"▾";color:#B39B84;font-size:10px;transition:transform .15s ease}
+.code[open] summary::after{transform:rotate(180deg)}
 .code pre{margin:12px 0 0;background:#FBF3E6;border:1px solid #EFE0CB;border-radius:14px;padding:14px;overflow-x:auto;
   font-size:11.5px;line-height:1.7;color:#5C4735;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
 .code p.note{margin:8px 0 0;font-size:11.5px;color:#A89581}
