@@ -439,6 +439,7 @@ const MISSIONS = [
       {id:'upload', label:'인스타 업로드'},
       {id:'submit', label:'리뷰노트에 리뷰 URL 등록'}
     ],
+    seed:['call'],
     links:[
       {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1552376'}
     ],
@@ -753,6 +754,12 @@ function hm(str){
   return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
 
+function visitBadge(at){
+  const n = dayDiff(at);
+  const t = n === 0 ? '오늘 방문' : (n === 1 ? '내일 방문' : (n < 0 ? 'D+' + Math.abs(n) + ' 지남' : '방문 D-' + n));
+  return t + ' · ' + hm(at);
+}
+
 function ddText(str, label){
   const n = dayDiff(str);
   if(n === 0) return label === 'visit' ? '오늘 방문' : '오늘 마감';
@@ -885,7 +892,7 @@ function missionHtml(m){
   const hotN = m.mission.filter(x=>x.hot).length;
   return '<details class="mission">'+
     '<summary><span class="mi">'+icon('mega',16)+'</span>필수 미션 · 주의사항'+
-      '<span class="cnt">'+(hotN? hotN+'개 꼭 ':'')+m.mission.length+'</span>'+
+      '<span class="cnt">'+(hotN ? '꼭 '+hotN+'개' : m.mission.length+'개')+'</span>'+
       '<span class="cv">'+icon('chevron',14)+'</span></summary>'+
     '<ul>'+m.mission.map(x=>'<li class="'+(x.hot?'hot':'')+'">'+x.t+'</li>').join('')+'</ul>'+
     (m.note? '<div class="notebox">'+m.note+'</div>' : '')+
@@ -903,7 +910,7 @@ function cardHtml(m){
   if(st==='drop'){
     badge = '<span class="dday">포기</span>';
   } else if(m.visit && m.visit.at && dayDiff(m.visit.at) <= (m.due? dayDiff(m.due) : 999)){
-    badge = '<span class="dday visitd">'+ddText(m.visit.at,'visit')+' · '+hm(m.visit.at)+'</span>';
+    badge = '<span class="dday visitd">'+visitBadge(m.visit.at)+'</span>';
   } else if(m.due){
     badge = '<span class="dday '+ddClass(m.due)+'">'+ddText(m.due)+'</span>';
   } else {
