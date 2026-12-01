@@ -909,7 +909,7 @@ function cardHtml(m){
   // D-day badge: 방문이 마감보다 급하면 방문 기준
   let badge = '';
   if(st==='drop'){
-    badge = '<span class="dday">포기</span>';
+    badge = '';
   } else if(m.visit && m.visit.at && dayDiff(m.visit.at) <= (m.due? dayDiff(m.due) : 999)){
     badge = '<span class="dday visitd">'+visitBadge(m.visit.at)+'</span>';
   } else if(m.due){
