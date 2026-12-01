@@ -245,6 +245,9 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 .mission li.hot{color:#A9503F; font-weight:750}
 .mission li.hot::before{background:#D9836F}
 .mission li.hot strong{font-weight:900}
+.mission li.ban{color:#B0483A; font-weight:750}
+.mission li.ban::before{content:"✕"; width:auto; height:auto; border-radius:0; background:none; left:1px; top:0; font-size:9.5px; font-weight:900; color:#CB5A45; line-height:1.9}
+.mission li.ban strong{font-weight:900}
 .mission .notebox{margin-top:7px; font-size:11px; color:#8A7C69; background:#FBF7EF; border-radius:10px; padding:7px 9px; line-height:1.5}
 .notebox{font-size:11.5px; color:#7C6E5C; background:#FBF6EC; border:1px dashed #E6D7BF; border-radius:12px; padding:8px 10px; line-height:1.55}
 
@@ -601,29 +604,48 @@ const MISSIONS = [
   {
     id:'drteeny',
     kind:'product',
-    platform:'직접 응모 · 닥터티니',
+    platform:'템다이브 × 닥터티니',
     title:'닥터티니 마이 퍼스트 엑소 세럼 샷',
     benefit:'37ml · 정가 <b>35,000원</b>',
     value:'35,000원',
-    due:null,
-    dueLabel:'조건 확인 필요',
-    ship:{status:'한진 517943995844 · 12/1 13~15시 도착 예정', channel:'리뷰 조건 미확인 — 박스 안내문/DM 확인'},
+    due:'2026-12-08',
+    dueLabel:'업로드·DM 제출 마감',
+    ship:{status:'한진 517943995844 · 12/1 도착 (리뷰 가이드 DM 20:45 수신)', channel:'인스타 @lunaris_now · 피드 또는 릴스 (스토리 불가)'},
     steps:[
       {id:'receive', label:'택배 수령'},
-      {id:'check', label:'리뷰 조건 확인 (박스 안내문·DM)'},
-      {id:'shoot', label:'촬영 · 업로드'},
-      {id:'submit', label:'제출처에 링크 제출'}
+      {id:'shoot', label:'사용 · 촬영 (제품컷·텍스처·바른 뒤)'},
+      {id:'upload', label:'피드 또는 릴스 업로드'},
+      {id:'submit', label:'@temdive DM으로 게시물 링크 전송'}
     ],
+    seed:['receive'],
     links:[
+      {label:'@temdive DM', href:'https://www.instagram.com/temdive/'},
+      {label:'브랜드 @dr.teeny_kr', href:'https://www.instagram.com/dr.teeny_kr/'},
       {label:'운송장 조회', href:'https://trace.hanjin.co.kr/waybill/detail?wblNum=517943995844'}
     ],
     mission:[
-      {t:'<strong>리뷰 조건이 아직 확인되지 않았어요</strong> — 박스 안내문이나 브랜드 DM부터 확인', hot:true},
-      {t:'사용법: 세안 → 스킨·토너 다음 스포이드 2~3방울 → 크림'},
-      {t:'하이드롤라이즈드해면(스피큘) 성분 — 따끔거림 주의'},
-      {t:'정가 35,000원 (글로시안·닥터티니 공식몰)'}
+      {t:'<strong>12/8(화)까지 업로드</strong> → 올린 게시물 링크를 <strong>@temdive DM으로 전송</strong>해야 끝', hot:true},
+      {t:'<strong>피드 게시물 또는 릴스만</strong> — 스토리는 24시간 뒤 사라져 후기로 인정 안 됨', hot:true},
+      {t:'올린 날부터 <strong>3개월 유지</strong> — 삭제·보관(아카이브)·숨기기·비공개 전환 금지', hot:true},
+      {t:'<strong>피드</strong>: 사진 3장 이상 — ① 제품컷 ② 스포이드로 덜어 손등에 올린 텍스처 ③ 바르는 모습 또는 바른 뒤 피부 / 사진에 <strong>@dr.teeny_kr @temdive</strong> 태그'},
+      {t:'<strong>릴스</strong>: 15~30초 — 세럼 샷 등장 → 스포이드로 덜기 → 얼굴에 바르기(따끔 리액션) → 바른 뒤 피부 → 마지막 제품컷'},
+      {t:'릴스는 <strong>영상 첫 3초 안에 "광고" 또는 "협찬" 글자</strong> 넣기'},
+      {t:'음악은 <strong>인스타 기본 음원</strong>만 — 저작권으로 소리가 끊기는 것 방지'},
+      {t:'캡션 첫 줄 <strong>"제품을 제공받아 작성한 후기입니다"</strong>', hot:true},
+      {t:'본문 흐름: 첫인상 → 따끔함이 어땠는지 → 바른 직후 느낌 → 며칠 써 본 솔직한 후기'},
+      {t:'마지막 줄 해시태그: <strong>#협찬 #닥터티니 #마이퍼스트엑소 #엑소세럼샷 #템다이브</strong>', hot:true},
+      {t:'사용법: 세안 → 토너·스킨으로 정돈 → 스포이드로 적당량 덜어 얼굴에 골고루 → 평소 쓰는 크림'},
+      {t:'미세 스피큘 때문에 살짝 따끔할 수 있어요 — 정상 반응, 처음엔 소량부터'},
+      {t:'처음엔 귀 뒤·턱선에 먼저 테스트 · 붉어짐·가려움 있으면 바로 중단 · 상처 난 곳은 피하기'},
+      {t:'<strong>아래 표현은 쓰면 안 돼요</strong> — 같은 뜻이면 비슷한 말도 금지'},
+      {t:'<strong>피부 깊이 침투</strong> ❌ → <strong>촉촉하게 잘 스며들어요</strong> ⭕', ban:true},
+      {t:'<strong>병원 안 가도 돼요 / 시술 효과</strong> ❌ → <strong>집에서 매일 하는 홈케어</strong> ⭕', ban:true},
+      {t:'<strong>PLLA = 필러</strong> ❌ → <strong>PLLA 성분이 들어 있어요</strong> ⭕', ban:true},
+      {t:'<strong>모공이 사라져요 / 모공 철벽</strong> ❌ → <strong>피부결이 매끈해 보여요</strong> ⭕', ban:true},
+      {t:'<strong>우유 유래 엑소좀</strong> ❌ → <strong>유산균 유래 엑소좀</strong> ⭕', ban:true},
+      {t:'<strong>여드름·아토피가 나았어요</strong> ❌ → 치료 효과 표현은 쓰지 않기', ban:true}
     ],
-    note:'도착했는지부터 확인하고, 조건을 알면 알려 주세요 — 보드에 마감일을 채워 넣을게요.'
+    note:'조건이 확정됐어요 — 12/8까지 피드나 릴스로 올리고 링크만 @temdive DM에 보내면 끝이에요. 사진은 ①제품컷 ②손등 텍스처 ③바른 뒤 피부 3장을 먼저 찍어 두면 빨라요.'
   },
   {
     id:'tourdoore',
