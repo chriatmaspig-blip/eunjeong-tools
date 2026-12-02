@@ -8,10 +8,12 @@
 </style>
 </head>
 <body>
-<iframe id="ph" src="./?shot=1" title="다이어트 보드 모바일 미리보기"></iframe>
+<iframe id="ph"  title="다이어트 보드 모바일 미리보기"></iframe>
 <script>
   /* 폰 폭(390px)으로 열고, 2배로 키워 선명하게 캡처 */
-  document.getElementById('ph').addEventListener('load', function(){
+  const f = document.getElementById('ph');
+  f.src = './?t=' + Date.now();
+  f.addEventListener('load', function(){
     try{
       this.style.height = '400px';
       const h = this.contentDocument.documentElement.scrollHeight;
