@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 11건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 13건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>490,670원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>540,670원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-01 23:40 기준</b> 당첨 11건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-02 11:30 기준</b> 당첨 13건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,81 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-01 23:40 기준 당첨 11건
+   데이터 — 2026-12-02 11:30 기준 당첨 13건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'sangbaek',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'상백 12차 (대전 유성)',
+    benefit:'<b>5만원 식사권</b>(소고기만 주문) + 돼지고기 1인분 랜덤 · 2인 1팀 · 추가금 본인부담',
+    value:'50,000원',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      walkin:true,
+      window:'체험 12/3(목)~12/17(목)',
+      hours:'매일 16:30~21:00 · 라스트오더 21:00 (연중무휴)',
+      addr:'대전 유성구 봉명동 665-3',
+      cond:'예약 없이 방문 · 현장에서 담당자에게 초대권을 보여주고 초대권 사용처리(되돌릴 수 없음) · 소고기만 주문 가능 / 초과 주문·추가금 본인부담'
+    },
+    steps:[
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'초대권 열기', href:'https://dinnerqueen.net/i2/S7KsBgim'},
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1667030'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #대전봉명동소고기 #대전봉명동고기집 #대전봉명동맛집', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong> — 적발 시 비용 청구', hot:true},
+      {t:'초대권 <b>사용처리</b>는 되돌릴 수 없어요 — 매장에서 보여준 뒤 진행'},
+      {t:'5만원 식사권은 <b>소고기만</b> 주문 가능 · 돼지고기 1인분은 랜덤 제공'}
+    ],
+    note:'예약 전화 없이 12/3부터 12/17 사이 아무 날이나 16:30 이후에 가면 돼요. 늦게 가면 라스트오더가 21:00이라 20:30 전 도착이 편해요.'
+  },
+  {
+    id:'euljiro',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'을지로 연탄구이 병점점 12차 (경기 화성)',
+    benefit:'선택1 <b>돼지한근</b> / 선택2 <b>치즈가리비+해산물 1종</b> 택1 · 2인 1팀 · 추가금 본인부담',
+    value:'',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      walkin:true,
+      window:'체험 12/3(목)~12/17(목)',
+      hours:'평일 15:00~22:00 · 주말 15:00~19:00 (연중무휴)',
+      addr:'경기 화성시 병점동 348-25',
+      cond:'예약 없이 방문 · 현장에서 초대권 제시 후 초대권 사용처리(되돌릴 수 없음) · 해산물 선택은 키조개구이·멍게·땡초고등어구이·전복·가리비 중 택1 · 추가금 본인부담'
+    },
+    steps:[
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 영수증 챙기기'},
+      {id:'upload', label:'인스타 릴스 업로드 (음식 사진 위주)'},
+      {id:'submit', label:'디너의여왕 리뷰 등록 (영수증 사진 첨부)'}
+    ],
+    links:[
+      {label:'초대권 열기', href:'https://dinnerqueen.net/i2/8yexPO6S'},
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1666861'}
+    ],
+    mission:[
+      {t:'<strong>영수증(방문자리뷰) 사진 첨부 필수</strong> — 영수증 없으면 리뷰 인정 안 돼요', hot:true},
+      {t:'<strong>릴스 30~50초</strong> · 음식 사진 위주로 촬영', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #병점역맛집 #병점고기집 #병점삼겹살 #을지로연탄구이병점점', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong>', hot:true},
+      {t:'초대권 <b>사용처리</b>는 되돌릴 수 없어요 — 현장에서 보여준 뒤 진행'},
+      {t:'선택1 돼지한근 / 선택2 치즈가리비+해산물 1종 택1 · 2인 1팀 · 추가금 본인부담'}
+    ],
+    note:'병점이라 차로 가야 해요. 주말은 19:00에 닫으니 평일 저녁이 시간 맞추기 편해요. 계산할 때 영수증부터 챙기세요.'
+  },
   {
     id:'yukcheop',
     kind:'visit',
@@ -953,11 +1024,15 @@ function cardHtml(m){
       rows += '<div class="confirmbox"><span class="ci">'+icon('cal',15)+'</span><span class="ct">예약 확정<b>'+mdw(v.at)+' '+hm(v.at)+'</b></span></div>';
     } else if(v.booking){
       rows += '<div class="confirmbox"><span class="ci">'+icon('phone',15)+'</span><span class="ct">예약 아직 안 됨<b>방문 2~3일 전 전화 필수</b></span></div>';
+    } else if(v.walkin){
+      rows += '<div class="confirmbox"><span class="ci">'+icon('door',15)+'</span><span class="ct">예약 없이 방문<b>현장에서 초대권 제시 → 사용처리</b></span></div>';
     }
     rows += '<div class="row">'+icon('cal',14)+'<span>'+v.window+' · <b>'+m.dueLabel+' '+md(m.due)+'</b></span></div>';
     rows += '<div class="row">'+icon('clock',14)+'<span>'+v.hours+'</span></div>';
-    rows += '<div class="row tel">'+icon('phone',14)+'<span><b>'+v.phone+'</b> · '+v.phoneNote+
-      '<a class="telbtn" href="tel:'+v.phone.replace(/[^0-9+]/g,'')+'">'+icon('phone',11)+'전화</a></span></div>';
+    if(v.phone){
+      rows += '<div class="row tel">'+icon('phone',14)+'<span><b>'+v.phone+'</b> · '+v.phoneNote+
+        '<a class="telbtn" href="tel:'+v.phone.replace(/[^0-9+]/g,'')+'">'+icon('phone',11)+'전화</a></span></div>';
+    }
     rows += '<div class="row">'+icon('pin',14)+'<span>'+v.addr+
       (v.map? ' <a class="maplink" href="'+v.map+'" target="_blank" rel="noopener">'+icon('pin',11)+'지도</a>' : '')+'</span></div>';
     rows += '<div class="row">'+icon('alert',14)+'<span>'+v.cond+'</span></div>';
@@ -988,7 +1063,7 @@ function cardHtml(m){
   const links = (m.links||[]).map(l=>'<a class="openlink" href="'+l.href+'" target="_blank" rel="noopener">'+icon('link',11)+l.label+'</a>').join(' ');
 
   const foot = '<div class="cardfoot">'+
-    '<span class="src">'+m.value+' 상당 · '+m.platform+'</span>'+
+    '<span class="src">'+(m.value ? m.value+' 상당 · ' : '')+m.platform+'</span>'+
     (st==='done' ? '<button class="undo" type="button" data-undo="'+m.id+'">'+icon('undo',11)+' 되돌리기</button>' : '')+
   '</div>';
 
