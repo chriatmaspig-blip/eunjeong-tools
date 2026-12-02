@@ -713,6 +713,16 @@ function toast(msg, warn){
 /* ══════════════════════════════════════════
    렌더 — 헤더 / D-day
    ══════════════════════════════════════════ */
+function renderVisit(){
+  const VDATE0 = '2026-12-03';
+  const n = diffDays(TODAY, VDATE0);          /* 방문일 - 오늘 */
+  const dd = $('visitDd');
+  if(n > 0) dd.textContent = 'D-'+n;
+  else if(n === 0) dd.textContent = '오늘 방문';
+  else dd.textContent = '지난 방문';
+  dd.style.color = (n >= 0) ? '#7A5EA8' : '#A29078';
+}
+
 function renderTop(){
   const left = diffDays(TODAY, TARGET_DATE);      /* 12/13 - 오늘 */
   let tag;
@@ -818,7 +828,7 @@ function renderResult(d){
     const diff = e.w - prev.w;
     line2 = '직전 <b>'+f2(prev.w)+'kg</b> ('+md(prev.date)+') 대비 '+
       (Math.abs(diff)<0.005 ? '<b>변화 없음</b>' :
-        '<b>'+(diff>0?'+':'')+f2(diff)+'kg</b> '+(diff<0?'감량':'증가'));
+        '<b>'+f2(Math.abs(diff))+'kg</b> '+(diff<0?'줄었어요':'늘었어요'));
   }else{
     line2 = '이 날이 첫 기록이에요';
   }
@@ -1010,6 +1020,7 @@ function renderDaily(){
    ══════════════════════════════════════════ */
 function renderAll(){
   renderTop();
+  renderVisit();
   renderNow();
   renderChart();
   renderDaily();
