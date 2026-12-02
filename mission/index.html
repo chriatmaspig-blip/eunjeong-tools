@@ -341,7 +341,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 16건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 17건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-02 15:30 기준</b> 당첨 16건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-02 23:55 기준</b> 당첨 17건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,40 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-02 15:30 기준 당첨 16건
+   데이터 — 2026-12-02 23:55 기준 당첨 17건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'kate',
+    kind:'product',
+    platform:'인스타 · @cos_hida 이벤트',
+    title:'케이트(KATE) 젤리쿠션 파운데이션 10g',
+    benefit:'젤리쿠션 파운데이션 10g(퍼프 포함) · 4컬러 · 국내 정가 <b>미확인</b>(일본 공식가 ¥2,970)',
+    value:'',
+    due:'2026-12-27',
+    dueLabel:'리뷰 업로드 마감',
+    ship:{status:'12/2 DM 당첨 · 배송지 폼 아직 미제출', channel:'인스타 @lunaris_now → 피드 또는 릴스(스토리 제외)'},
+    steps:[
+      {id:'form', label:'배송지 입력 폼 제출 (forms.gle/69W5QcwDr19ehprW9)'},
+      {id:'receive', label:'택배 수령 (12/11부터 순차)'},
+      {id:'shoot', label:'촬영 · 편집'},
+      {id:'upload', label:'인스타 피드 또는 릴스 업로드'}
+    ],
+    links:[
+      {label:'배송지 폼 열기', href:'https://forms.gle/69W5QcwDr19ehprW9'},
+      {label:'히다 이벤트 계정', href:'https://www.instagram.com/cos_hida/'}
+    ],
+    mission:[
+      {t:'<strong>배송지 폼을 기한 내 제출</strong> — 미입력 시 당첨 취소 · 12/11(금)부터 순차 배송', hot:true},
+      {t:'인스타 <strong>피드 또는 릴스</strong> 자율 업로드 — <strong>스토리 불가</strong>', hot:true},
+      {t:'게시물에 <strong>@katekorea_official</strong> 태그 (DM엔 @katekorea.officia로 적혀 있지만 공식 계정은 _official)', hot:true},
+      {t:'필수 해시태그 <strong>#KATE #케이트 #젤리쿠션</strong>', hot:true},
+      {t:'리뷰 작성 기한 <strong>~12/27</strong> · 내용·구성은 자유', hot:true},
+      {t:'컬러 4종: 00(19호 이하) · 01(화사한 21호) · 02(자연스러운 21~22호) · 04(23호 이상)'}
+    ],
+    note:'가장 급한 건 배송지 폼이에요. 폼을 넣어야 12/11부터 배송이 시작되고, 12/27까지 인스타에 올리면 끝이에요.'
+  },
   {
     id:'sangbaek',
     kind:'visit',
