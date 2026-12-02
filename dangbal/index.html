@@ -550,7 +550,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <span class="ni"><svg class="ic" aria-hidden="true"><use href="#ic-info"></use></svg></span>
     <div>
       <b>이 숫자, 어떻게 나온 건가요</b>
-      <p id="noteBody">총 신청 90건 = 리뷰노트 36 · 디너의여왕 26 · 미블 11 · 투잡커넥트 2 · 포블로그 4 · 인스타 직접응모 7 · 무료응모·공모전 4. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
+      <p id="noteBody">총 신청 99건 = 리뷰노트 36 · 디너의여왕 26 · 택배의여왕 8 · 미블 11 · 투잡커넥트 2 · 포블로그 4 · 인스타 직접응모 7 · 무료응모·공모전 5. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
     </div>
   </div>
 
@@ -570,6 +570,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   var SITES = [
     {key:'reviewnote', name:'리뷰노트',            sub:'reviewnote.co.kr', ic:'doc',    tone:'#6E9E7E', tonebg:'#EAF3EC', tone2:'#3F7A5C'},
     {key:'dinner',     name:'디너의여왕',          sub:'dinnerqueen.net',  ic:'dish',   tone:'#C3936A', tonebg:'#FBF0E2', tone2:'#8A5C24'},
+    {key:'tqueens',    name:'택배의여왕',          sub:'tqueens.net',      ic:'gift',   tone:'#B9814F', tonebg:'#F8EEE3', tone2:'#7A4F22'},
     {key:'mrblog',     name:'미블',                sub:'mrblog.net',       ic:'pen',    tone:'#7FA6C6', tonebg:'#EAF2F9', tone2:'#3D6584'},
     {key:'forblog',    name:'포블로그',            sub:'4blog.net',        ic:'doc',    tone:'#6FA6A0', tonebg:'#E8F2F0', tone2:'#3F6F6A'},
     {key:'tojob',      name:'투잡커넥트',          sub:'tojobcn.com',      ic:'people', tone:'#A98BD6', tonebg:'#F1E9FA', tone2:'#6B4FA0'},
@@ -646,6 +647,16 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['dq-777english','dinner','777영어학습지 2개월 수강권 3차','배송형(온라인 교재) · 초급/중급/실전 택1 · 얼굴 노출 없이 5컷+ · 신청 4/10','2026-12-08','wait',0],
     ['dq-gusto','dinner','구스토 화덕피자 31차 (대전 동구 용전동)','방문형 · 피자·깔조네 택1 + 파스타·라이스 택1 · 2인 1팀 · 주말 휴무·예약 필수 · 릴스 30~50초 · 신청 3/1','2026-12-09','wait',0],
 
+    /* 택배의여왕 8 */
+    ['tq-heukmi','tqueens','[릴스][스낵큐] 저당 흑미비스킷 138-1차','배송형 · 저당 흑미비스킷 356g 1개 · 인스타 릴스 @lunaris_now · 리뷰 12/10~12/24','2026-12-09','wait',0],
+    ['tq-ivia','tqueens','[일비아] 건조기 퍼퓸 시트 0차','배송형 · 인스타 사진 5장↑+영상 1개 · 블로그+인스타 중 인스타 선택 · 리뷰 12/10~12/24','2026-12-09','wait',0],
+    ['tq-hongge','tqueens','[릴스][배타고] 씨푸드 홍게 보일링크랩 1-1차','배송형 · 인스타 릴스 · 리뷰 12/9~12/23','2026-12-08','wait',0],
+    ['tq-doraji','tqueens','[릴스][은채맘도라지청] 수제도라지청 270g 5-1차','배송형 · 인스타 릴스 · 리뷰 12/8~12/22','2026-12-07','wait',0],
+    ['tq-seongsanbom','tqueens','[릴스][성산봄] 제주 프리미엄 죽 선물세트 6종(10팩) 9-1차','배송형 · 인스타 릴스 · 리뷰 12/9~12/23','2026-12-08','wait',0],
+    ['tq-suloreum','tqueens','[술오름] 전통주 증류식 소주 40도 375ml 2-1차','배송형 · 19세 확인 · 블로그+인스타 중 인스타 선택 · 리뷰 12/10~12/24','2026-12-09','wait',0],
+    ['tq-cotton','tqueens','[릴스][코튼리빙] 40수 타월 10P 세트 8차','배송형 · 인스타 릴스 · 리뷰 12/9~12/23','2026-12-08','wait',0],
+    ['tq-kkamang','tqueens','[까망숯] 자작나무장작 9kg 0차','배송형 · 인스타 사진 5장↑(실사용 포함)+영상 1개 · #협찬 맨 앞 · 180일 유지 · 리뷰 12/9~12/23','2026-12-08','wait',0],
+
     /* 미블 11 */
     ['mb-pdrn','mrblog','PDRN 모션 바이브 아이 리프터','배송형 · 릴스 · 모집 25/5','2026-11-27','lose',0],
     ['mb-nangnang','mrblog','낭랑 (대전 신성동) (포기)','방문형 · 3만원 식사권 · 당첨 후 포기(미진행)','2026-11-30','win',30000],
@@ -682,7 +693,8 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['fr-price','free','한국소비자원 참가격 장보기 퀴즈','온누리상품권 1만/5천원','2026-12-04','wait',0],
     ['fr-kotsa','free','교통안전TV 패러글라이딩 안전다짐','투썸 아메리카노 100명','2026-12-04','wait',0],
     ['fr-foodpolis','free','식품진흥원 영문명칭 공모전 (KFIA)','커피 5만/5천원','2026-12-28','wait',0],
-    ['fr-tourdoore','free','한국관광공사 관광두레 테마관 만족도 조사','네이버페이 포인트 5,000원 · 기프티쇼','2026-11-30','win',5000]
+    ['fr-tourdoore','free','한국관광공사 관광두레 테마관 만족도 조사','네이버페이 포인트 5,000원 · 기프티쇼','2026-11-30','win',5000],
+    ['fr-honam-semi','free','호남권 반도체 첨단국가산업단지 브랜드 명칭 공모 (A·B안 2건)','대상 100만원 · 이메일 제출 완료 · 발표 12/18','2026-12-18','wait',0]
   ];
 
   var DATE_LABEL = {
