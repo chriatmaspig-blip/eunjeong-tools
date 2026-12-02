@@ -69,11 +69,11 @@ svg.ic{display:block;flex:0 0 auto;overflow:visible;stroke:currentColor;fill:non
 }
 .topbar .wrap{display:flex; align-items:center; gap:10px}
 .logo{
-  width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(150deg,#FBE3DC,#FDF0DC);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), 0 6px 12px -8px rgba(180,110,90,.6);
-  color:#B9695A;
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 6px 12px -8px rgba(180,110,90,.65);
+  background:#FFF9EF;
 }
+.logo img{display:block;width:34px;height:34px;object-fit:cover}
 .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand span{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -393,7 +393,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%, #F8DF
 
 <header class="topbar">
   <div class="wrap">
-    <div class="logo"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-scale"></use></svg></div>
+    <div class="logo"><img src="apple-touch-icon.png?v=1" alt="" width="34" height="34"></div>
     <div class="brand">
       <b>은정T 다이어트 보드</b>
       <span>12/13까지 -5.41kg · 하루 한 줄</span>
@@ -760,7 +760,7 @@ function renderNow(){
   /* 프로그레스 바 */
   const pp = clamp(pct, 0, 100);
   $('pfill').style.width = pp+'%';
-  $('pdot').style.left = pp+'%';
+  $('pdot').style.left = (2.6 + pp*0.948).toFixed(2)+'%';
 
   /* 직전 대비 */
   const prev = prevEntry(cur.date);
