@@ -1103,6 +1103,7 @@ $('resetBtn').addEventListener('click', ()=>{
   db = { logs:{}, seeded:true };
   db.logs[START_DATE] = { w:START_W, water:0, memo:'' };
   persist();
+  $('logDate').value = defaultLogDate();
   toast('기록을 시작 상태로 되돌렸어요');
   renderAll();
 });
