@@ -158,7 +158,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%, #F8DF
   background:rgba(255,255,255,.72); border:1px solid #EFE1CC; border-radius:13px;
   padding:7px 8px 6px; min-width:0;
 }
-.mini span{display:block; font-size:9.5px; font-weight:800; color:var(--muted)}
+.mini > span{display:block; font-size:9.5px; font-weight:800; color:var(--muted)}
 .mini b{display:block; font-size:16.5px; font-weight:850; letter-spacing:-.04em; margin-top:1px; font-variant-numeric:tabular-nums; white-space:nowrap}
 .mini b small{font-size:9.5px; font-weight:800; color:var(--muted); margin-left:1px}
 .mini em{display:block; font-style:normal; font-size:9.5px; font-weight:750; color:#A9947E; margin-top:1px}
@@ -257,7 +257,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%, #F8DF
 .lg.pace i{border-top:2px dashed #B79FD8}
 .lg.target i{border-top:2px solid #6E9E7E}
 .lg.dot i{width:9px;height:9px;border:2.4px solid #D9765C; background:#fff; border-radius:50%}
-.chartbox{margin:8px -4px 0; position:relative}
+.chartbox{margin:8px auto 0; max-width:400px; position:relative}
 .chartsvg{display:block; width:100%; height:auto; overflow:visible}
 .gline{stroke:#EFE3D2; stroke-width:1}
 .gtext{font-size:7.6px; font-weight:700; fill:#B4A18A; font-family:inherit}
@@ -295,7 +295,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%, #F8DF
 .waterrow .wl svg.ic{width:13px;height:13px;color:var(--sky)}
 .waterrow .wc{margin-left:auto; font-size:11px; font-weight:850; color:var(--sky); font-variant-numeric:tabular-nums}
 .waterrow .wc b{font-size:14px; font-weight:850; color:#4E7C9B}
-.cups{display:flex; gap:5px; margin-top:8px; justify-content:space-between}
+.cups{display:flex; gap:5px; margin:8px auto 0; justify-content:space-between; max-width:400px}
 .cup{
   flex:1 1 0; max-width:44px; aspect-ratio:1/1; border-radius:50%;
   border:1.5px solid #DCE7EE; background:rgba(255,255,255,.8);
@@ -914,7 +914,7 @@ function renderChart(){
   if(ti >= 0 && ti < n){
     const tx = X(ti);
     s += '<line class="todayline" x1="'+tx.toFixed(1)+'" y1="'+(pt-2)+'" x2="'+tx.toFixed(1)+'" y2="'+(H-pb)+'"/>';
-    s += '<text class="todaytag" x="'+tx.toFixed(1)+'" y="'+(pt-8)+'" text-anchor="middle">오늘</text>';
+    s += '<text class="todaytag" x="'+(tx + (ti===0 ? 15 : 0)).toFixed(1)+'" y="'+(pt-8)+'" text-anchor="middle">오늘</text>';
   }
 
   /* 실제 체중 */
