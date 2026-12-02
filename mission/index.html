@@ -346,7 +346,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>540,670원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>650,170원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-02 11:30 기준 당첨 13건
+   데이터 — 2026-12-02 15:30 기준 당첨 16건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -448,6 +448,127 @@ const MISSIONS = [
       {t:'선택1 돼지한근 / 선택2 치즈가리비+해산물 1종 택1 · 2인 1팀 · 추가금 본인부담'}
     ],
     note:'병점이라 차로 가야 해요. 주말은 19:00에 닫으니 평일 저녁이 시간 맞추기 편해요. 계산할 때 영수증부터 챙기세요.'
+  },
+  {
+    id:'soonsak',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'순삭곱창 대전태평점 11차 (대전 중구)',
+    benefit:'(왕십리 야채곱창 2인분 or 순대곱창 볶음 2인분) + (얼큰 볶음밥 or 주먹밥) · 메뉴 정가 합산 <b>29,500원</b> 상당',
+    value:'29,500원',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      window:'체험 12/3(목)~12/17(목)',
+      hours:'매일 17:00~24:00 (연중무휴)',
+      phone:'010-4488-4486',
+      phoneNote:'카카오톡으로 예약 · 방문 3~4일 전 문자 예약',
+      addr:'대전 중구 유천동 313-24',
+      map:'https://naver.me/FCZZiBi3',
+      cond:'방문 3~4일 전 예약 필수 · 예약 시 "디너의여왕 릴스 선정자" 언급 · 예약 후 시간·날짜 변경 불가 · 대리 체험 불가(어기면 체험권 회수)'
+    },
+    steps:[
+      {id:'call', label:'카톡으로 예약 문자 (아직 안 됨)'},
+      {id:'visit', label:'매장 방문 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드 (9:16 세로)'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'초대권 열기', href:'https://dinnerqueen.net/i/2AMuzT34'},
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669679'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수 · 9:16 세로', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #대전야채곱창 #태평동곱창 #대전야장맛집', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong> — 적발 시 비용 청구', hot:true},
+      {t:'사진 짜집기·슬라이드 금지 — 직접 촬영·편집한 영상만(피드로 올리면 재업로드)', hot:true},
+      {t:'초대권 <b>사용처리</b>는 되돌릴 수 없어요 — 매장에서 보여준 뒤 진행'},
+      {t:'촬영: 야장 테이블 · 철판 상차림 풀샷 · 곱창 근접 클로즈업 · 깻잎 쌈 · 셀프바'},
+      {t:'본문 키워드(대전 야채곱창·태평동 곱창·대전 야장 맛집)는 제목 말고 본문에 한두 번씩만'}
+    ],
+    note:'예약이 제일 급해요 — 12/3~12/4에 가려면 오늘 바로 카톡 예약을 넣어야 해요. 야간 영업(17~24시)이라 수업 끝나고 가기 좋아요.'
+  },
+  {
+    id:'chuncheon',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'춘천집닭갈비 산성점 17차 (대전 중구)',
+    benefit:'<b>3만원 체험권</b> · 2인 기준 1팀 · 추가금 본인부담',
+    value:'30,000원',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      window:'체험 12/3(목)~12/17(목)',
+      hours:'화·수·목 18:00~20:00 (주말 체험 불가)',
+      phone:'010-4174-8816',
+      phoneNote:'영업시간 내 통화 가능',
+      addr:'대전 중구 산성동 121-19',
+      map:'https://naver.me/xs3SXRZx',
+      cond:'방문 2~3일 전 예약 필수 · 당일 체험 불가 · "디너의여왕 당첨자 이은정"으로 말하기 · 주말 불가'
+    },
+    steps:[
+      {id:'call', label:'예약 전화하기 (아직 안 됨)'},
+      {id:'visit', label:'매장 방문 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'초대권 열기', href:'https://dinnerqueen.net/i/VARNB0k3'},
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669344'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + <strong>#오월드맛집 #뿌리공원맛집 #산성동맛집</strong>', hot:true},
+      {t:'리뷰 <strong>제목에 업체명 필수</strong> · 키워드는 띄어쓰기까지 정확하게', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong>', hot:true},
+      {t:'촬영: 입구·외관, 테이블·인테리어, 치즈닭갈비·간장닭갈비 여러 각도, 치즈 늘어나는 장면·익는 모습', hot:true},
+      {t:'내용: 매장 깔끔·직원 친절, 가족외식·친구모임·회식 분위기'}
+    ],
+    note:'화·수·목 18~20시만 되고 주말은 안 돼요. 학원 수업 끝나고 18시에 맞춰 가기 좋은 자리로 2~3일 전에 전화 예약하세요.'
+  },
+  {
+    id:'chamsae',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'참새집 15차 (대전 동구)',
+    benefit:'<b>5만원 식사권</b> · 미니계란말이 <b>필수 주문</b> · 추가금 본인부담',
+    value:'50,000원',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      window:'체험 12/3(목)~12/17(목)',
+      hours:'일~목 20:00~익일 05:00 · 라스트오더 익일 04:00 (금·토 불가)',
+      phone:'010-8316-2328',
+      phoneNote:'문자만 받아요 · 문의 17:00~22:00',
+      addr:'대전 동구 홍도동 96-26',
+      map:'https://naver.me/GEXosGnc',
+      cond:'방문 2~3일 전 문자 예약 필수 · 당일 체험 불가 · "디너의여왕 당첨자 이은정"으로 문자 · 금·토 불가'
+    },
+    steps:[
+      {id:'call', label:'문자로 예약하기 (아직 안 됨)'},
+      {id:'visit', label:'매장 방문 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'초대권 열기', href:'https://dinnerqueen.net/i/4RXaAsjo'},
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669112'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #한남대근처맛집 #대전복합터미널근처맛집 #대전홍도동맛집', hot:true},
+      {t:'내용: <strong>가성비 술집·맛집</strong>, 20년 하던 <strong>1층에서 더 넓은 2층으로 이전</strong>한 점 꼭 넣기', hot:true},
+      {t:'<strong>미니계란말이 필수 주문</strong> · 초과분 본인부담', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong>', hot:true},
+      {t:'사진 슬라이드 금지 — 직접 촬영·편집 영상만'}
+    ],
+    note:'밤 8시부터 여는 집이라 저녁 수업 끝나고 가기 좋아요. 이 집은 문자만 받으니 전화 대신 문자로 날짜·시간을 남기세요.'
   },
   {
     id:'yukcheop',
