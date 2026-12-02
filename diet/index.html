@@ -614,6 +614,8 @@ function isSun(s){ return pd(s).getDay()===0; }
 function diffDays(a,b){ return Math.round((pd(b)-pd(a))/DAY); }
 function todayStr(){ return fmt(new Date()); }
 function clamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+/* 날짜 문자열(YYYY-MM-DD)은 사전순 = 시간순이라 그대로 비교 */
+function clampDate(s, lo, hi){ return s < lo ? lo : (s > hi ? hi : s); }
 function f2(v){ return (Math.round(v*100)/100).toFixed(2); }
 
 const TOTAL_D = diffDays(START_DATE, TARGET_DATE);         /* 2026-12-02 → 12-13 = 11 */
@@ -786,7 +788,7 @@ function renderNow(){
    렌더 — 기록 폼 / 최근 기록
    ══════════════════════════════════════════ */
 function defaultLogDate(){
-  return clamp(TODAY, START_DATE, TARGET_DATE);
+  return clampDate(TODAY, START_DATE, TARGET_DATE);
 }
 function renderForm(dateStr){
   const d = dateStr || defaultLogDate();
@@ -962,7 +964,7 @@ function renderChart(){
 const MEMO_CHIPS = ['공복 18시간','물만 마심','닭가슴살 반','샐러드','외식 자리','야식 참음'];
 
 function todayLog(create){
-  const d = IN_RANGE_TODAY ? TODAY : clamp(TODAY, START_DATE, TARGET_DATE);
+  const d = IN_RANGE_TODAY ? TODAY : clampDate(TODAY, START_DATE, TARGET_DATE);
   if(!db.logs[d]){
     if(!create) return { w:null, water:0, memo:'' };
     db.logs[d] = { water:0, memo:'' };
@@ -972,7 +974,7 @@ function todayLog(create){
   return db.logs[d];
 }
 function renderDaily(){
-  const d = clamp(TODAY, START_DATE, TARGET_DATE);
+  const d = clampDate(TODAY, START_DATE, TARGET_DATE);
   $('dailyDate').textContent = mdw(d);
   const e = todayLog(false);
   const cups = $('cups');
@@ -1045,7 +1047,7 @@ $('cups').addEventListener('click', e=>{
   const b = e.target.closest('[data-cup]');
   if(!b) return;
   const n = Number(b.getAttribute('data-cup'));
-  const d = clamp(TODAY, START_DATE, TARGET_DATE);
+  const d = clampDate(TODAY, START_DATE, TARGET_DATE);
   const log = todayLog(true);
   log.water = (log.water === n) ? n-1 : n;
   persist();
