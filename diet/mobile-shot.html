@@ -3,18 +3,22 @@
 <head><meta charset="utf-8"><title>미리보기</title>
 <style>
   html,body{margin:0;padding:0;background:#EFE6D8}
-  body{display:flex;justify-content:center;padding:0}
-  iframe{width:390px;height:2600px;border:0;display:block;background:#FBF5E9}
+  #ph{width:390px;height:2600px;border:0;display:block;background:#FBF5E9;
+      transform:scale(2);transform-origin:0 0}
+  #spacer{width:780px;height:5200px}
 </style>
 </head>
 <body>
+<div id="spacer"></div>
 <iframe id="ph" src="./?shot=1" title="다이어트 보드 모바일 미리보기"></iframe>
 <script>
-  /* 폰 폭(390px)으로 열어 내용 높이에 맞춥니다 */
+  /* 폰 폭(390px)으로 열고, 2배로 키워 선명하게 캡처 */
   document.getElementById('ph').addEventListener('load', function(){
     try{
       const h = this.contentDocument.documentElement.scrollHeight;
       this.style.height = h + 'px';
+      document.getElementById('spacer').style.height = (h*2) + 'px';
+      document.title = '미리보기 ' + h;
     }catch(e){}
   });
 </script>
