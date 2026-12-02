@@ -226,6 +226,28 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 .wins .wr .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750}
 .wins .wr .p{font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
 .wins .wr .d{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+
+/* ── 완료된 업무(완료함) ── */
+.donebox{margin:14px 16px 0;border:1px dashed #C9D3C7;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(240,244,238,.9),rgba(247,248,244,.72))}
+.donebox>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;padding:11px 12px;
+  font-size:11.5px;font-weight:850;color:#6F7F6B;letter-spacing:-0.01em}
+.donebox>summary::-webkit-details-marker{display:none}
+.donebox>summary::marker{content:""}
+.donebox>summary::after{content:"접기";margin-left:auto;font-size:10px;font-weight:800;color:#93A08F;
+  background:rgba(255,255,255,.85);border:1px solid #D5DCD2;padding:2px 7px;border-radius:999px}
+.donebox:not([open])>summary::after{content:"펼치기"}
+.dtick{width:18px;height:18px;flex:0 0 18px;border-radius:50%;display:grid;place-items:center;
+  background:#8FAE8C;color:#fff;font-size:10.5px;font-weight:900}
+.dcnt{font-size:10px;font-weight:800;color:#8C9A88;background:rgba(255,255,255,.85);border:1px solid #D5DCD2;padding:1px 6px;border-radius:999px}
+.donelist{list-style:none;margin:0;padding:2px 12px 12px}
+.donelist li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed rgba(180,192,176,.55)}
+.donelist li:first-child{border-top:0}
+.dck{width:15px;height:15px;flex:0 0 15px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(143,174,140,.22);color:#6F8B6C;font-size:9.5px;font-weight:900}
+.donelist b{display:block;font-size:12.3px;font-weight:800;color:#87947F;letter-spacing:-0.02em;
+  text-decoration:line-through;text-decoration-color:rgba(135,148,127,.55)}
+.donelist span{display:block;margin-top:2px;font-size:11.2px;line-height:1.6;color:#93A08D;font-weight:600}
 .sheet-foot{padding:14px 16px calc(16px + env(safe-area-inset-bottom)/3);font-size:11px;color:var(--muted);font-weight:650;
   display:flex;align-items:center;gap:6px}
 .timeline{list-style:none;margin:14px 0 0;padding:0 16px}
@@ -322,7 +344,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   .summary{margin:16px 22px 0}
   .stats{margin:14px 22px 0}
   .tasks{padding:0 22px}
-  .wins{margin:16px 22px 0}
+  .wins,.donebox{margin:16px 22px 0}
   .timeline{padding:0 22px}
   .sheet-foot{padding:16px 22px 18px}
   .links{grid-template-columns:repeat(2,1fr)}
@@ -582,7 +604,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <div class="logo"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#ic-sparkle"></use></svg></div>
     <div class="brand">
       <b>은정T 비서실 오피스</b>
-      <span>2026. 12. 01 (화) · 오늘의 비서실</span>
+      <span>2026. 12. 03 (목) · 오늘의 비서실</span>
     </div>
     <div class="status"><span class="pulse"></span>근무중 6명 · 유료API 0원</div>
   </div>
@@ -595,8 +617,8 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <div class="eyebrow"><i></i>SECRETARY OFFICE · 24H</div>
     <h1>원장님의 여섯 자리,<br><em>한 장에 다 모였어요</em></h1>
     <div class="sub">
-      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-calendar"></use></svg><b>2026.12.01</b> 화요일</span>
-      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-pin"></use></svg>오늘 마감 <b>4건</b></span>
+      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-calendar"></use></svg><b>2026.12.03</b> 목요일</span>
+      <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-pin"></use></svg>오늘 할 일 <b>5건</b></span>
       <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-gift"></use></svg>당첨 <b>674,670원</b></span>
     </div>
 
@@ -706,7 +728,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   </section>
 
   <div class="foot">
-    은정T 비서실 오피스 · 2026.12.01 13:40 기준<br>
+    은정T 비서실 오피스 · 2026.12.03 (목) 기준<br>
     데이터: 학원·체험단·당첨 달력·보유 종목 기록 / 외부 유료 API 0원
   </div>
 </main>
@@ -740,45 +762,59 @@ const PARTS = [
     id:'command', icon:'face', name:'지휘 데스크', role:'20억 대장 · 판단과 결재',
     c:'#A98BD6', tint:'#F6EFFC',
     x:46, y:21, urgent:true,
-    badge:'급한 결정 3',
+    badge:'12/31 전입 · 전화 2',
     kicker:'PART 01 · 오늘의 결재',
-    summary:'오늘은 <b>돈 나가는 문 3개를 닫는 날</b>이에요 — 당근 광고 종료 · 임대차 통보 시한 · 12/1 노란우산 300만. 여기에 <b>어제(11/30) 마감이던 간이지급명세서</b>(10월 지급분)와 <b>오늘 18:30 학생 상담</b>이 더해졌어요. 나머지 실행은 제가 다 돌려놨어요.',
-    stats:[['17건','누적 당첨'],['674,670원','당첨 금액'],['3개','원장님 결정']],
+    summary:'오늘(12/3 목) 제일 큰 건은 <b>12/31 충남 주소지 전입</b>이에요 — 2027 충남 지방공무원 응시 요건이라 대전에 살고 있는 지금, <b>12/31까지 주민등록을 충남으로</b> 옮겨야 해요. 오늘 안에 끝낼 일은 <b>케이트 배송지 폼</b> · <b>전화 2건</b>(성호·설아 · 영어 선생님) · 저녁 <b>19:30 라라코스트</b> · <b>웹툰 4화 · 클립</b>이고, 임대차는 <b>보류</b>로 내려 매주 한 번만 볼게요.',
+    stats:[['12/31','충남 전입 마감'],['5건','오늘 할 일'],['674,670원','누적 당첨']],
     tasks:[
-      {tag:'11/30 마감', tone:'urgent', h:'국세청 간이지급명세서 — 10월 지급분 마감 지남',
-       p:'홈택스 → 세금신고 → 간이지급명세서(사업·기타소득)에 <em>10월 지급분</em>이 이미 올라가 있는지부터 봐 주세요. 사업·기타소득은 지급한 달의 <em>다음 달 말일</em>이 기한이라 10월분 기한은 <b>11/30(월)</b>이었어요. 아직 안 냈으면 지금이라도 올려 주세요. 11월분은 원천세 신고 <em>12/10</em>·간이지급명세서 <em>12/31(목)</em>이라 아직 여유가 있어요. 미제출 가산세는 지급액의 0.25%(기한 후 1개월 내 0.125%).'},
-      {tag:'12/1 18:30', tone:'soon', h:'학생 상담 — 12/1(화) 18:30',
-       p:'상담 자료(원생 9명 현황 · 중3 졸업 대비 · 원비 안내)가 필요하면 말씀만 주세요. 상담 대상과 장소도 알려주시면 질문지까지 맞춰 둘게요.'},
-      {tag:'11/30 종료', tone:'urgent', h:'당근 디스플레이 광고 — 11/30 종료 · 무료캐시 오늘 소멸',
-       p:'11/27 00:00~11/30 23:59 예약분은 <b>11/30 23:59에 종료</b>됐어요. 무료캐시 <em>13,000원</em>은 <b>오늘(12/1) 소멸</b>이라 오늘 안에 안 쓰면 사라져요. 광고 잔액 11,153원(11/27 확인). 사장님 캐시백 5,250원은 11/29 수령 완료.'},
-      {tag:'11/30~12/1', tone:'urgent', h:'3층 36평 임대차 만기 통보 시한',
-       p:'2027-01-01 만기예요. 무권리 양도로 넘길지, 철거·원상복구하고 나올지 정하시면 <em>통보 문안</em>은 제가 바로 써드려요.'},
-      {tag:'12/01 09:30', tone:'soon', h:'노란우산공제 300만 원 추가납입',
-       p:'12월분 정기부금 5만 원 먼저 선납 후 300만 원 추가납입이에요. 노란우산 앱 또는 1666-9988. 알림 이미 등록돼 있어요.'},
-      {tag:'11/30 마감', tone:'normal', h:'알바 지원처 3곳 중 고르기',
-       p:'성심당본점 10,800원 · 버거킹 대전가오점 10,320원 · 아이센스PC방 — 모두 <em>11/30 마감</em>이었어요. 고르시면 지원 문자 바로 써드릴게요.'}
+      {tag:'12/31 마감', tone:'urgent', h:'충남 주소지(주민등록) 이전 — 2027 충남 지방공무원 응시 요건',
+       p:'지금은 대전 거주라 <b>2026-12-31까지 충남으로 전입</b>을 마쳐야 2027년 충남 지방공무원 시험을 볼 수 있어요(충청남도인사위원회 공고 제2026-5호). 과거 충남 36개월 이상 거주가 있으면 예외이고, 9급 일반행정은 도청·천안시를 뺀 14개 시·군이 해당 시·군 단위 전입을 따로 봐요. 응시할 시·군만 정해 주시면 전입 서류 순서와 준비물을 정리해 둘게요.'},
+      {tag:'오늘', tone:'urgent', h:'케이트 젤리쿠션 — 배송지 폼 제출 (미입력 시 당첨 취소)',
+       p:'히다(@cos_hida) 이벤트 DM 당첨이에요. <b>https://forms.gle/69W5QcwDr19ehprW9</b> 폼을 넣어야 <b>12/11(금)</b>부터 순차 배송돼요. 리뷰는 인스타 피드 또는 릴스(스토리 불가)에 <b>@katekorea_official</b> 태그 + <b>#KATE #케이트 #젤리쿠션</b>, <b>12/27</b>까지. 폼이 본인 확인·배송지라 제가 대신 넣지 않았어요.'},
+      {tag:'전화', tone:'soon', h:'성호 · 설아에게 전화하기',
+       p:'원장님이 직접 거시는 전화예요. 용건과 통화할 시간을 알려 주시면 여기에 같이 적어 둘게요. 통화 끝나고 한 줄만 주시면 완료함으로 옮겨 둘게요.'},
+      {tag:'전화', tone:'soon', h:'영어 선생님께 전화하기',
+       p:'학원 쪽으로 걸 전화예요. 학원 파트(PART 02)에도 같이 올려 뒀어요. 통화 전에 정해 두실 이야기(시간표·수업 분담·겨울방학 등)가 있으면 말씀해 주세요.'},
+      {tag:'오늘 19:30', tone:'soon', h:'라라코스트 가오점 방문',
+       p:'35,000원 상당 체험. <b>19:30</b> 예약이고 리뷰는 <b>12/14 23시까지</b>예요. 18:30에 알림 가요.'},
+      {tag:'오늘', tone:'soon', h:'학원 블로그 웹툰 4화 발행 & 네이버 클립 업로드',
+       p:'웹툰 4화(원평초 영어)는 임시저장까지 되어 있어요. 어제 만든 <b>분수·소수 클립</b>은 <b>12월 1주차 클립 챌린지</b>(동영상 3 + 게시물 5)에 맞춰 올리면 돼요. 학원법 4항목과 장소 태그 <b>천진초등영수학원</b> 꼭 넣어 주세요.'},
+      {tag:'12/17까지', tone:'soon', h:'디너의여왕 3건 — 예약 날짜 정하기',
+       p:'순삭곱창(카톡 010-4488-4486 · 3~4일 전) · 춘천집닭갈비(전화 010-4174-8816 · 화·수·목 18~20시) · 참새집(문자 010-8316-2328 · 일~목 20시 이후). 셋 다 <b>예약 필수</b>에 리뷰는 <b>12/17</b>까지예요. 날짜만 정해 주시면 예약 문구를 바로 써 드릴게요.'},
+      {tag:'보류 · 주 1회 점검', tone:'normal', h:'3층 36평 임대차 — 당분간 운영 이어가기',
+       p:'당분간 학원 운영을 이어가며 퇴거·양도는 <b>보류</b>예요. 2027-01-01 만기라 묵시적 갱신이 되면 3개월 전 해지 통보가 가능해요. <b>매주 월요일 오전 10:00</b> 주간 점검 알림을 등록해 두었어요.'},
+      {tag:'확인', tone:'normal', h:'간이지급명세서(10월분) 제출 여부만 확인',
+       p:'10월 지급분 기한이 <b>11/30</b>이었어요. 이미 홈택스에 올리셨으면 넘어가시고, 아직이면 지금 올리시면 돼요(기한 후 1개월 내면 가산세 0.125%). 11월분은 원천세 <b>12/10</b>·간이지급명세서 <b>12/31</b>이에요.'}
+    ],
+    doneTasks:[
+      ['학생 상담 완료','12/1(화) 18:30 학생 상담 · 12/2 충남여중 1학년 상담'],
+      ['당근 디스플레이 광고 종료','11/30 23:59 종료 · 캐시백 5,250원 수령 완료'],
+      ['네이버 플레이스 수정 완료','대표키워드 5개 교체 · 상세소개 제2동 13322호 교정 · 업종 영어교육-일반']
     ]
   },
   {
     id:'academy', icon:'mortarboard', name:'천진영수학원', role:'학원실장 · 모집과 채널',
     c:'#6E9E7E', tint:'#EDF4EE',
     x:19, y:26, urgent:true,
-    badge:'당근 광고 종료',
+    badge:'웹툰 4화 · 클립',
     kicker:'PART 02 · 학원',
-    summary:'원생 9명 · 중3 둘 졸업 대비가 급해요. 11/30에 <b>당근 광고가 종료</b>됐고, 오늘은 <b>플레이스 수정</b>과 <b>18:30 학생 상담</b>이 있어요.',
-    stats:[['9명','현재 원생'],['40편','교육 웹툰'],['12/1','플레이스 수정']],
+    summary:'원생 9명, 중3 둘 졸업 대비가 계속 급해요. <b>플레이스 수정과 당근 광고는 끝나 완료함에</b> 내려 뒀고, 오늘은 <b>영어 웹툰 4화 발행</b>과 <b>클립 업로드</b>, <b>영어 선생님 통화</b>가 남았어요. 임대차는 보류로 내려 주 1회만 봐요.',
+    stats:[['9명','현재 원생'],['40편','교육 웹툰'],['오늘','웹툰 4화']],
     tasks:[
-      {tag:'12/1 18:30', tone:'soon', h:'학생 상담 — 12/1(화) 18:30',
-       p:'상담 전에 챙길 것: 원생 9명 현황, 중3 졸업 대비 반 편성, 원비·시간표 안내. 상담 대상·장소 알려주시면 질문지까지 맞춰 준비할게요.'},
-      {tag:'12/01', tone:'soon', h:'네이버 플레이스 오타·업종 정리',
-       p:'상세소개 "제2동3322호" → <em>"제2동 13322호"</em> 교정, 업종은 "영어교육-일반" 저장 확인. 기본정보 주 5회 제한이 풀리는 12/1 이후에 가능해요.'},
-      {tag:'11/30 종료', tone:'urgent', h:'당근 광고 종료 · 잔액·캐시백',
-       p:'11/27~11/30 광고가 11/30 23:59에 종료됐어요. 무료캐시 13,000원은 오늘(12/1) 소멸, 남은 잔액 11,153원. 캐시백 5,250원은 받았어요.'},
-      {tag:'11/30~12/1', tone:'urgent', h:'임대차 만기 통보 결정',
-       p:'통보 시한이 11/30~12/1이에요. 정해지면 내용증명 문안까지 준비합니다.'},
-      {tag:'상시', tone:'normal', h:'블로그 · 클립 · 웹툰 40편',
-       p:'학원 블로그는 매일 14:30 업로드 알림(자동 임시저장은 하지 않아요). 클립 챌린지는 오늘 10:35 알림. 웹툰 40편은 웹앱에서 복사·저장.',
-       link:{href:'https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/', t:'교육웹툰 40편 웹앱 열기'}}
+      {tag:'전화', tone:'soon', h:'영어 선생님께 전화하기',
+       p:'오늘 통화 목록에 올라 있어요. 통화 후 결과만 알려 주시면 수업·시간표 쪽에 반영해 둘게요.'},
+      {tag:'오늘', tone:'soon', h:'영어 웹툰 4화 발행 & 네이버 클립 업로드',
+       p:'4화(원평초 영어)는 임시저장된 상태예요. 발행하면 최근 수학 글 위주였던 노출이 영어 쪽으로도 다시 붙어요. 클립은 <b>12월 1주차 챌린지</b>(동영상 3 + 게시물 5) 기준으로 분수·소수 영상 업로드, 학원법 4항목·장소 태그 필수.',
+       link:{href:'https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/', t:'교육웹툰 40편 웹앱 열기'}},
+      {tag:'상시', tone:'normal', h:'블로그 14:30 · 모집 채널 점검',
+       p:'학원 블로그는 매일 14:30 업로드 알림(자동 임시저장은 하지 않아요). 플레이스 노출은 키워드 변경 직후라 1~2주 지켜봐야 해요.'},
+      {tag:'보류 · 주 1회 점검', tone:'normal', h:'임대차 2027-01-01 만기 — 보류 · 주 1회 점검',
+       p:'당분간 학원 운영을 이어가며 퇴거·양도는 보류예요(매주 월요일 오전 10:00 주간 점검 알림 등록). 나중에 정하실 때 무권리 양도·철거 원상복구 두 길로 견적을 다시 비교해 드릴게요.'}
+    ],
+    doneTasks:[
+      ['학생 상담 완료','12/1(화) 18:30 상담 · 12/2 충남여중 1학년 상담'],
+      ['네이버 플레이스 수정 완료','대표키워드 5개(유천동·태평동 영어/영수·원평초) · 제2동 13322호 · 영어교육-일반'],
+      ['당근 디스플레이 광고 종료','11/30 23:59 종료 · 무료캐시 13,000원 소멸 · 캐시백 5,250원 수령']
     ]
   },
   {
@@ -787,7 +823,7 @@ const PARTS = [
     x:81, y:31, urgent:false,
     badge:'17건 · 67.5만',
     kicker:'PART 03 · 체험단',
-    summary:'7일 만에 <b>17건 · 674,670원</b> 당첨! 밤에 인스타 <b>@cos_hida(히다)</b> 이벤트로 <b>케이트 젤리쿠션</b>도 당첨됐어요(일본 공식가 ¥2,970 → <b>24,500원</b> 환산) — 배송지 폼을 넣어야 <b>12/11</b>부터 배송되고 리뷰는 <b>12/27</b>까지예요. 오후에 디너의여왕 <b>3건</b>(순삭곱창·춘천집닭갈비·참새집)이 추가로 선정됐어요 — 세 건 다 <b>12/17까지</b>, 예약 필수가 다릅니다. 오늘은 택배의여왕에서 <b>8건</b>(흑미비스킷·일비아·홍게·도라지청·성산봄 죽·술오름·코튼리빙 타월·까망숯 장작)을 한 번에 신청했어요. 전부 배송형·인스타 <b>@lunaris_now</b>이고 발표는 <b>12/7~12/9</b>예요. 누적 신청은 <b>90건</b>이에요.',
+    summary:'7일 만에 <b>17건 · 674,670원</b> 당첨! 밤에 인스타 <b>@cos_hida(히다)</b> 이벤트로 <b>케이트 젤리쿠션</b>도 당첨됐어요(일본 공식가 ¥2,970 → <b>24,500원</b> 환산) — 배송지 폼을 넣어야 <b>12/11</b>부터 배송되고 리뷰는 <b>12/27</b>까지예요. 어제 오후에 디너의여왕 <b>3건</b>(순삭곱창·춘천집닭갈비·참새집)이 추가로 선정됐어요 — 세 건 다 <b>12/17까지</b>, 예약 필수가 다릅니다. 어제 택배의여왕에서 <b>8건</b>(흑미비스킷·일비아·홍게·도라지청·성산봄 죽·술오름·코튼리빙 타월·까망숯 장작)을 한 번에 신청했어요. 전부 배송형·인스타 <b>@lunaris_now</b>이고 발표는 <b>12/7~12/9</b>예요. 누적 신청은 <b>90건</b>이에요.',
     stats:[['17건','당첨'],['674,670원','당첨 금액'],['90건','누적 신청']],
     wins:[
       ['케이트 젤리쿠션 파운데이션 10g (@cos_hida)','24,500원(¥2,970 환산)','배송지 폼 → 12/11 배송 · 12/27까지'],
@@ -809,7 +845,7 @@ const PARTS = [
       ['한국관광공사 관광두레 포인트','5,000원','기프티쇼 쿠폰']
     ],
     tasks:[
-      {tag:'12/2 밤', tone:'urgent', h:'케이트 젤리쿠션 — 배송지 폼 제출 (미입력 시 당첨 취소)',
+      {tag:'오늘 마감', tone:'urgent', h:'케이트 젤리쿠션 — 배송지 폼 제출 (미입력 시 당첨 취소)',
        p:'히다(@cos_hida) 이벤트 DM 당첨이에요. <b>https://forms.gle/69W5QcwDr19ehprW9</b> 폼을 넣어야 <b>12/11(금)</b>부터 순차 배송돼요. 리뷰는 인스타 <b>피드 또는 릴스</b>(스토리 불가)에 자유롭게 올리고 <b>@katekorea_official</b> 태그 + <b>#KATE #케이트 #젤리쿠션</b>, 기한 <b>12/27</b>까지. 국내 정식 출시 전이라 원화 정가는 없고, 일본 공식가 <b>¥2,970(세금 포함)</b>을 2026-12-02 매매기준율(100엔=825.10원)로 환산해 <b>24,500원</b>으로 잡았어요. 폼은 본인 확인·배송지라 제가 대신 넣지 않았어요.'},
       {tag:'12/3~12/17', tone:'soon', h:'디너의여왕 3건 추가 선정 — 순삭곱창·춘천집·참새집',
        p:'오후에 알림톡으로 <b>3건 추가 선정</b>됐어요(오늘 11:00엔 미선정으로 떴던 건들). ①<b>순삭곱창 대전태평점</b> 2인분 세트(추산 29,500원) — 매일 17~24시, 010-4488-4486 <b>카톡 예약</b>, 방문 3~4일 전 ②<b>춘천집닭갈비 산성점</b> 3만원 체험권 — 화·수·목 18~20시만(주말 불가), 010-4174-8816, 2~3일 전 ③<b>참새집</b> 5만원 식사권 — 일~목 20시~익일 5시(금·토 불가), <b>문자만</b> 010-8316-2328, 미니계란말이 필수 주문. 세 건 모두 릴스 30~50초·#협찬 맨 앞·AI 리뷰·플레이스 사진 금지, 리뷰 등록 <b>12/17</b>까지.'},
@@ -864,18 +900,19 @@ const PARTS = [
     id:'schedule', icon:'calendar', name:'이번 주 마감', role:'일정매니저 · 마감과 약속',
     c:'#D9A057', tint:'#FBF1E2',
     x:85, y:57, urgent:true,
-    badge:'오늘 마감 4건',
+    badge:'오늘 3건',
     kicker:'PART 05 · 일정',
-    summary:'오늘 마감이 <b>4건</b>, 11/30에 <b>6건</b>이 마감됐어요. 놓치면 돈이 새는 것부터 위에 뒀어요.',
+    summary:'12/1~12/2 일정은 지나갔고, 오늘(12/3 목)은 <b>19:30 라라코스트</b> 한 건이 크게 잡혀 있어요. 맨 아래 <b>12/31 충남 주소지 전입</b>은 놓치면 2027년 시험 응시가 막히니 달력에서 제일 크게 봐 주세요.',
     timeline:[
-      {d:'11/30', w:'월 · 어제', today:false, ev:'<b>알바 3곳 마감</b> · <b>간이지급명세서(10월분) 마감</b> · 성심당 10,800원 / 버거킹 가오점 10,320원 / 아이센스PC방', s:'고르시면 지원 문자 · 클립 챌린지 10:35 · 간장게장 발송 · 당근 광고 23:59 종료 · 임대차 통보 기한 · 11월분 간이는 12/10 원천세·12/31 제출'},
-      {d:'12/01', w:'화 · 오늘', today:true, ev:'<b>노란우산 300만 추가납입 09:30</b> · <b>학생 상담 18:30</b> · 플레이스 오타·업종 수정', s:'무료캐시 13,000원 소멸 · 아이레시피 발표 · 상담 자료 준비'},
-      {d:'12/03', w:'목', ev:'<b>라라코스트 가오점 19:30</b>', s:'35,000원 체험 · 리뷰는 12/14 23시까지'},
+      {d:'11/30', w:'월', ev:'<b>간이지급명세서(10월분) 마감</b> · 당근 광고 23:59 종료 · 간장게장 발송', s:'11월분 간이는 12/10 원천세 · 12/31 제출 · 캐시백 5,250원 수령 완료'},
+      {d:'12/01', w:'화 · 지난', ev:'노란우산 300만 추가납입 · <b>학생 상담 18:30</b> · 플레이스 수정', s:'상담·플레이스 모두 완료 처리'},
+      {d:'12/02', w:'수 · 어제', ev:'충남여중 1학년 <b>학생 상담</b> · 택배의여왕 8건 신청 · 디너의여왕 3건 추가 선정', s:'케이트 젤리쿠선 24,500원 반영(누적 17건 · 674,670원)'},
+      {d:'12/03', w:'목 · 오늘', today:true, ev:'<b>라라코스트 가오점 19:30</b> · 케이트 배송지 폼 · 성호·설아 / 영어 선생님 전화', s:'웹툰 4화 발행 + 클립 업로드 · 라라코스트 리뷰는 12/14 23시까지'},
       {d:'12/04', w:'금', ev:'참가격 · 교통안전TV 발표 14:04', s:'11:00 루틴에서 자동 확인'},
       {d:'12/06', w:'일', ev:'유성구의회 성심당 초성퀴즈 마감', s:'정답 2번 · 성심당 교환권 60명'},
       {d:'12/07', w:'월', dd:'2026-12-07', ev:'<b>사회복지사 1급 제25회 원서접수 시작</b> (12/07 09:00 ~ 12/11 18:00) · 아르베라 발표 14:05 · 정원쌈밥·페노비스·달항아리 발표', s:'큐넷(www.Q-Net.or.kr/site/welfare)에서 인터넷 접수만 · 마감일 18:00까지 결제해야 접수 완료 · 시험 2027-01-16(토)'},
       {d:'12/14', w:'월', ev:'라라코스트 리뷰 마감 23시', s:''},
-      {d:'12/31', w:'목', ev:'충남여중 종업식 · 겨울방학 시작', s:'대성중은 2027-01-08 · 임대차 만기 2027-01-01'}
+      {d:'12/31', w:'목', dd:'2026-12-31', ev:'<b>충남 주소지(주민등록) 전입 마감</b> · 충남여중 종업식 · 겨울방학 시작', s:'2027 충남 지방공무원 응시 요건 · 대성중은 2027-01-08 · 임대차 만기 2027-01-01(보류)'}
     ]
   },
   {
@@ -884,7 +921,7 @@ const PARTS = [
     x:47, y:75, urgent:false,
     badge:'3마리 · 응원 대기',
     kicker:'PART 06 · 라운지',
-    summary:'오늘의 응원 — <b>“원장님, 벌써 49만 원어치 당첨됐어요. 남은 건 결정 3개뿐이에요.”</b>',
+    summary:'오늘의 응원 — <b>“원장님, 벌써 67만 원어치 당첨됐어요. 남은 건 결정 몇 개뿐이에요.”</b>',
     stats:[[I('cat-caramel',20),'인삼이'],[I('cat-gray',20),'구십이'],[I('cat-orange',20),'대경이']],
     tasks:[
       {tag:'간식', tone:'normal', h:'인삼이 (갈색 막내)', p:'제일 먼저 밥그릇 앞에 앉아 있어요. 오늘도 잘 먹었습니다.'},
@@ -896,15 +933,15 @@ const PARTS = [
 
 const CHAT = [
   {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', icon:'calendar', t:'00:02',
-   msg:'오늘 마감 <b>4건</b> 정리했어요. <b>노란우산 300만 09:30</b> · <b>18:30 학생 상담</b> · 플레이스 오타·업종 수정 · 무료캐시 13,000원 소멸이에요. 11/30에는 간이지급명세서 10월분·당근광고 23:59·알바 3곳·간장게장 발송·임대차 통보가 마감이었어요.'},
+   msg:'오늘(12/3 목) 일정이에요. 밤사이 새로 마감된 건 없고 <b>19:30 라라코스트 가오점</b> · <b>케이트 배송지 폼</b> · <b>웹툰 4화 + 클립 업로드</b>예요. 임대차는 보류로 내려 <b>매주 월요일 10:00</b>에 한 번씩만 챙길게요.'},
   {who:'학원실장', role:'학원', c:'#6E9E7E', bg:'#E7F1E9', icon:'mortarboard', t:'00:03',
-   msg:'플레이스 상세소개 <b>제2동3322호</b> 오타는 12/1 수정 횟수가 돌아오면 바로 잡을게요. 업종도 영어교육-일반으로 확인할게요.'},
+   msg:'플레이스는 대표키워드 5개·상세소개 <b>제2동 13322호</b>·업종 <b>영어교육-일반</b>까지 반영 확인했고, 학생 상담·당근 광고와 함께 <b>완료함</b>으로 내렸어요. 오늘은 <b>영어 웹툰 4화</b> 발행만 하면 되고, <b>영어 선생님 통화</b>도 오늘 목록에 올려 뒀어요.'},
   {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', icon:'gift', t:'00:03',
-   msg:'오후에 디너의여왕 <b>3건이 추가로 선정</b>됐어요 — <b>순삭곱창 대전태평점</b>(2인분 세트) · <b>춘천집닭갈비 산성점</b>(3만원) · <b>참새집</b>(5만원 식사권), 이제 누적 <b>17건 · 674,670원</b>(케이트 젤리쿠션 24,500원 포함)이에요. 세 건 모두 <b>12/17까지</b> 리뷰이고 예약이 필수라 날짜만 정해 주시면 바로 보낼 예약 문자 문구를 준비해 둘게요 — 순삭곱창은 <b>카카오톡 010-4488-4486(3~4일 전)</b>, 춘천집은 <b>전화 010-4174-8816(화·수·목 18~20시)</b>, 참새집은 <b>문자 010-8316-2328(일~목 밤 8시 이후)</b>예요. 아까 샌 상백 5만원 · 을지로 연탄구이는 예약 없이 방문이라 그것도 날짜만 정하면 돼요.'},
+   msg:'어제 밤 <b>케이트 젤리쿠션 24,500원</b>까지 넣어 누적 <b>17건 · 674,670원</b>이에요. <b>케이트 배송지 폼</b>이 아직이라 오늘 꼭 넣어 주세요(12/11부터 배송). 디너의여왕 3건은 <b>2~4일 전 예약</b>이라 날짜만 정해 주시면 문구 보내 드릴게요 — 순삭곱창 카톡 010-4488-4486 · 춘천집 010-4174-8816 · 참새집 010-8316-2328. 라라코스트는 오늘 19:30이에요.'},
   {who:'투자팀장', role:'투자', c:'#7FA6C6', bg:'#E8F1F8', icon:'chart', t:'00:04',
    msg:'08:00 브리핑 준비 완료. BTQ는 <b>$1 미달</b> 구간이라 신규 매수는 말렸고, 두산퓨얼셀은 내년 하반기 흑자 전환 관점으로 봅니다.'},
   {who:'20억', role:'대장', c:'#A98BD6', bg:'#F3E8FB', icon:'face', t:'00:05', hl:true,
-   msg:'원장님, 오늘 결정은 <b>3개</b>만 하시면 돼요. ① 당근 광고 연장? ② 임대차 통보? ③ 노란우산 300만? 나머지 77건 신청·발표 확인은 제가 다 돌립니다.'},
+   msg:'원장님, 오늘은 결정보다 <b>손이 가는 날</b>이에요. ① <b>케이트 배송지 폼</b> ② <b>성호·설아</b>와 <b>영어 선생님</b> 전화 2건 ③ 저녁 <b>19:30 라라코스트</b>. <b>충남 전입</b>은 12/31까지라 이번 주에 응시할 시·군만 정해 주시면 서류 순서를 제가 짜 둘게요.'},
   {who:'인삼이', role:'고양이', c:'#C3936A', bg:'#F8EFE5', icon:'cat-caramel', t:'00:05',
    msg:'야옹. (원장님 오늘도 화이팅)'}
 ];
@@ -953,6 +990,10 @@ function renderSheet(p){
           ${t.link?`<a class="lnk" href="${t.link.href}" target="_blank" rel="noopener">${t.link.t} ↗</a>`:''}
         </div>
       </li>`).join('')}</ul>` : '';
+  const done = p.doneTasks ? `<details class="donebox" open>
+      <summary><span class="dtick">✓</span> 완료된 업무 <span class="dcnt">${p.doneTasks.length}건</span></summary>
+      <ul class="donelist">${p.doneTasks.map(d=>`<li><span class="dck">✓</span><div><b>${d[0]}</b><span>${d[1]}</span></div></li>`).join('')}</ul>
+    </details>` : '';
   const timeline = p.timeline ? `<ul class="timeline">${p.timeline.map(x=>`
       <li class="${x.today?'today':''}">
         <div class="dt">${x.d}<small>${x.w}${x.dd?` · <em style="font-style:normal;color:#B9543F;font-weight:850">${ddText(x.dd)}</em>`:''}</small></div>
@@ -970,7 +1011,7 @@ function renderSheet(p){
       <button class="xbtn" aria-label="닫기" onclick="closePanel()"><svg class="ic" width="12" height="12" aria-hidden="true"><use href="#ic-close"></use></svg></button>
     </div>
     <div class="summary">${p.summary}</div>
-    ${stats}${wins}${tasks}${timeline}
+    ${stats}${wins}${tasks}${done}${timeline}
     <div class="sheet-foot">${I('bot',14)} 이 보고는 원장님 기록에서 자동으로 다시 그려져요 · 무료</div>
   </article>`;
 }
@@ -998,7 +1039,7 @@ select('command', false);
 
 /* chat */
 document.getElementById('chatbody').innerHTML =
-  `<div class="datechip"><span>2026년 12월 1일 화요일</span></div>` +
+  `<div class="datechip"><span>2026년 12월 3일 목요일</span></div>` +
   CHAT.map(m=>`
     <div class="msg">
       <div class="pf" style="background:${m.bg}">${I(m.icon,18)}</div>
