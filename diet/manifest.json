@@ -6,10 +6,11 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF5E9",
-  "theme_color": "#FBF4E7",
+  "background_color": "#FBF3E6",
+  "theme_color": "#FBF3E6",
   "icons": [
-    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-180.png?v=2", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
