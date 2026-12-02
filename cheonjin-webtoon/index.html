@@ -540,10 +540,16 @@ function cardHTML(ep){
       ${actionsHTML(ep)}
     </article>`;
   }
+  const hasText = !!(ep.body && ep.hashtags);
   return `<article class="card planned" id="ep-${ep.no}">${head}
     <h2>${esc(ep.title)}</h2>
     <p class="kw">대표 키워드 · <b>${esc(ep.keyword)}</b></p>
-    <p class="coming">⏳ 매일 메일 수신 시 자동 추가 예정</p>
+    <p class="coming">⏳ ${esc(ep.statusNote || '매일 메일 수신 시 자동 추가 예정')}</p>
+    ${hasText ? `<div class="actions">
+      <button class="btn" data-act="title" data-no="${ep.no}"><span class="ico">T</span> 제목 복사</button>
+      <button class="btn" data-act="body" data-no="${ep.no}"><span class="ico">¶</span> 본문 복사</button>
+      <button class="btn" data-act="tags" data-no="${ep.no}"><span class="ico">#</span> 해시태그 복사</button>
+    </div>` : ''}
   </article>`;
 }
 
