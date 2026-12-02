@@ -934,14 +934,18 @@ function renderChart(){
     s += '<path class="aline" d="'+path+'"/>';
   }
 
+  let lastLabelY = null;
   pts.forEach(p=>{
     const isToday = p.d === TODAY;
     if(isToday) s += '<circle class="apulse" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="9"/>';
     s += '<circle class="adot'+(isToday?' today':'')+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(isToday?4.2:3.5)+'"/>';
-    /* 수치 라벨: 위쪽 여유 없으면 아래로 */
-    let ly2 = p.y - 8;
+    /* 수치 라벨: 위쪽 여유가 없거나 앞 라벨과 겹치면 아래로 */
+    let below = false;
+    if(p.y - 8 < pt + 2) below = true;
+    if(!below && lastLabelY !== null && Math.abs((p.y-8) - lastLabelY) < 11) below = true;
+    let ly2 = below ? p.y + 13 : p.y - 8;
+    lastLabelY = ly2;
     let anchor = 'middle';
-    if(ly2 < pt + 2) ly2 = p.y + 13;
     if(p.i === 0) anchor = 'start';
     if(p.i === n-1) anchor = 'end';
     const xoff = anchor==='start' ? 2 : (anchor==='end' ? -2 : 0);
