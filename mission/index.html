@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 17건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 18건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>674,670원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>709,670원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-03 기준</b> 당첨 17건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-03 기준</b> 당첨 18건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-03 기준 당첨 17건
+   데이터 — 2026-12-03 기준 당첨 18건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -599,6 +599,47 @@ const MISSIONS = [
       {t:'사진 슬라이드 금지 — 직접 촬영·편집 영상만'}
     ],
     note:'밤 8시부터 여는 집이라 저녁 수업 끝나고 가기 좋아요. 이 집은 문자만 받으니 전화 대신 문자로 날짜·시간을 남기세요.'
+  },
+  {
+    id:'kkeut',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'끝 대흥동 본점 7차 (대전 중구)',
+    benefit:'<b>3만5천원 체험권</b> · 2인 1팀 · 추가금 본인부담',
+    value:'35,000원',
+    due:'2026-12-25',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      bookLabel:'네이버 예약 필요',
+      bookingNote:'방문 1일 전 네이버 예약 필수',
+      window:'체험 12/11(금)~12/25(금)',
+      hours:'일~목 17:00~24:00 (금·토·공휴일 전날 체험 불가)',
+      addr:'대전 중구 대흥동 465-1',
+      map:'https://naver.me/xeAfcrxL',
+      cond:'방문 1일 전 네이버 예약 필수 · 예약 정보란에 "디너+휴대폰 뒷번호 4자리" 기재 · 당일은 방문 1시간 전까지만 예약 · 매장에서 초대권 제시'
+    },
+    steps:[
+      {id:'call', label:'네이버 예약하기 (아직 안 됨)'},
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1682407'},
+      {label:'매장 지도', href:'https://naver.me/xeAfcrxL'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
+      {t:'직접 촬영·편집만 — <strong>사진 슬라이드 금지</strong>(피드는 재업로드 요청)', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #대전대흥동술집 #대전대흥동맛집 #대전맛집', hot:true},
+      {t:'제목에 <strong>“대전 대흥동 안주 맛집”</strong> 필수 · “1차로 가기 좋은 술집” 기재', hot:true},
+      {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong> — 적발 시 비용 청구', hot:true},
+      {t:'수작업 찹스테이크 · 아롱사태 전골 · 수비드 수육 · 로제치킨 파스타 강조, 가장 잘 나온 음식 사진을 썸네일로'},
+      {t:'넓은 매장·편한 분위기, 가성비 좋은 안주·술집이라는 점 강조 · 오는 길 안내도 자세히'}
+    ],
+    note:'선정은 빨리 났지만 체험은 12/11부터예요. 일~목 저녁 17시 이후(수업 끝나고)로 날짜를 정해 1일 전에 네이버 예약하고, 예약란에 “디너+휴대폰 뒷번호 4자리”를 적으면 돼요.'
   },
   {
     id:'yukcheop',
@@ -1165,7 +1206,7 @@ function cardHtml(m){
 
   let booking = '';
   if(m.visit && m.visit.booking && st==='active' && !isChecked(m,'call')){
-    booking = '<span class="dday soon">예약 전화 필요</span>';
+    booking = '<span class="dday soon">'+(m.visit.bookLabel||'예약 전화 필요')+'</span>';
   }
 
   let rows = '';
@@ -1174,7 +1215,7 @@ function cardHtml(m){
     if(v.at && v.confirmed){
       rows += '<div class="confirmbox"><span class="ci">'+icon('cal',15)+'</span><span class="ct">예약 확정<b>'+mdw(v.at)+' '+hm(v.at)+'</b></span></div>';
     } else if(v.booking){
-      rows += '<div class="confirmbox"><span class="ci">'+icon('phone',15)+'</span><span class="ct">예약 아직 안 됨<b>방문 2~3일 전 전화 필수</b></span></div>';
+      rows += '<div class="confirmbox"><span class="ci">'+icon('phone',15)+'</span><span class="ct">예약 아직 안 됨<b>'+(v.bookingNote||'방문 2~3일 전 전화 필수')+'</b></span></div>';
     } else if(v.walkin){
       rows += '<div class="confirmbox"><span class="ci">'+icon('door',15)+'</span><span class="ct">예약 없이 방문<b>현장에서 초대권 제시 → 사용처리</b></span></div>';
     }
