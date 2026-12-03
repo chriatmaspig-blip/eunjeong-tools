@@ -827,15 +827,17 @@ const MISSIONS = [
     value:'26,670원',
     due:'2026-12-16',
     dueLabel:'리뷰 마감 (12/2~12/16)',
-    ship:{status:'12/1 선정 · 2~3일 내 발송(송장 문자)', channel:'인스타 @lunaris_now · 릴스'},
+    ship:{status:'12/1 선정 · 수령 완료 · 12/3 릴스 업로드 + 디너의여왕 리뷰 등록 완료', channel:'인스타 @lunaris_now · 릴스'},
     steps:[
       {id:'receive', label:'택배 수령'},
       {id:'shoot', label:'촬영 · 편집'},
       {id:'upload', label:'인스타 릴스 업로드'},
       {id:'submit', label:'디너의여왕 리뷰 등록'}
     ],
+    seed:['receive','shoot','upload','submit'],
     links:[
       {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1662629'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DgfPJFgzBbA'},
       {label:'구매 링크', href:'https://smartstore.naver.com/sedaramjwi_korea/products/13655725375'}
     ],
     mission:[
@@ -847,7 +849,7 @@ const MISSIONS = [
       {t:'본문에 구매 링크 첨부'},
       {t:'경쟁 124명 / 모집 10명'}
     ],
-    note:'송장은 문자로 와요. 받으면 개봉 컷을 먼저 찍어 두면 릴스 만들기 쉬워요.'
+    note:'12/3 인스타 릴스 업로드 → 디너의여왕 리뷰 등록까지 끝냈어요. 릴스는 6개월 전체공개만 유지하면 됩니다.'
   },
   {
     id:'mentis',
@@ -1026,6 +1028,14 @@ try{
   if (raw) db = Object.assign(db, JSON.parse(raw) || {});
 }catch(e){ db = { checked:{}, doneOrder:[] }; }
 if(!db.checked) db.checked = {};
+
+/* 2026-12-03 세다람쥐 마카다미아 — 릴스 업로드·디너의여왕 리뷰 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig) db.mig = {};
+if(!db.mig.macadamiaDone1203){
+  db.checked['macadamia'] = ['receive','shoot','upload','submit'];
+  db.mig.macadamiaDone1203 = 1;
+  save();
+}
 
 function save(){
   try{
