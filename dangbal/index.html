@@ -498,7 +498,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <div class="tiles">
       <div class="tile">
         <span class="t">총 신청</span>
-        <span class="v"><span id="tTotal">145</span><small>건</small></span>
+        <span class="v"><span id="tTotal">150</span><small>건</small></span>
       </div>
       <div class="tile win">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>당첨</span>
@@ -506,7 +506,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       </div>
       <div class="tile wait">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-clock"></use></svg>발표 대기</span>
-        <span class="v"><span id="tWait">117</span><small>건</small></span>
+        <span class="v"><span id="tWait">122</span><small>건</small></span>
       </div>
       <div class="tile lose">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg>미선정</span>
@@ -550,7 +550,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <span class="ni"><svg class="ic" aria-hidden="true"><use href="#ic-info"></use></svg></span>
     <div>
       <b>이 숫자, 어떻게 나온 건가요</b>
-      <p id="noteBody">총 신청 145건 = 리뷰노트 49 · 클립뷰 21 · 디너의여왕 31 · 미블 14 · 택배의여왕 8 · 포블로그 6 · 인스타 직접응모 8 · 무료응모·공모전 5 · 체험뷰 1. 12/3에 클립뷰 21건 · 리뷰노트 13건 · 디너의여왕 4건 · 미블 2건 · 포블로그 2건 · 체험뷰 1건을 새로 신청했어요. 클립뷰는 상시 모집이라 발표일이 공지되지 않아 <b>‘발표 미정’</b>으로 맨 아래에 뭉쳐 뒀어요. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
+      <p id="noteBody">총 신청 150건 = 리뷰노트 49 · 클립뷰 21 · 디너의여왕 31 · 미블 14 · 택배의여왕 8 · 포블로그 6 · 인스타 직접응모 8 · 무료응모·공모전 5 · 투잡커넥트 2 · 체험뷰 1 · 레뷰 5. 12/3에 클립뷰 21건 · 리뷰노트 13건 · 디너의여왕 4건 · 미블 2건 · 포블로그 2건 · 체험뷰 1건 · 레뷰 5건을 새로 신청했어요(레뷰는 7건 중 삼층다락방 수업 충돌·청담이상 마감으로 5건). 클립뷰는 상시 모집이라 발표일이 공지되지 않아 <b>‘발표 미정’</b>으로 맨 아래에 뭉쳐 뒀어요. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
     </div>
   </div>
 
@@ -577,7 +577,8 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     {key:'insta',      name:'인스타 직접응모',      sub:'@lunaris_now',     ic:'camera', tone:'#E0937B', tonebg:'#FBEDE7', tone2:'#A85F45'},
     {key:'free',       name:'무료응모·공모전',      sub:'공공기관 · 공모',   ic:'ticket', tone:'#D9A057', tonebg:'#FBF1E0', tone2:'#8A5C24'},
     {key:'clipview',   name:'클립뷰',              sub:'클립뷰.kr',        ic:'camera', tone:'#7C93AD', tonebg:'#EDF1F6', tone2:'#4A6076'},
-    {key:'chvu',       name:'체험뷰',              sub:'chvu.co.kr',       ic:'ticket', tone:'#C98BA6', tonebg:'#FBEDF2', tone2:'#94506C'}
+    {key:'chvu',       name:'체험뷰',              sub:'chvu.co.kr',       ic:'ticket', tone:'#C98BA6', tonebg:'#FBEDF2', tone2:'#94506C'},
+    {key:'revu',       name:'레뷰',                sub:'revu.net',         ic:'pen',    tone:'#9A7BB8', tonebg:'#F3EDFA', tone2:'#6A4C8A'}
   ];
 
   /* ── 실제 기록 기반 데이터 (체험단_택배_신청내역.md · 당첨_달력.json) ── */
@@ -755,7 +756,14 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['clv-hangwa4','clipview','[은정] 한과 만월 3단 선물세트(+조청)','배송형 · 블로그 · 4/1 · cp 1724222606','2027-01-01','wait',0],
 
     /* 체험뷰 1 (12/3 10:46 첫 신청 · 모집 12.12 마감 · 발표일 미공지) */
-    ['cv-modu','chvu','모두의꽃 (대전 서구 관저동)','방문형 · 꽃다발(랜덤) 35,000원 · 2/10 · 일요일 휴무·최소 2일 전 예약 · 사진 20장·1,700자·영수증리뷰 · 리뷰 12/26','2027-01-01','wait',35000]
+    ['cv-modu','chvu','모두의꽃 (대전 서구 관저동)','방문형 · 꽃다발(랜덤) 35,000원 · 2/10 · 일요일 휴무·최소 2일 전 예약 · 사진 20장·1,700자·영수증리뷰 · 리뷰 12/26','2027-01-01','wait',35000],
+
+    /* 레뷰 5 (12/3 10:41~11:25 신청 · 캡처 7건 중 5건 · 삼층다락방 수업 충돌·청담이상 마감으로 제외) */
+    ['rv-daeheung','revu','[대전] 대흥육회','방문형 · 2인 기준 한상 택1(뭉티기한상 or 육회한상) · 신청 4/11 · 금·토 18~19시만·1인 방문 불가·1일 전 예약 필수','2026-12-10','wait',0],
+    ['rv-sisa','revu','[대전] 시사어학원','수강형 · 토익·일본어·중국어 중 택1 1개월 수강(희망 1순위 일본어 회화) · 신청 6/3 · 평일 10~22시·토 10~17시','2026-12-07','wait',0],
+    ['rv-byeolpc','revu','[대전] 별PC카페','방문형 · PC 2시간 + 2만원 매점·식사 이용권 · 신청 9/3 · 수~일 14~22시(월·화·공휴일 불가)','2026-12-08','wait',20000],
+    ['rv-holmes','revu','[대전] 홈즈앤루팡 대전은행점','방문형 · 3시간 이용권 + 1인1음료 + 스낵 2 · 신청 18/5 · 평일 13~22시만·1인 체험 불가(2~4인)','2026-12-08','wait',0],
+    ['rv-jangsu','revu','[대전] 장수촌 중리점','방문형 · 2인 누룽지닭백숙 + 음료 1(51,000원 상당) · 신청 5/6 · 11~21시(L.O 20:30)·토·일·공휴일 불가·2·4째주 수요일 휴무','2026-12-10','wait',51000]
   ];
 
   var DATE_LABEL = {
