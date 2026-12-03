@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 18건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 19건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>709,670원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>747,670원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-03 기준</b> 당첨 18건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-03 기준</b> 당첨 19건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-03 기준 당첨 18건
+   데이터 — 2026-12-03 기준 당첨 19건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -719,6 +719,46 @@ const MISSIONS = [
       {t:'업로드만 하고 끝내면 안 돼요 — <strong>리뷰노트에 URL 등록</strong>까지 해야 완료', hot:true}
     ],
     note:'예약은 끝났고 방문만 남았어요. 방문 다음 날 올려두면 12/14 마감에 쫓기지 않아요.'
+  },
+  {
+    id:'cheongdam',
+    kind:'visit',
+    platform:'미블',
+    title:'[대전 가오동] 청담고등어',
+    benefit:'화덕생선구이 <b>고등어1미+볼락1미+가자미1미+솥밥2인</b> · 2인 1팀 · 추가 주문은 본인부담 · 표기 금액 없어 <b>2인 모듬구이세트 38,000원</b> 기준 추산',
+    value:'38,000원',
+    due:'2026-12-16',
+    dueLabel:'체험·리뷰 마감 (방문 후 4일 이내 업로드)',
+    visit:{
+      at:null,
+      window:'체험 12/4(금)~12/16(수)',
+      hours:'매일 11:10~21:00 (브레이크 15:30~17:00 · 라스트오더 20:20) · 매장 공지상 수요일 정기휴무',
+      phone:'0507-1487-9233',
+      phoneNote:'최소 1일 전 예약 필수 · 당일 예약 불가 (미블 화면에는 예약번호 없이 “예약없이 방문”으로 표기 — 전화로 날짜 확인 권장)',
+      addr:'대전 동구 대전로448번길 70 1층',
+      map:'https://map.naver.com/p/entry/place/1936486414',
+      cond:'2인 1팀 · 추가주문/추가비용 본인부담 · 테이크아웃·남은음식 포장 불가 · 타쿠폰·이벤트 중복 불가 · 노쇼 시 페널티'
+    },
+    steps:[
+      {id:'call', label:'매장에 전화해 방문일 예약 (0507-1487-9233)'},
+      {id:'visit', label:'방문 · 릴스 촬영 · 관리자에게 사용하기 버튼 제시'},
+      {id:'upload', label:'인스타 릴스 업로드 (30초 이상)'},
+      {id:'submit', label:'미블에 리뷰 URL 등록 (방문 후 4일 이내)'}
+    ],
+    seed:['call'],
+    links:[
+      {label:'캠페인 보기', href:'https://mrblog.net/campaigns/1156196'}
+    ],
+    mission:[
+      {t:'당첨확인 완료 (12/3 22:37) — <strong>확인된 캠페인 1</strong>로 마이페이지에 잡힘', hot:true},
+      {t:'<strong>인스타그램 릴스 30초 이상</strong> 필수 — 피드·스토리 불가', hot:true},
+      {t:'본문에 <strong>업체명 · 주소 · 전화번호</strong> + <strong>#협찬</strong>', hot:true},
+      {t:'해시태그 9개 전부: #청담고등어 #가오동생선구이 #대전생선구이 #대전생선구이맛집 #가오동맛집 #가오동생선구이맛집 #가오동회식장소 #가오동화덕생선구이 #대전가족모임', hot:true},
+      {t:'<strong>방문 후 4일 이내</strong> 업로드 · 매장 인테리어와 제공 서비스를 상세히 · 콘텐츠 6개월 유지'},
+      {t:'<strong>매장 방문 전에 사용하기 버튼을 누르면 사용 불가</strong> — 매장에서 관리자에게 보여주고 관리자가 클릭'},
+      {t:'부정적인 표현·광고에 부적합한 사진은 수정 요청될 수 있어요'}
+    ],
+    note:'자정 마감 직전에 당첨확인을 눌러 살렸어요. 12/16이 수요일 정기휴무라 그 전에 다녀오는 게 안전하고, 전화 예약이 필수라 날짜만 정해 주시면 예약 문구를 바로 만들어 드릴게요.'
   },
   {
     id:'ginger',
