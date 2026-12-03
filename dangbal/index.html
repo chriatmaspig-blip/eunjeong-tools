@@ -469,7 +469,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <p class="lead">신청한 곳, 결과 나온 곳, 아직 기다리는 곳을 한 번에 봐요.<br>아래 항목의 <b>대기 · 당첨 · 미선정</b>을 누르면 위 퍼센트가 바로 다시 계산돼요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-calendar"></use></svg>오늘 발표 <b id="pillToday">0건</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-clock"></use></svg>다음 당발 <b id="pillNext">12/03 · 8건</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-clock"></use></svg>다음 당발 <b id="pillNext">12/04 · 23건</b></span>
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cash"></use></svg>누적 당첨 <b id="pillMoney">709,670원</b></span>
     </div>
 
@@ -484,21 +484,21 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <div class="scoretop">
       <div class="donut" id="donut" role="img" aria-label="결과 나온 것 기준 당첨률">
         <div class="donut-in">
-          <b id="rateMain">78.3%</b>
+          <b id="rateMain">64.3%</b>
           <span>결과 기준 당첨률</span>
         </div>
       </div>
       <div class="scorenum">
-        <div class="k">결과 나온 <b id="decided">23</b>건 중 <b id="winIn">18</b>건 당첨</div>
+        <div class="k">결과 나온 <b id="decided">28</b>건 중 <b id="winIn">18</b>건 당첨</div>
         <div class="barwrap"><div class="bar" id="totalBar"></div></div>
-        <div class="barlab">전체 신청 대비 <b id="rateAll">17.8%</b></div>
+        <div class="barlab">전체 신청 대비 <b id="rateAll">12.4%</b></div>
         <div class="money"><svg class="ic" aria-hidden="true"><use href="#ic-cash"></use></svg>누적 당첨 <b id="money">709,670원</b></div>
       </div>
     </div>
     <div class="tiles">
       <div class="tile">
         <span class="t">총 신청</span>
-        <span class="v"><span id="tTotal">101</span><small>건</small></span>
+        <span class="v"><span id="tTotal">145</span><small>건</small></span>
       </div>
       <div class="tile win">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg>당첨</span>
@@ -506,11 +506,11 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       </div>
       <div class="tile wait">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-clock"></use></svg>발표 대기</span>
-        <span class="v"><span id="tWait">78</span><small>건</small></span>
+        <span class="v"><span id="tWait">117</span><small>건</small></span>
       </div>
       <div class="tile lose">
         <span class="t"><svg class="ic" aria-hidden="true"><use href="#ic-x"></use></svg>미선정</span>
-        <span class="v"><span id="tLose">5</span><small>건</small></span>
+        <span class="v"><span id="tLose">10</span><small>건</small></span>
       </div>
     </div>
   </section>
@@ -550,7 +550,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     <span class="ni"><svg class="ic" aria-hidden="true"><use href="#ic-info"></use></svg></span>
     <div>
       <b>이 숫자, 어떻게 나온 건가요</b>
-      <p id="noteBody">총 신청 101건 = 리뷰노트 36 · 디너의여왕 27 · 택배의여왕 8 · 미블 11 · 투잡커넥트 2 · 포블로그 4 · 인스타 직접응모 8 · 무료응모·공모전 5. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
+      <p id="noteBody">총 신청 145건 = 리뷰노트 49 · 클립뷰 21 · 디너의여왕 31 · 미블 14 · 택배의여왕 8 · 포블로그 6 · 인스타 직접응모 8 · 무료응모·공모전 5 · 체험뷰 1. 12/3에 클립뷰 21건 · 리뷰노트 13건 · 디너의여왕 4건 · 미블 2건 · 포블로그 2건 · 체험뷰 1건을 새로 신청했어요. 클립뷰는 상시 모집이라 발표일이 공지되지 않아 <b>‘발표 미정’</b>으로 맨 아래에 뭉쳐 뒀어요. 결과 기준 당첨률은 당첨 ÷ (당첨+미선정), 전체 대비는 당첨 ÷ 총 신청이에요. 공공기관 설문·퀴즈 자동응모 133건은 대부분 5천~1만원권이고 아직 당첨 확인 전이라 여기서는 따로 뺐어요.</p>
     </div>
   </div>
 
@@ -575,13 +575,15 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     {key:'forblog',    name:'포블로그',            sub:'4blog.net',        ic:'doc',    tone:'#6FA6A0', tonebg:'#E8F2F0', tone2:'#3F6F6A'},
     {key:'tojob',      name:'투잡커넥트',          sub:'tojobcn.com',      ic:'people', tone:'#A98BD6', tonebg:'#F1E9FA', tone2:'#6B4FA0'},
     {key:'insta',      name:'인스타 직접응모',      sub:'@lunaris_now',     ic:'camera', tone:'#E0937B', tonebg:'#FBEDE7', tone2:'#A85F45'},
-    {key:'free',       name:'무료응모·공모전',      sub:'공공기관 · 공모',   ic:'ticket', tone:'#D9A057', tonebg:'#FBF1E0', tone2:'#8A5C24'}
+    {key:'free',       name:'무료응모·공모전',      sub:'공공기관 · 공모',   ic:'ticket', tone:'#D9A057', tonebg:'#FBF1E0', tone2:'#8A5C24'},
+    {key:'clipview',   name:'클립뷰',              sub:'클립뷰.kr',        ic:'camera', tone:'#7C93AD', tonebg:'#EDF1F6', tone2:'#4A6076'},
+    {key:'chvu',       name:'체험뷰',              sub:'chvu.co.kr',       ic:'ticket', tone:'#C98BA6', tonebg:'#FBEDF2', tone2:'#94506C'}
   ];
 
   /* ── 실제 기록 기반 데이터 (체험단_택배_신청내역.md · 당첨_달력.json) ── */
   /* [id, site, 이름, 상세, 발표일, 초기상태, 당첨금액] */
   var RAW = [
-    /* 리뷰노트 36 */
+    /* 리뷰노트 49 */
     ['rn-documento','reviewnote','도큐멘토 스크랩북 캘린더 2027','17,500원 상당 · 배송형','2026-12-04','wait',17500],
     ['rn-mallang','reviewnote','말랑곳간 카스테라·쑥·초코·옥수수','2box · 배송형','2026-12-04','wait',0],
     ['rn-sanbi','reviewnote','산비 Naked MongShield 펫샴푸바 90g','24,000원 · 배송형','2026-12-04','wait',24000],
@@ -619,7 +621,22 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['rn-teamcook','reviewnote','팀쿡 가오점 4만원 식사권','방문형 · 2인 이상 · 스테이크 필수 · 월~금·일 11:00~20:30(브레이크 15:30~17:00, 토 불가) · 신청 5/20','2026-12-11','wait',40000],
     ['rn-eastfit','reviewnote','이스트핏 (대전 동구 가오동)','방문형 · PT 3회 + 헬스장 2개월 · 인스타 피드 사진 3장·100자·계정 태그 · 월~토 09~22시 당일예약 가능 · 신청 1/5','2026-12-11','wait',0],
 
-    /* 디너의여왕 27 */
+    /* — 2026-12-03 신청 13건 (인스타 4 · 블로그 9) — */
+    ['rn-woorihwesa','reviewnote','우리회사 (대전 중구 문화동) 인스타','방문형·포장 · 38,000원 알바님 초밥포장 1개 · 20/3 · 신청 11/30~12/10 · 브레이크 14~17시 · 리뷰 12/24','2026-12-11','wait',38000],
+    ['rn-hanjeom','reviewnote','한점갈매기 (대전 중구 오류동) 인스타','방문형 · 식사 3만원(초과분 결제) · 4/4 · 화~금·일 15~21시(월 휴무) · 4인 이하 현장 시식 · 리뷰 12/26','2026-12-13','wait',30000],
+    ['rn-jjokjjok','reviewnote','쪽쪽갈비 (대전 동구 가양동) 인스타','방문형 · 4만원 식사권 · 7/4 · 17~22시 당일 예약 가능 · 리뷰 12/26','2026-12-13','wait',40000],
+    ['rn-siin','reviewnote','시인안마원 (대전 서구 갈마동) 인스타','방문형 · 커플마사지 90분 9만원 또는 1인 80분 8만원 · 2/3 · 월~금 12~19시 당일 예약 불가 · 리뷰 12/27','2026-12-14','wait',90000],
+    ['rn-drawingbalance','reviewnote','드로잉밸런스 속눈썹펌 (대전 중구) 블로그','방문형 · 속눈썹펌 3만원 · 9/5 · 월~금 11~18시 당일 예약 불가(문자 예약) · 사진 15장·1,000자 · 리뷰 12/24','2026-12-11','wait',30000],
+    ['rn-wooaphoto','reviewnote','우아사진관 (대전 동구 가오동) 블로그','방문형 · 증명·여권·취업사진 중 택1 · 6/7 · 매일 12~18:30 예약 없이 촬영 · 리뷰 12/24','2026-12-11','wait',0],
+    ['rn-yussine','reviewnote','유씨네부엌 (대전 중구) 블로그','방문형 · 3만2천원 식사(2인 이상) · 20/20 · 매일 11~21시(브레이크 14:30~17시) · 리뷰 12/25','2026-12-12','wait',32000],
+    ['rn-stepup','reviewnote','스텝업 (대전 중구) 블로그','방문형 · 게임 1회 체험권(최대 4인 28,000원) · 7/20 · 평일만(주말·공휴일 불가) · 리뷰 12/25','2026-12-12','wait',28000],
+    ['rn-eyelike','reviewnote','아이라이크 안경원 (대전 중구) 블로그','방문형 · 안경+렌즈 8만원 지원 · 4/10 · 월~토 11~19시 당일 예약 불가 · 매장 브랜드 10초 영상 필수 · 리뷰 12/26','2026-12-13','wait',80000],
+    ['rn-imageglass','reviewnote','이미지안경 부사점 (대전 중구) 블로그','방문형 · 안경·선글라스 8만원 지원 · 7/5 · 10:30~19시(화 휴무) 당일 예약 불가 · 리뷰 12/26','2026-12-13','wait',80000],
+    ['rn-temiro','reviewnote','테미로카페 (대전 중구) 블로그','방문형 · 우리밀 슈톨렌 25,000원 · 21/10 · 월~금 07~18시 당일 예약 불가 · 리뷰 12/26','2026-12-13','wait',25000],
+    ['rn-migonggan','reviewnote','미공간대흥점 (대전 중구) 블로그','방문형 · 6만원 이하 이달의 아트 · 13/3 · 월~금 11~17시 당일 예약 가능 · 손톱 상태 확인 후 진행 · 리뷰 12/26','2026-12-13','wait',60000],
+    ['rn-blanc','reviewnote','블랑비네일 (대전 동구 용전동) 블로그','방문형 · 손젤 기본(타샵 제거·글리터·자석젤 추가비용) · 14/10 · 월~금 12~16시 문자 예약 · 리뷰 12/26','2026-12-13','wait',0],
+
+    /* 디너의여왕 31 */
     ['dq-yukcheop','dinner','육첩반상 대전은행동점 26차 (선정)','방문형 · 4만원 식사권 · 2인 1팀 · 예약 필수 · 리뷰 12/16까지','2026-12-01','win',40000],
     ['dq-honey','dinner','꿀고구마 특상 5kg','배송형','2026-11-30','wait',0],
     ['dq-crab','dinner','홍게 보일링크랩 밀키트','배송형','2026-11-30','wait',0],
@@ -627,7 +644,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['dq-tea','dinner','수제한차 4종 선물세트 40티백','배송형','2026-11-30','wait',0],
     ['dq-donut','dinner','미드림센터 크림치즈 도너츠','배송형','2026-11-30','wait',0],
     ['dq-soonsak','dinner','순삭곱창 대전태평점 11차 (선정)','방문형 · 2인분 세트(추산 29,500원) · 예약 필수(3~4일 전 카톡) · 매일 17~24시 · 12/3~12/17 방문 · 리뷰 12/17까지','2026-12-02','win',29500],
-    ['dq-banaba','dinner','바나바잎차 500ml×20병','49,000원 · 배송형','2026-12-03','wait',49000],
+    ['dq-banaba','dinner','바나바잎차 500ml×20병','49,000원 · 배송형 · 208명/10명 · 미선정','2026-12-03','lose',49000],
     ['dq-terminal','dinner','터미널숯불돼지구이 5차','방문형 · 무한리필 2인','2026-12-04','wait',0],
     ['dq-boksu','dinner','복수분식 본점 6차','방문형 · 2인','2026-12-04','wait',0],
     ['dq-kimfesto','dinner','심플리프로즌 김페스토 8차','배송형','2026-12-04','wait',0],
@@ -642,11 +659,17 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['dq-sanjang','dinner','산장 고깃집 38차','방문형 · 5만원 식사권 · 9/1명 · 미선정','2026-12-02','lose',0],
     ['dq-euljiro','dinner','을지로 연탄구이 병점점 (선정)','방문형 · 2인 1팀 · 돼지한근 or 치즈가리비+해산물 · 예약 불필요 · 12/3~12/17 방문 · 리뷰 12/17까지','2026-12-02','win',0],
     ['dq-chamsae','dinner','참새집 15차 (선정)','방문형 · 5만원 식사권 · 미니계란말이 필수 · 예약 필수(문자) · 일~목 20시~ · 12/3~12/17 방문 · 리뷰 12/17까지','2026-12-02','win',50000],
-    ['dq-tanbang','dinner','탄방70참치활어회 9차','방문형 · 4만원','2026-12-03','wait',40000],
+    ['dq-tanbang','dinner','탄방70참치활어회 9차','방문형 · 4만원 · 미선정','2026-12-03','lose',40000],
     ['dq-senkushi','dinner','센쿠시 6차 (대전 대흥동)','방문형 · 3만원 체험권 · 2인 1팀 · 화·수·목·일 18~21시 · 예약 필수 · 신청 1/3','2026-12-08','wait',30000],
     ['dq-oneultongdak','dinner','오늘통닭 대전대점 9차','방문형 · 3만원 식사권 · 2인 1팀 · 매일 19~23:30 · 주말가능 · 예약 필수 · 신청 1/2','2026-12-08','wait',30000],
     ['dq-777english','dinner','777영어학습지 2개월 수강권 3차','배송형(온라인 교재) · 초급/중급/실전 택1 · 얼굴 노출 없이 5컷+ · 신청 4/10','2026-12-08','wait',0],
     ['dq-gusto','dinner','구스토 화덕피자 31차 (대전 동구 용전동)','방문형 · 피자·깔조네 택1 + 파스타·라이스 택1 · 2인 1팀 · 주말 휴무·예약 필수 · 릴스 30~50초 · 신청 3/1','2026-12-09','wait',0],
+
+    /* — 2026-12-03 신청 4건 (인스타 릴스 · 끝 대흥동 7차는 위에서 선정 처리) — */
+    ['dq-curry','dinner','카레약방 18차 (대전 동구)','방문형 · 꿈돌이 카레·코코넛치킨카레·시금치마늘피자 4p · 2인 1팀 · 4/3 · 화~금 10:30~15:00(월 휴무·주말 불가) · 리뷰 12/24','2026-12-09','wait',0],
+    ['dq-midori','dinner','미도리컬러 50차 (대전 동구 소제동)','방문형 · 빙수 택1(망고·메론·복숭아·인절미팥) · 2인 1팀 · 3/1 · 평일 14~21시·주말 10:30~21시 · 리뷰 12/24','2026-12-09','wait',0],
+    ['dq-gwangju','dinner','광주서울곱창 대전롯데점 6차','방문형 · 10만원 식사권(2인 이상 1팀) · 15/3 · 입장 17~20시 · 리뷰 12/23','2026-12-08','wait',100000],
+    ['dq-violett','dinner','대전둔산꽃집 비올레뜨 20차','방문형 · 3만5천원 꽃다발 픽업 · 1/1 · 평일 10~18시(주말 휴무) · 리뷰 12/24','2026-12-09','wait',35000],
 
     /* 택배의여왕 8 */
     ['tq-heukmi','tqueens','[릴스][스낵큐] 저당 흑미비스킷 138-1차','배송형 · 저당 흑미비스킷 356g 1개 · 인스타 릴스 @lunaris_now · 리뷰 12/10~12/24','2026-12-09','wait',0],
@@ -658,30 +681,39 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['tq-cotton','tqueens','[릴스][코튼리빙] 40수 타월 10P 세트 8차','배송형 · 인스타 릴스 · 리뷰 12/9~12/23','2026-12-08','wait',0],
     ['tq-kkamang','tqueens','[까망숯] 자작나무장작 9kg 0차','배송형 · 인스타 사진 5장↑(실사용 포함)+영상 1개 · #협찬 맨 앞 · 180일 유지 · 리뷰 12/9~12/23','2026-12-08','wait',0],
 
-    /* 미블 11 */
+    /* 미블 14 */
     ['mb-pdrn','mrblog','PDRN 모션 바이브 아이 리프터','배송형 · 릴스 · 모집 25/5','2026-11-27','lose',0],
     ['mb-nangnang','mrblog','낭랑 (대전 신성동) (포기)','방문형 · 3만원 식사권 · 당첨 후 포기(미진행)','2026-11-30','win',30000],
-    ['mb-isescape','mrblog','도어이스케이프 NC대전유성','방문형 · 2인 44,000원','2026-12-03','wait',44000],
+    ['mb-isescape','mrblog','도어이스케이프 NC대전유성','방문형 · 2인 44,000원 · 미선정','2026-12-03','lose',44000],
     ['mb-hwachae','mrblog','화채업자 갈마점','방문형 · 2만원','2026-12-04','wait',20000],
     ['mb-bondi','mrblog','본디 대전관평점','방문형 · 4만원','2026-12-04','wait',40000],
-    ['mb-hanwoo','mrblog','대전한우정육식당','방문형 · 4만원','2026-12-03','wait',40000],
-    ['mb-cheongdam','mrblog','청담고등어','방문형 · 2인 생선구이','2026-12-03','wait',0],
+    ['mb-hanwoo','mrblog','대전한우정육식당','방문형 · 4만원 · 미선정','2026-12-03','lose',40000],
+    ['mb-cheongdam','mrblog','청담고등어','방문형 · 2인 생선구이 · 미선정','2026-12-03','lose',0],
     ['mb-hoe','mrblog','회뜨는돼지 (병점역)','방문형 · 3만원','2026-12-04','wait',30000],
     ['mb-kkachi','mrblog','까치식당 병점점','방문형 · 3만원','2026-12-04','wait',30000],
     ['mb-hwagye','mrblog','화계 (수원시청역)','방문형 · 3만원','2026-12-04','wait',30000],
     ['mb-shabtalk','mrblog','샤브톡톡 가오점 (대전 동구)','방문형 · 월남쌈 소고기샤브 성인 2인 식사권 · 릴스 30초 이상 · 최소 1일 전 예약 필수 · 신청 3/5','2026-12-07','wait',0],
 
-    /* 포블로그 4 */
+    /* — 2026-12-03 신청 2건 + 11/30 뼈뽕(누락 보완) — */
+    ['mb-maracheon','mrblog','마라천하 은행직영점 (대전 중구)','방문형 · 3만원 식사권 2인 · 인스타 릴스 30초↑ · 1/5 · 12~22시 · 최소 1일 전 예약 필수 · 리뷰 12/10~12/22','2026-12-09','wait',30000],
+    ['mb-wowadon','mrblog','와와돈 (대전 중앙로역)','방문형 · 3만원 식사권+메밀소바 · 블로그 · 영수증리뷰 필수 · 10/5 · 12~22시 · 리뷰 12/8~12/20','2026-12-07','wait',30000],
+    ['mb-bbyoppong','mrblog','뼈뽕 (대전 용문동)','방문형 · 5만원 식사권 2인 · 인스타 릴스 · 1/5 · 최소 2일 전 예약 필수 · 리뷰 12/8~12/20','2026-12-07','wait',50000],
+
+    /* 포블로그 6 */
     ['fb-byeoldalli','forblog','별리달리돈까스 은행점 80차 (대전 중구)','방문형 · 돈까스 세트+음료 · 주말 체험 불가 · 신청 8/5','2026-12-04','wait',0],
     ['fb-jeonggane','forblog','정가네곱창 (인스타) 1차 (대전 대흥동)','방문형 · 세트메뉴 4만원 상당 · 최소 1일 전 예약 필수 · 신청 4/3','2026-12-07','wait',40000],
     ['fb-mishoku','forblog','미쇼쿠 44차 (대전 대흥동)','방문형 · 3만원 식사권 · 화 휴무·금토·공휴일 전날 불가 · 17~20시 · 신청 10/10','2026-12-07','wait',30000],
     ['fb-byeoldal','forblog','대전역뷰라운지별달 14차 (대전 정동)','방문형 · 2인 식사+음료 · 주말 불가 · 신청 6/10','2026-12-06','wait',0],
 
+    /* — 2026-12-03 신청 2건 (정가네곱창은 12/2 신청분과 중복이라 제외) — */
+    ['fb-byeoldal-bunsik','forblog','대전역별달분식 5차 (대전 정동)','방문형 · 김밥 2줄(A안) 포장 · 7/10 · 09~20시(블로거) 하루 전 예약 · 영수증리뷰+네이버클립 필수 · 리뷰 12/18','2026-12-04','wait',0],
+    ['fb-someori','forblog','선화동소머리해장국 33차 (대전 중구)','방문형 · 한우소머리수육 중(3만원 상당)+곰탕·우거지탕 · 15/3 · 월 휴무·하루 전 예약 · 리뷰 12/22','2026-12-08','wait',30000],
+
     /* 투잡커넥트 2 */
     ['tj-brain','tojob','브레인시그널 60캡슐 1개월분','107,000원 · 인스타 릴스','2026-11-27','win',107000],
     ['tj-crab','tojob','프리미엄 알배기 간장게장 2마리','60,000원 · 배송형','2026-11-29','win',60000],
 
-    /* 인스타 직접응모 7 */
+    /* 인스타 직접응모 8 */
     ['ig-ginger','insta','오롯이담은생강 시트러스 20g×10포','@uncleberryhouse · DM 당첨','2026-11-27','win',14000],
     ['ig-rowce','insta','ROWCé 하이드라 글로우 세럼+크림','118,000원 · 인스타 피드/릴스 1건','2026-11-30','win',118000],
     ['ig-drtyni','insta','닥터티니 마이 퍼스트 엑소 세럼 샷 37ml','35,000원 · 글로시안/닥터티니 공식몰 정가 · 한진 517943995844','2026-12-01','win',35000],
@@ -691,16 +723,44 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
     ['ig-arvera','insta','아르베라 PDRN 리쥬샷 3종 세트','@arvera.official · 3명 추첨','2026-12-07','wait',0],
     ['ig-yuseong','insta','유성구의회 의회용어 초성퀴즈','성심당 교환권 60명','2026-12-08','wait',0],
 
-    /* 무료응모·공모전 4 */
+    /* 무료응모·공모전 5 */
     ['fr-price','free','한국소비자원 참가격 장보기 퀴즈','온누리상품권 1만/5천원','2026-12-04','wait',0],
     ['fr-kotsa','free','교통안전TV 패러글라이딩 안전다짐','투썸 아메리카노 100명','2026-12-04','wait',0],
     ['fr-foodpolis','free','식품진흥원 영문명칭 공모전 (KFIA)','커피 5만/5천원','2026-12-28','wait',0],
     ['fr-tourdoore','free','한국관광공사 관광두레 테마관 만족도 조사','네이버페이 포인트 5,000원 · 기프티쇼','2026-11-30','win',5000],
-    ['fr-honam-semi','free','호남권 반도체 첨단국가산업단지 브랜드 명칭 공모 (A·B안 2건)','대상 100만원 · 이메일 제출 완료 · 발표 12/18','2026-12-18','wait',0]
+    ['fr-honam-semi','free','호남권 반도체 첨단국가산업단지 브랜드 명칭 공모 (A·B안 2건)','대상 100만원 · 이메일 제출 완료 · 발표 12/18','2026-12-18','wait',0],
+
+    /* ── 2026-12-03 신규 사이트 ── */
+    /* 클립뷰 21 (12/3 00:45~01:05 신청 · 22건 중 인덕션 빵팬 1건 취소 · 상시 모집이라 발표일 미공지) */
+    ['clv-samgyeop','clipview','[대전/중구] 삼겹살·매운오징어 5만원 상당','방문형 · 블로그+클립 · 25/10 · cp 1784710291 · 선정 시 네이버 클립 영상 필요','2027-01-01','wait',50000],
+    ['clv-hongshrimp','clipview','[더씨] 홍새우살 1kg 200/300','배송형 · 블로그 · 10/4 · cp 1768202144','2027-01-01','wait',0],
+    ['clv-nail','clipview','[대전/중구] 네일·발각관리·속눈썹펌','방문형 · 블로그 · 택1 · 2/10 · 모집 12/16 마감 · 리뷰 12/29 · cp 1796102884','2027-01-01','wait',0],
+    ['clv-flatshoes','clipview','[포트] 여성 리본 호피 플랫 슈즈','배송형 · 블로그 · 그린 245 · 2/2 · cp 1763620180','2027-01-01','wait',0],
+    ['clv-susemi','clipview','[대쉬] 베어블 수세미 양면 2개','배송형 · 블로그 · 6/5 · cp 1755758021','2027-01-01','wait',0],
+    ['clv-hood','clipview','[굿나] 초등학생 양면 곰돌이 방한 후드모자','배송형 · 블로그 · 4/5 · cp 1763356741','2027-01-01','wait',0],
+    ['clv-doorbell','clipview','[터치] 액막이명태 도어벨 명주실','배송형 · 블로그 · 8/10 · cp 1744701474','2027-01-01','wait',0],
+    ['clv-bbangpan-gas','clipview','[동우] 국산 마미스타 오백원빵팬 (GAS 전용)','배송형 · 블로그 · 7/10 · cp 1751867126','2027-01-01','wait',0],
+    ['clv-mat-red','clipview','[아푸] 스트라이프 규조토 발매트 RED','배송형 · 블로그 · 11/10 · cp 1743409878','2027-01-01','wait',0],
+    ['clv-mat-ivory','clipview','[아푸] 스트라이프 규조토 발매트 아이보리롱','배송형 · 블로그 · 8/1 · cp 1768977139','2027-01-01','wait',0],
+    ['clv-mat-blue1','clipview','[아푸] 스트라이프 규조토 발매트 블루','배송형 · 블로그 · 14/9 · cp 1759127803','2027-01-01','wait',0],
+    ['clv-mat-blue2','clipview','[아푸] 스트라이프 규조토 발매트 블루','배송형 · 블로그 · 15/10 · cp 1761718954','2027-01-01','wait',0],
+    ['clv-rug-linen','clipview','[아뜨] 린넨 크로쉐 쇼파 러그','배송형 · 블로그 · 60x180 컬러 택1 · 5/1 · cp 1744617434','2027-01-01','wait',0],
+    ['clv-rug-cover','clipview','[아뜨] 쇼파 러그 커버 순면 워싱면','배송형 · 블로그 · 블루 60x180 · 6/2 · cp 1741317532','2027-01-01','wait',0],
+    ['clv-bbcream','clipview','[투비] 콜라겐캡슐 비비크림 SPF50+PA+++','배송형 · 블로그 · 5/1 · cp 1737705212','2027-01-01','wait',0],
+    ['clv-driver','clipview','[공구] 워크프로 드라이버 일자 3x75mm','배송형 · 블로그 · 1/1 · cp 1736476126','2027-01-01','wait',0],
+    ['clv-switch','clipview','[시엘] 다이아 스위치 2구 화이트','배송형 · 블로그 · 2/1 · cp 1767770411','2027-01-01','wait',0],
+    ['clv-hangwa1','clipview','[토담] 한과선물세트 조청유과 개별혼합 1호','배송형 · 블로그 · 7/3 · cp 1754378146','2027-01-01','wait',0],
+    ['clv-hangwa2','clipview','[토담] 한과선물세트 조청유과 프리미엄 1호','배송형 · 블로그 · 15/10 · cp 1754461271','2027-01-01','wait',0],
+    ['clv-hangwa3','clipview','[토담] 한과선물세트 개성약과유과 프리미엄 1호','배송형 · 블로그 · 13/10 · cp 1754289551','2027-01-01','wait',0],
+    ['clv-hangwa4','clipview','[은정] 한과 만월 3단 선물세트(+조청)','배송형 · 블로그 · 4/1 · cp 1724222606','2027-01-01','wait',0],
+
+    /* 체험뷰 1 (12/3 10:46 첫 신청 · 모집 12.12 마감 · 발표일 미공지) */
+    ['cv-modu','chvu','모두의꽃 (대전 서구 관저동)','방문형 · 꽃다발(랜덤) 35,000원 · 2/10 · 일요일 휴무·최소 2일 전 예약 · 사진 20장·1,700자·영수증리뷰 · 리뷰 12/26','2027-01-01','wait',35000]
   ];
 
   var DATE_LABEL = {
-    '2026-12-28': { md:'12/28~31', long:'12월 28일 ~ 31일 (월~목)' }
+    '2026-12-28': { md:'12/28~31', long:'12월 28일 ~ 31일 (월~목)' },
+    '2027-01-01': { md:'미정', long:'발표일 미공지', undecided:true }
   };
   var KEY = 'eunjeong.dangbal.v1';
 
@@ -887,7 +947,8 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       var d = parseD(date);
       var diff = dnum(d) - dnum(t);
       var tag = '';
-      if (diff === 0) tag = '<span class="gtag today">오늘</span>';
+      if (DATE_LABEL[date] && DATE_LABEL[date].undecided) tag = '<span class="gtag">발표 미정</span>';
+      else if (diff === 0) tag = '<span class="gtag today">오늘</span>';
       else if (diff > 0) tag = '<span class="gtag">D-' + diff + '</span>';
       else tag = '<span class="gtag past">지난 발표</span>';
 
