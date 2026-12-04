@@ -1023,26 +1023,31 @@ const MISSIONS = [
     title:'N-ZERO 챌린지 (디바이스 + ZERO 팟 40K 2개)',
     benefit:'N-ZERO 디바이스 + ZERO 팟 40K 2개 · <b>68,400원</b>',
     value:'68,400원',
-    due:'2026-12-08',
-    dueLabel:'DM 회신 마감',
-    ship:{status:'DM 당첨 12/4 09:29 · 회신 대기', channel:'인스타 DM @nastykorea'},
+    due:'2026-12-23',
+    dueLabel:'스토리+피드 리뷰 마감',
+    ship:{status:'DM 당첨 12/4 09:29 · 회신 12/8 → 12/9(수) 발송 예정', channel:'인스타 DM @nastykorea'},
     steps:[
       {id:'dm', label:'인스타 DM 회신 (성함·연락처·배송지·배송 요청사항)'},
       {id:'id', label:'주민등록번호 뒷자리 가린 신분증 사진 첨부'},
-      {id:'receive', label:'택배 수령'}
+      {id:'receive', label:'12/9(수) 발송 → 택배 수령'},
+      {id:'story', label:'인스타 스토리 1회 업로드'},
+      {id:'feed', label:'인스타 피드 1회 업로드'},
+      {id:'rank', label:'12/30(수) 최종 순위 발표 확인'}
     ],
     links:[
       {label:'공식몰 nastyzero.com', href:'https://nastyzero.com'},
       {label:'@nastykorea 계정', href:'https://www.instagram.com/nastykorea/'}
     ],
     mission:[
-      {t:'<strong>12/8(화)</strong>까지 인스타 DM 회신 — 기한 넘기면 당첨이 취소될 수 있어요', hot:true},
+      {t:'<strong>12/8(화)</strong>까지 인스타 DM 회신 — 기한 넘기면 선정이 취소될 수 있어요', hot:true},
       {t:'보낼 내용: <strong>성함 · 연락처 · 배송지 주소 · 배송 요청 사항</strong>', hot:true},
       {t:'<strong>주민등록번호 뒷자리 가린 신분증 사진</strong> 첨부 필수', hot:true},
-      {t:'금액: 디바이스 <strong>23,400원</strong> + ZERO 팟 40K 2개 <strong>45,000원</strong>(22,500원×2) = <strong>68,400원</strong> (공식몰 nastyzero.com)'},
-      {t:'리뷰 미션은 DM 안내에 따름 — 수령 후 확인'} 
+      {t:'<strong>12/9(수)</strong> 발송 예정 → 수령 후 <strong>12/23(수)</strong>까지 <strong>인스타 스토리 1회 + 피드 1회</strong> 각 업로드', hot:true},
+      {t:'필수 태그: <strong>@nastykorea #NZERO #엔제로 #네스티</strong>', hot:true},
+      {t:'최종 순위는 <strong>12/30(수)</strong> 공식 인스타 발표 · 수령 후 미참여 시 이후 NASTY 이벤트 참여 불가'},
+      {t:'금액: 디바이스 <strong>23,400원</strong> + ZERO 팟 40K 2개 <strong>45,000원</strong>(22,500원×2) = <strong>68,400원</strong> (공식몰 nastyzero.com)'}
     ],
-    note:'회신 문구(성함·연락처·배송지·배송 요청사항)는 채팅에 그대로 있어요 — 복사해서 붙이고, 주민등록번호 뒷자리 가린 신분증 사진만 같이 보내면 끝이에요.'
+    note:'회신 문구(성함·연락처·배송지·배송 요청사항)는 채팅에 그대로 있어요 — 복사해서 붙이고, 주민등록번호 뒷자리 가린 신분증 사진만 같이 보내면 끝이에요. 업로드용 태그는 <b>@nastykorea #NZERO #엔제로 #네스티</b> 그대로 복사하시면 돼요.'
   },
   {
     id:'sanbi',
