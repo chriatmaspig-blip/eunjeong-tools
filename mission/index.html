@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-04 기준</b> 당첨 23건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-05 기준</b> 당첨 23건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-04 기준 당첨 23건
+   데이터 — 2026-12-05 기준 당첨 23건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -571,7 +571,8 @@ const MISSIONS = [
     due:'2026-12-17',
     dueLabel:'체험·리뷰 마감',
     visit:{
-      at:null,
+      at:'2026-12-06T20:00',
+      confirmed:true,
       booking:true,
       window:'체험 12/3(목)~12/17(목)',
       hours:'일~목 20:00~익일 05:00 · 라스트오더 익일 04:00 (금·토 불가)',
@@ -579,14 +580,15 @@ const MISSIONS = [
       phoneNote:'문자만 받아요 · 문의 17:00~22:00',
       addr:'대전 동구 홍도동 96-26',
       map:'https://naver.me/GEXosGnc',
-      cond:'방문 2~3일 전 문자 예약 필수 · 당일 체험 불가 · "디너의여왕 당첨자 이은정"으로 문자 · 금·토 불가'
+      cond:'예약 확정 12/6(일) 20:00(12/5 문자 답장 수신) · "디너의여왕 당첨자 이은정"으로 문자 · 금·토 불가 · 당일 체험 불가'
     },
     steps:[
-      {id:'call', label:'문자로 예약하기 (아직 안 됨)'},
+      {id:'call', label:'문자 예약 완료 — 12/6(일) 20:00'},
       {id:'visit', label:'매장 방문 · 릴스 촬영'},
       {id:'upload', label:'인스타 릴스 업로드'},
       {id:'submit', label:'디너의여왕 리뷰 등록'}
     ],
+    seed:['call'],
     links:[
       {label:'초대권 열기', href:'https://dinnerqueen.net/i/4RXaAsjo'},
       {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669112'}
@@ -961,9 +963,9 @@ const MISSIONS = [
       {id:'receive', label:'택배 수령'},
       {id:'shoot', label:'사용 · 촬영 (제품컷·텍스처·바른 뒤)'},
       {id:'upload', label:'피드 또는 릴스 업로드'},
-      {id:'submit', label:'@temdive DM으로 게시물 링크 전송'}
+      {id:'submit', label:'@temdive DM으로 게시물 링크 전송 (제출 완료)'}
     ],
-    seed:['receive'],
+    seed:['receive','shoot','upload','submit'],
     links:[
       {label:'@temdive DM', href:'https://www.instagram.com/temdive/'},
       {label:'브랜드 @dr.teeny_kr', href:'https://www.instagram.com/dr.teeny_kr/'},
@@ -991,7 +993,7 @@ const MISSIONS = [
       {t:'<strong>우유 유래 엑소좀</strong> ❌ → <strong>유산균 유래 엑소좀</strong> ⭕', ban:true},
       {t:'<strong>여드름·아토피가 나았어요</strong> ❌ → 치료 효과 표현은 쓰지 않기', ban:true}
     ],
-    note:'조건이 확정됐어요 — 12/8까지 피드나 릴스로 올리고 링크만 @temdive DM에 보내면 끝이에요. 사진은 ①제품컷 ②손등 텍스처 ③바른 뒤 피부 3장을 먼저 찍어 두면 빨라요.'
+    note:'제출까지 끝난 걸로 반영했어요 — 화면으로 확인된 건 아니라 <b>@temdive DM에 답장(확인)이 왔는지 한 번만 확인</b>해 두세요. 업로드 마감 12/8(화) · 3개월 유지.'
   },
   {
     id:'tourdoore',
@@ -1107,15 +1109,16 @@ const MISSIONS = [
     value:'68,400원',
     due:'2026-12-23',
     dueLabel:'스토리+피드 리뷰 마감',
-    ship:{status:'DM 당첨 12/4 09:29 · 회신 12/8 → 12/9(수) 발송 예정', channel:'인스타 DM @nastykorea'},
+    ship:{status:'DM 당첨 12/4 09:29 · DM 회신 완료 12/5 → 12/9(수) 발송 예정', channel:'인스타 DM @nastykorea'},
     steps:[
-      {id:'dm', label:'인스타 DM 회신 (성함·연락처·배송지·배송 요청사항)'},
-      {id:'id', label:'주민등록번호 뒷자리 가린 신분증 사진 첨부'},
+      {id:'dm', label:'인스타 DM 회신 (성함·연락처·배송지·배송 요청사항) — 완료'},
+      {id:'id', label:'주민등록번호 뒷자리 가린 신분증 사진 첨부 — 완료'},
       {id:'receive', label:'12/9(수) 발송 → 택배 수령'},
       {id:'story', label:'인스타 스토리 1회 업로드'},
       {id:'feed', label:'인스타 피드 1회 업로드'},
       {id:'rank', label:'12/30(수) 최종 순위 발표 확인'}
     ],
+    seed:['dm','id'],
     links:[
       {label:'공식몰 nastyzero.com', href:'https://nastyzero.com'},
       {label:'@nastykorea 계정', href:'https://www.instagram.com/nastykorea/'}
@@ -1129,7 +1132,7 @@ const MISSIONS = [
       {t:'최종 순위는 <strong>12/30(수)</strong> 공식 인스타 발표 · 수령 후 미참여 시 이후 NASTY 이벤트 참여 불가'},
       {t:'금액: 디바이스 <strong>23,400원</strong> + ZERO 팟 40K 2개 <strong>45,000원</strong>(22,500원×2) = <strong>68,400원</strong> (공식몰 nastyzero.com)'}
     ],
-    note:'회신 문구(성함·연락처·배송지·배송 요청사항)는 채팅에 그대로 있어요 — 복사해서 붙이고, 주민등록번호 뒷자리 가린 신분증 사진만 같이 보내면 끝이에요. 업로드용 태그는 <b>@nastykorea #NZERO #엔제로 #네스티</b> 그대로 복사하시면 돼요.'
+    note:'DM 회신은 끝났어요(12/5) — 이제 <b>12/9(수) 발송</b>을 받고 <b>12/23(수)까지 스토리 1회 + 피드 1회</b>만 올리면 돼요. 업로드용 태그는 <b>@nastykorea #NZERO #엔제로 #네스티</b> 그대로 복사하시면 돼요.'
   },
   {
     id:'sanbi',
@@ -1177,6 +1180,15 @@ if(!db.mig) db.mig = {};
 if(!db.mig.macadamiaDone1203){
   db.checked['macadamia'] = ['receive','shoot','upload','submit'];
   db.mig.macadamiaDone1203 = 1;
+  save();
+}
+
+/* 2026-12-05 진행 상태 반영 — 참새집 예약 확정(12/6 20:00) · N-ZERO DM 회신 완료 · 닥터티니 링크 제출 */
+if(!db.mig.progress1205){
+  db.checked['chamsae'] = Array.from(new Set([].concat(db.checked['chamsae'] || ['call'], ['call'])));
+  db.checked['nzero'] = Array.from(new Set([].concat(db.checked['nzero'] || ['dm','id'], ['dm','id'])));
+  db.checked['drteeny'] = ['receive','shoot','upload','submit'];
+  db.mig.progress1205 = 1;
   save();
 }
 
