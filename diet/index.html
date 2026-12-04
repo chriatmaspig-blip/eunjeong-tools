@@ -669,16 +669,34 @@ const LS_KEY = 'eunjeong.diet.v1';
 let db = { logs:{} };
 try{
   const raw = localStorage.getItem(LS_KEY);
-  if(raw){ const o = JSON.parse(raw); if(o && typeof o==='object' && o.logs) db = { logs:o.logs }; }
+  if(raw){
+    const o = JSON.parse(raw);
+    if(o && typeof o==='object' && o.logs){
+      db = { logs:o.logs, seedVer: (typeof o.seedVer === 'number' ? o.seedVer : 1) };
+    }
+  }
 }catch(e){ db = { logs:{} }; }
 if(!db.logs || typeof db.logs!=='object') db.logs = {};
 
-/* 시작 기록은 한 번만 심어 둡니다 (사용자가 지우면 다시 심지 않음) */
+/* 확정된 체중 기록은 기기에 없을 때 한 번만 심어 둡니다 (사용자가 지운 기록은 되살리지 않음) */
+const SEED_VER = 2;
+const SEED_LOGS = {
+  '2026-12-05': { w:67.93 }
+};
+let seededNow = false;
 if(!db.seeded){
   if(!db.logs[START_DATE]) db.logs[START_DATE] = { w:START_W, water:0, memo:'' };
   db.seeded = true;
-  persist(true);
+  seededNow = true;
 }
+if((db.seedVer || 1) < SEED_VER){
+  Object.keys(SEED_LOGS).forEach(d=>{
+    if(!db.logs[d]) db.logs[d] = { w:SEED_LOGS[d].w, water:0, memo:'' };
+  });
+  db.seedVer = SEED_VER;
+  seededNow = true;
+}
+if(seededNow) persist(true);
 
 function persist(quiet){
   try{
@@ -1123,7 +1141,7 @@ $('memoChips').addEventListener('click', e=>{
 
 $('resetBtn').addEventListener('click', ()=>{
   if(!confirm('이 기기에 저장된 체중 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-  db = { logs:{}, seeded:true };
+  db = { logs:{}, seeded:true, seedVer:SEED_VER };
   db.logs[START_DATE] = { w:START_W, water:0, memo:'' };
   persist();
   $('logDate').value = defaultLogDate();
