@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 22건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 23건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>840,070원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>870,070원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-04 기준</b> 당첨 22건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-04 기준</b> 당첨 23건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-04 기준 당첨 22건
+   데이터 — 2026-12-04 기준 당첨 23건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -758,6 +758,47 @@ const MISSIONS = [
       {t:'부정적인 표현·광고에 부적합한 사진은 수정 요청될 수 있어요'}
     ],
     note:'자정 마감 직전에 당첨확인을 눌러 살렸어요. 12/16이 수요일 정기휴무라 그 전에 다녀오는 게 안전하고, 전화 예약이 필수라 날짜만 정해 주시면 예약 문구를 바로 만들어 드릴게요.'
+  },
+  {
+    id:'hoetteuneundwaeji',
+    kind:'visit',
+    platform:'미블',
+    title:'[화성 병점역] 회뜨는돼지',
+    benefit:'<b>3만원 식사권</b> · 홀체험 · 2인 1팀 · <b>포장·테이크아웃 불가</b> · 추가 주문은 본인부담 · 공고에 정가 없어 제공가 <b>30,000원</b>',
+    value:'30,000원',
+    due:'2026-12-17',
+    dueLabel:'체험·리뷰 마감 (방문 후 4일 이내 업로드)',
+    visit:{
+      at:null,
+      booking:true,
+      bookLabel:'예약 3일 전까지',
+      bookingNote:'방문 최소 3일 전 예약 필수 · 당일 예약은 페널티 후 취소',
+      window:'체험 12/5(토)~12/17(목)',
+      hours:'월~토 12:00~24:00 · 일요일 체험 불가 · 브레이크타임은 매장 문의',
+      phone:'010-9184-1717',
+      phoneNote:'미블 예약번호 · 예약 시 [미블 + 성함 + 방문희망일/시간] 명시 · 방문 최소 3일 전(공고 본문엔 “최소 1일 전” 병기)',
+      addr:'경기 화성시 경기대로 1025-5 116호',
+      cond:'2인 1팀 · 홀체험만(포장·테이크아웃 불가) · 추가주문·추가금 본인부담 · 타쿠폰·이벤트 중복 불가 · 노쇼 시 페널티 · 콘텐츠 6개월 유지'
+    },
+    steps:[
+      {id:'call', label:'010-9184-1717로 방문 3일 전까지 예약 (미블+성함+방문희망일/시간)'},
+      {id:'visit', label:'방문 · 릴스 촬영 · 관리자에게 사용하기 버튼 제시'},
+      {id:'upload', label:'인스타 릴스 업로드 (30초 이상)'},
+      {id:'submit', label:'미블에 리뷰 URL 등록 (방문 후 4일 이내)'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://mrblog.net/campaigns/1156751'}
+    ],
+    mission:[
+      {t:'당첨확인 완료 (12/4 19:33) — 버튼이 주황색 <strong>사용하기</strong>로 바뀜(방문 전에는 누르지 않기)', hot:true},
+      {t:'<strong>인스타그램 릴스 30초 이상</strong> 필수 — 피드·스토리 불가', hot:true},
+      {t:'본문에 <strong>업체명 · 주소(경기 화성시 경기대로 1025-5 116호) · 전화번호</strong> + <strong>#협찬</strong>', hot:true},
+      {t:'해시태그 11개 전부: #회뜨는돼지 #병점횟집 #병점회맛집 #병점연어 #병점광어 #병점일식 #병점맛집 #병점역횟집 #병점역일식 #병점역맛집 #병점가성비횟집', hot:true},
+      {t:'<strong>방문 후 4일 이내</strong> 업로드 · 매장 인테리어와 제공 서비스를 상세히 · 콘텐츠 6개월 유지'},
+      {t:'<strong>매장 방문 전에 사용하기 버튼을 누르면 사용 불가</strong> — 매장에서 관리자에게 보여주고 관리자가 클릭'},
+      {t:'부정적인 표현·광고에 부적합한 사진은 수정 요청될 수 있어요'}
+    ],
+    note:'화채업자 갈마점은 원장님 지시로 패스하고 이 건만 당첨확인했어요. 일요일은 체험이 안 되고 3일 전 예약이 필수라, 12/9(수)~12/12(토)쯤 날짜를 정해 예약하는 게 가장 안전해요.'
   },
   {
     id:'ginger',
