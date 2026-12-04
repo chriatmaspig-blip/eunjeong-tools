@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 19건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 21건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>747,670원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>771,670원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-03 기준</b> 당첨 19건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-04 기준</b> 당첨 21건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-03 기준 당첨 19건
+   데이터 — 2026-12-04 기준 당첨 21건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1015,6 +1015,61 @@ const MISSIONS = [
     steps:[],
     mission:[],
     note:'당첨 후 포기한 건이에요 — 미블 당첨확인을 누르지 않았고 예약·리뷰도 진행하지 않았어요. 리뷰 기간은 12/1~12/13이었어요.'
+  },
+  {
+    id:'nzero',
+    kind:'product',
+    platform:'인스타 · @nastykorea',
+    title:'N-ZERO 챌린지 (디바이스 + ZERO 팟 2개)',
+    benefit:'N-ZERO 디바이스 + ZERO 팟 2개 · <b>정가 미확인</b>',
+    value:'',
+    due:'2026-12-08',
+    dueLabel:'DM 회신 마감',
+    ship:{status:'DM 당첨 12/4 09:29 · 회신 대기', channel:'인스타 DM @nastykorea'},
+    steps:[
+      {id:'dm', label:'인스타 DM 회신 (성함·연락처·배송지·배송 요청사항)'},
+      {id:'id', label:'주민등록번호 뒷자리 가린 신분증 사진 첨부'},
+      {id:'receive', label:'택배 수령'}
+    ],
+    links:[
+      {label:'@nastykorea 계정', href:'https://www.instagram.com/nastykorea/'}
+    ],
+    mission:[
+      {t:'<strong>12/8(화)</strong>까지 인스타 DM 회신 — 기한 넘기면 당첨이 취소될 수 있어요', hot:true},
+      {t:'보낼 내용: <strong>성함 · 연락처 · 배송지 주소 · 배송 요청 사항</strong>', hot:true},
+      {t:'<strong>주민등록번호 뒷자리 가린 신분증 사진</strong> 첨부 필수', hot:true},
+      {t:'정가: 공식몰 디바이스 <strong>23,400원</strong>만 확인 · ZERO 팟 2개 값은 미표기 → <strong>금액 미정</strong> 처리'},
+      {t:'리뷰 미션은 DM 안내에 따름 — 수령 후 확인'} 
+    ],
+    note:'회신 문구(성함·연락처·배송지·배송 요청사항)는 채팅에 그대로 있어요 — 복사해서 붙이고, 주민등록번호 뒷자리 가린 신분증 사진만 같이 보내면 끝이에요.'
+  },
+  {
+    id:'sanbi',
+    kind:'product',
+    platform:'리뷰노트',
+    title:'산비 Naked MongShield 펫샴푸바 90g',
+    benefit:'펫샴푸바 90g · 정가 <b>24,000원</b>',
+    value:'24,000원',
+    due:'2026-12-17',
+    dueLabel:'리뷰 마감 23:00',
+    ship:{status:'선정 12/4 · 택배 수령 대기', channel:'인스타 @lunaris_now · 피드'},
+    steps:[
+      {id:'receive', label:'택배 수령'},
+      {id:'shoot', label:'촬영 (패키지·샴푸바·사용 장면·전후)'},
+      {id:'upload', label:'인스타 피드 업로드'},
+      {id:'submit', label:'리뷰노트에 리뷰 등록'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1553976'}
+    ],
+    mission:[
+      {t:'<strong>사진 3장 이상</strong> · 100자 이상 · 필수 노출: 패키지 · 샴푸바 실물 · 사용 장면 · <strong>전후 비교</strong>', hot:true},
+      {t:'<strong>#협찬 #리뷰노트</strong> 필수 · 키워드 <strong>펫샴푸 / 강아지샴푸 / 애견샴푸</strong>', hot:true},
+      {t:'<strong>아토피 치료 · 피부병 치료</strong> 표현 금지', hot:true},
+      {t:'체험 12/4~12/17 · <strong>리뷰 마감 12/17(목) 23시</strong>', hot:true},
+      {t:'배송 문의 010-2123-0837 · 안내문은 반려견 기준 → 고양이 사용 가능 여부 먼저 확인'}
+    ],
+    note:'택배가 오면 패키지·실물·거품·전후 4컷만 남기면 돼요. 집에 강아지는 없고 고양이 셋이라, 안내문이 반려견 기준인 점만 확인하고 손·거품 위주로 찍으면 안전해요.'
   }
 ];
 
