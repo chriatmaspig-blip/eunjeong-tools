@@ -341,7 +341,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 21건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 22건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-04 기준</b> 당첨 21건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-04 기준</b> 당첨 22건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-04 기준 당첨 21건
+   데이터 — 2026-12-04 기준 당첨 22건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1015,6 +1015,46 @@ const MISSIONS = [
     steps:[],
     mission:[],
     note:'당첨 후 포기한 건이에요 — 미블 당첨확인을 누르지 않았고 예약·리뷰도 진행하지 않았어요. 리뷰 기간은 12/1~12/13이었어요.'
+  },
+  {
+    id:'byulbam',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'대흥동 별이 빛나는 밤에 30차 (대전 중구)',
+    benefit:'안주 1개 택1(과일·과일화채·마른오징어) + <b>맥주 6병</b> · 1·2인 모두 제공 · <b>정가 미표기(0원)</b>',
+    value:'',
+    due:'2026-12-19',
+    dueLabel:'체험·리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      window:'체험 12/5(토)~12/19(토)',
+      hours:'금·토·연휴 전날 21:00~03:00만 (일·월·화·수·목 휴무)',
+      phone:'010-8348-8782',
+      phoneNote:'문의 20:00~03:00(다음날까지)',
+      addr:'대전 중구 중앙로122번길 23 지하1층',
+      map:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C122%EB%B2%88%EA%B8%B8%2023',
+      cond:'방문 2일 전 예약 필수 · "디너의여왕 당첨자 이은정"으로 말하기 · 금·토 21시 이후만 · 리뷰 12/19까지'
+    },
+    steps:[
+      {id:'call', label:'전화 예약하기 (아직 안 됨 · 010-8348-8782)'},
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 업로드 (@sta_r8782 공동작업자)'},
+      {id:'submit', label:'디너의여왕 리뷰 등록'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1660255'}
+    ],
+    mission:[
+      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #대흥동술집 #대흥동놀거리 #대전중앙로술집 #대전중앙로핫플', hot:true},
+      {t:'<b>@sta_r8782</b> 인스타 계정 <strong>공동작업자 필수</strong>', hot:true},
+      {t:'<strong>방문 2일 전</strong> 010-8348-8782 전화 예약 · 문의 20:00~03:00', hot:true},
+      {t:'제공: 안주 1택(과일 / 과일화채 / 마른오징어) + 맥주 6병 — 1·2인 모두 제공'},
+      {t:'리뷰 마감 <strong>12/19(토)</strong> · 인스타 릴스 + 디너의여왕 리뷰 등록까지'},
+      {t:'초대권 사용처리 버튼은 매장에서 담당자에게 보여준 뒤 누르기'}
+    ],
+    note:'금·토 21시 이후만 되고 리뷰가 12/19까지라 실제로 갈 수 있는 날은 12/11(금)·12/12(토)·12/18(금)뿐이에요. 2일 전까지 예약해야 하니 날짜만 정해 주시면 예약 문구를 만들어 드릴게요.'
   },
   {
     id:'nzero',
