@@ -743,16 +743,17 @@ const MISSIONS = [
       cond:'2인 1팀 · 추가주문/추가비용 본인부담 · 테이크아웃·남은음식 포장 불가 · 타쿠폰·이벤트 중복 불가 · 노쇼 시 페널티'
     },
     steps:[
-      {id:'call', label:'매장에 전화해 방문일 예약 (0507-1487-9233)'},
-      {id:'visit', label:'방문 · 릴스 촬영 · 관리자에게 사용하기 버튼 제시'},
-      {id:'upload', label:'인스타 릴스 업로드 (30초 이상)'},
-      {id:'submit', label:'미블에 리뷰 URL 등록 (방문 후 4일 이내)'}
+      {id:'visit', label:'방문 · 릴스 촬영 (예약 없이 방문 캠페인)'},
+      {id:'upload', label:'인스타 릴스 업로드 (12/5 완료)'},
+      {id:'submit', label:'미블에 리뷰 URL 등록 (12/5 완료)'}
     ],
+    seed:['visit','upload','submit'],
     links:[
-      {label:'캠페인 보기', href:'https://mrblog.net/campaigns/1156196'}
+      {label:'캠페인 보기', href:'https://mrblog.net/campaigns/1156196'},
+      {label:'내 리뷰', href:'https://www.instagram.com/reel/DgjzSlzBCLA/'}
     ],
     mission:[
-      {t:'당첨확인 완료 (12/3 22:37) — <strong>확인된 캠페인 1</strong>로 마이페이지에 잡힘', hot:true},
+      {t:'리뷰 등록 완료 (12/5) — 인스타 릴스 업로드 + 미블 리뷰 URL 등록 (#1156196)', hot:true},
       {t:'<strong>인스타그램 릴스 30초 이상</strong> 필수 — 피드·스토리 불가', hot:true},
       {t:'본문에 <strong>업체명 · 주소 · 전화번호</strong> + <strong>#협찬</strong>', hot:true},
       {t:'해시태그 9개 전부: #청담고등어 #가오동생선구이 #대전생선구이 #대전생선구이맛집 #가오동맛집 #가오동생선구이맛집 #가오동회식장소 #가오동화덕생선구이 #대전가족모임', hot:true},
@@ -760,7 +761,7 @@ const MISSIONS = [
       {t:'<strong>매장 방문 전에 사용하기 버튼을 누르면 사용 불가</strong> — 매장에서 관리자에게 보여주고 관리자가 클릭'},
       {t:'부정적인 표현·광고에 부적합한 사진은 수정 요청될 수 있어요'}
     ],
-    note:'자정 마감 직전에 당첨확인을 눌러 살렸어요. 12/16이 수요일 정기휴무라 그 전에 다녀오는 게 안전하고, 전화 예약이 필수라 날짜만 정해 주시면 예약 문구를 바로 만들어 드릴게요.'
+    note:'12/5 인스타 릴스 업로드 → 미블에 리뷰 URL 등록까지 끝냈어요(미블 화면도 `리뷰 등록`에서 `리뷰 수정`으로 바뀜 · 등록한 URL 그대로 저장 확인). 리뷰 기간은 12/16까지라 그전에는 수정하기로 URL만 고칠 수 있고, 게시물은 6개월 유지하면 됩니다.'
   },
   {
     id:'hoetteuneundwaeji',
@@ -1198,6 +1199,13 @@ if(!db.mig.progress1205){
 if(!db.mig.laracostDone1205){
   db.checked['laracost'] = ['call','visit','upload','submit'];
   db.mig.laracostDone1205 = 1;
+  save();
+}
+
+/* 2026-12-05 청담고등어 — 인스타 릴스 업로드·미블 리뷰 URL 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.cheongdamDone1205){
+  db.checked['cheongdam'] = ['visit','upload','submit'];
+  db.mig.cheongdamDone1205 = 1;
   save();
 }
 
