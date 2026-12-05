@@ -706,13 +706,14 @@ const MISSIONS = [
     },
     steps:[
       {id:'call', label:'예약 전화하기 (12/3 19:30 확정)'},
-      {id:'visit', label:'매장 방문 · 촬영'},
-      {id:'upload', label:'인스타 업로드'},
-      {id:'submit', label:'리뷰노트에 리뷰 URL 등록'}
+      {id:'visit', label:'매장 방문 · 촬영 (12/3 완료)'},
+      {id:'upload', label:'인스타 업로드 (12/5 완료)'},
+      {id:'submit', label:'리뷰노트에 리뷰 URL 등록 (12/5 완료)'}
     ],
-    seed:['call'],
+    seed:['call','visit','upload','submit'],
     links:[
-      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1552376'}
+      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1552376'},
+      {label:'내 리뷰', href:'https://www.instagram.com/p/Dgjywg7pdpl/'}
     ],
     mission:[
       {t:'인스타 피드 · <strong>사진 3장 이상 · 100자 이상</strong> · 계정 태그', hot:true},
@@ -720,7 +721,7 @@ const MISSIONS = [
       {t:'세로 사진 5~7장이면 더 좋아요 — 매장 분위기 · 파스타 · 먹는 장면'},
       {t:'업로드만 하고 끝내면 안 돼요 — <strong>리뷰노트에 URL 등록</strong>까지 해야 완료', hot:true}
     ],
-    note:'예약은 끝났고 방문만 남았어요. 방문 다음 날 올려두면 12/14 마감에 쫓기지 않아요.'
+    note:'12/5 인스타 피드 업로드 → 리뷰노트에 리뷰 URL 등록까지 끝냈어요. 사이트에는 마감(12/14 23시)이 지나면 자동으로 [등록 완료]로 바뀌고, 그 전에는 수정하기로 URL만 고칠 수 있어요. 게시물은 6개월 유지하면 됩니다.'
   },
   {
     id:'cheongdam',
@@ -1190,6 +1191,13 @@ if(!db.mig.progress1205){
   db.checked['nzero'] = Array.from(new Set([].concat(db.checked['nzero'] || ['dm','id'], ['dm','id'])));
   db.checked['drteeny'] = ['receive','shoot','upload','submit'];
   db.mig.progress1205 = 1;
+  save();
+}
+
+/* 2026-12-05 라라코스트 가오점 — 인스타 업로드·리뷰노트 리뷰 URL 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.laracostDone1205){
+  db.checked['laracost'] = ['call','visit','upload','submit'];
+  db.mig.laracostDone1205 = 1;
   save();
 }
 
