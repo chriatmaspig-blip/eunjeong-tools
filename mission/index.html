@@ -932,14 +932,16 @@ const MISSIONS = [
     value:'118,000원',
     due:null,
     dueLabel:'마감 별도 공지 없음',
-    ship:{status:'배송지 제출 완료(11/30) · 배송 예정 12/4~12/12', channel:'인스타 @lunaris_now · 피드 또는 릴스 1건'},
+    ship:{status:'수령 완료 · 12/5 인스타그램 피드 리뷰 업로드 완료(3개월 유지)', channel:'인스타 @lunaris_now · 피드'},
     steps:[
-      {id:'receive', label:'택배 수령'},
+      {id:'receive', label:'택배 수령 (완료)'},
       {id:'shoot', label:'촬영 · 편집 (제품컷 + 사용/제형 컷)'},
-      {id:'upload', label:'피드 또는 릴스 업로드'},
+      {id:'upload', label:'인스타 피드 업로드 (12/5 완료)'},
       {id:'submit', label:'태그·표기 확인 (@rowce_official · 무상 제공)'}
     ],
+    seed:['receive','shoot','upload','submit'],
     links:[
+      {label:'내 게시물 (12/5 피드)', href:'https://www.instagram.com/p/DgkBz6okXvd/'},
       {label:'브랜드 인스타', href:'https://www.instagram.com/rowce_official/'}
     ],
     mission:[
@@ -949,7 +951,7 @@ const MISSIONS = [
       {t:'허위·실제 경험과 다른 표현 금지'},
       {t:'문의는 @rowce_official DM'}
     ],
-    note:'공식 리뷰 마감일이 공지되지 않은 건이라, 받으면 2주 안에 올리는 걸 목표로 잡아요.'
+    note:'12/5 인스타그램 피드로 리뷰를 올려 4단계를 모두 마쳤어요. 리뷰 마감이 공지된 건이 아니라 남은 건 게시물 <b>3개월 유지</b>(2027-03-05까지 · 삭제·보관·비공개 금지)뿐입니다.'
   },
   {
     id:'drteeny',
@@ -1207,6 +1209,13 @@ if(!db.mig.laracostDone1205){
 if(!db.mig.cheongdamDone1205){
   db.checked['cheongdam'] = ['visit','upload','submit'];
   db.mig.cheongdamDone1205 = 1;
+  save();
+}
+
+/* 2026-12-05 ROWCé — 인스타 피드 리뷰 업로드 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.rowceDone1205){
+  db.checked['rowce'] = ['receive','shoot','upload','submit'];
+  db.mig.rowceDone1205 = 1;
   save();
 }
 
