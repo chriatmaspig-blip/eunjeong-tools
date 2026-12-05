@@ -905,23 +905,26 @@ const MISSIONS = [
     value:'20,000원',
     due:'2026-12-17',
     dueLabel:'리뷰 마감 23:00',
-    ship:{status:'발송 확인 필요 (선정 11/30)', channel:'인스타 @lunaris_now · 피드'},
+    ship:{status:'수령 완료 · 12/5 인스타 피드 업로드 + 리뷰노트 리뷰 URL 등록 완료', channel:'인스타 @lunaris_now · 피드 (영상+사진)'},
     steps:[
-      {id:'receive', label:'택배 수령'},
-      {id:'shoot', label:'촬영 · 편집'},
-      {id:'upload', label:'인스타 피드 업로드'},
-      {id:'submit', label:'리뷰노트에 리뷰 URL 등록'}
+      {id:'receive', label:'택배 수령 (완료)'},
+      {id:'shoot', label:'촬영 · 편집 (완료)'},
+      {id:'upload', label:'인스타 피드 업로드 (12/5 완료)'},
+      {id:'submit', label:'리뷰노트에 리뷰 URL 등록 (12/5 완료)'}
     ],
+    seed:['receive','shoot','upload','submit'],
     links:[
-      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1554247'}
+      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1554247'},
+      {label:'내 리뷰', href:'https://www.instagram.com/p/DgkJdTAERT7/'}
     ],
     mission:[
+      {t:'리뷰 등록 완료 (12/5) — 인스타 피드 업로드 + 리뷰노트 리뷰 URL 등록 (#1554247)', hot:true},
       {t:'<strong>사진 3장 이상</strong>(피부에 덜어 바르는 실제 사용 컷 포함) · 100자 이상 · 계정 태그', hot:true},
       {t:'<strong>#협찬 #리뷰노트</strong> 맨 앞 · 필수 해시태그 · 6개월 유지', hot:true},
       {t:'본문에 <strong>스마트스토어 링크</strong> 첨부', hot:true},
       {t:'타투 시술 사진은 필수가 아님 — 보습·진정 후기로 쓰면 OK'}
     ],
-    note:'타투 없어도 그대로 진행하기로 한 건이에요. 크림 바르는 손 컷만 있으면 돼요.'
+    note:'12/5 인스타 피드 업로드 → 리뷰노트에 리뷰 URL 등록까지 끝냈어요. 사이트에는 마감(12/17 23시)이 지나면 자동으로 [등록 완료]로 바뀌고, 그 전에는 수정하기로 URL만 고칠 수 있어요.'
   },
   {
     id:'rowce',
@@ -1216,6 +1219,13 @@ if(!db.mig.cheongdamDone1205){
 if(!db.mig.rowceDone1205){
   db.checked['rowce'] = ['receive','shoot','upload','submit'];
   db.mig.rowceDone1205 = 1;
+  save();
+}
+
+/* 2026-12-05 멘티스 — 인스타 피드 업로드·리뷰노트 리뷰 URL 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.mentisDone1205){
+  db.checked['mentis'] = ['receive','shoot','upload','submit'];
+  db.mig.mentisDone1205 = 1;
   save();
 }
 
