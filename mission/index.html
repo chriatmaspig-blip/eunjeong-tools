@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 25건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 26건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,040,070원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,090,070원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-06 기준</b> 당첨 25건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-06 기준</b> 당첨 26건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-06 기준 당첨 25건
+   데이터 — 2026-12-06 기준 당첨 26건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -455,6 +455,48 @@ const MISSIONS = [
       {t:'<b>화~일 11~19시(월 불가)</b> · 당일 불가, <b>방문 3일 전 예약 010-5324-1687</b>', hot:true}
     ],
     note:'알림톡으로 선정됐어요. 날짜만 정하면 3일 전 전화 예약이니 12/9(수) 이후 방문이면 지금 날짜를 잡으면 돼요. 리뷰는 12/20 23시까지예요.'
+  },
+  {
+    id:'samjeong',
+    kind:'visit',
+    platform:'클립뷰',
+    title:'[대전/중구] 삼겹살·매운오징어 5만원 상당 (선화동 삼정회관)',
+    benefit:'<b>5만원 상당(2인)</b> · 선정 12/3 · cp 1784710291 · <b>월·화 중 방문 확정</b>',
+    value:'50,000원',
+    due:'2026-12-10',
+    dueLabel:'제출 마감 (12/10 17:53)',
+    visit:{
+      at:null,
+      booking:true,
+      bookingNote:'일정 조율 — 클립뷰 카카오톡 채널 / 010-4283-4007',
+      window:'<b>월·화 중 방문</b>으로 확정 (마감 12/10 17:53)',
+      hours:'매일 17:00~24:00',
+      phone:'010-4283-4007',
+      phoneNote:'클립뷰 카카오톡 채널로도 조율할 수 있어요',
+      addr:'대전 중구 중앙로121번길 66 1층 (선화동 17-6, 삼정회관)',
+      map:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C121%EB%B2%88%EA%B8%B8%2066',
+      cond:'2인 5만원 상당 · 포항회집 옆 공터 주차 가능 · 12/10 17:53까지 블로그·클립 제출'
+    },
+    steps:[
+      {id:'book', label:'클립뷰 카톡채널/010-4283-4007로 월·화 방문일 조율'},
+      {id:'visit', label:'매장 방문 · 사진·영상 촬영 (17~24시)'},
+      {id:'blog', label:'일상 블로그(vici0229) 1,000자↑ + 사진 15장 + 동영상·지도 스티커'},
+      {id:'clip', label:'네이버 클립 20초↑ (자막·스티커)'},
+      {id:'submit', label:'클립뷰에 제출 (12/10 17:53까지)'}
+    ],
+    links:[
+      {label:'클립뷰 마이페이지', href:'https://xn--5y2bw0fi0u.kr/'},
+      {label:'일상 블로그 열기', href:'https://blog.naver.com/vici0229'}
+    ],
+    mission:[
+      {t:'<b>선정 12/3</b> · 5만원 상당(2인) · cp 1784710291 · <b>월·화 중 방문</b>', hot:true},
+      {t:'일상 블로그(<b>vici0229</b>) <b>1,000자↑ · 사진 15장 · 동영상/움짤 · 지도·장소 스티커</b>', hot:true},
+      {t:'네이버 <b>클립 20초↑</b> (자막·스티커 필수)', hot:true},
+      {t:'<b>6개월 유지</b> + 공정위 문구(경제적 대가를 받았습니다)', hot:true},
+      {t:'마감 <b>12/10(목) 17:53</b> — 방문한 날 바로 올리는 게 안전해요'},
+      {t:'매장: 대전 중구 중앙로121번길 66 1층(선화동 17-6) · 포항회집 옆 공터 주차'}
+    ],
+    note:'원장님이 월·화 중 다녀오기로 정하셨어요. 12/10 17:53이 제출 마감이라 월·화 방문이면 여유가 있고, 방문 전에 클립뷰 카톡채널/010-4283-4007로 시간만 알려 두면 돼요.'
   },
   {
     id:'kate',
