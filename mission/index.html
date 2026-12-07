@@ -628,20 +628,22 @@ const MISSIONS = [
       {id:'upload', label:'인스타 릴스 업로드 (9:16 세로)'},
       {id:'submit', label:'디너의여왕 리뷰 등록'}
     ],
+    seed:['call','visit','upload','submit'],
     links:[
       {label:'초대권 열기', href:'https://dinnerqueen.net/i/2AMuzT34'},
-      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669679'}
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669679'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DgpddOLzBih/'}
     ],
     mission:[
       {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수 · 9:16 세로', hot:true},
-      {t:'<strong>#협찬 맨 앞</strong> + #대전야채곱창 #태평동곱창 #대전야장맛집', hot:true},
+      {t:'<strong>#협찬 맨 앞</strong> + #대전야채곱창 #태평동곱창 #대전야장맛집 <b>#디너의여왕</b>', hot:true},
       {t:'<strong>AI 리뷰 금지 · 플레이스 사진 사용 금지</strong> — 적발 시 비용 청구', hot:true},
       {t:'사진 짜집기·슬라이드 금지 — 직접 촬영·편집한 영상만(피드로 올리면 재업로드)', hot:true},
       {t:'초대권 <b>사용처리</b>는 되돌릴 수 없어요 — 매장에서 보여준 뒤 진행'},
       {t:'촬영: 야장 테이블 · 철판 상차림 풀샷 · 곱창 근접 클로즈업 · 깻잎 쌈 · 셀프바'},
       {t:'본문 키워드(대전 야채곱창·태평동 곱창·대전 야장 맛집)는 제목 말고 본문에 한두 번씩만'}
     ],
-    note:'예약이 제일 급해요 — 12/3~12/4에 가려면 오늘 바로 카톡 예약을 넣어야 해요. 야간 영업(17~24시)이라 수업 끝나고 가기 좋아요.'
+    note:'12/7 인스타 릴스 업로드 → 디너의여왕 리뷰 등록까지 끝냈어요. 처음엔 캡션에 #디너의여왕이 빠져 있어 원장님이 캡션을 고쳤고, 5개 태그가 모두 링크로 인식된 걸 확인한 뒤 등록했어요. 릴스는 6개월 전체공개만 유지하면 됩니다.'
   },
   {
     id:'chuncheon',
@@ -1380,6 +1382,13 @@ if(!db.mig.rowceDone1205){
 if(!db.mig.mentisDone1205){
   db.checked['mentis'] = ['receive','shoot','upload','submit'];
   db.mig.mentisDone1205 = 1;
+  save();
+}
+
+/* 2026-12-07 순삭곱창 — 인스타 릴스 업로드·디너의여왕 리뷰 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.soonsakDone1207){
+  db.checked['soonsak'] = ['call','visit','upload','submit'];
+  db.mig.soonsakDone1207 = 1;
   save();
 }
 
