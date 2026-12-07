@@ -126,7 +126,7 @@ img{display:block;max-width:100%}
 .toolbar .spacer{flex:1}
 
 .prose-wrap{padding:24px 30px 6px}
-.cover{margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper2)}
+.cover{margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper2);max-width:420px}
 .cover .cv{position:relative;background:#F2EAE0}
 .cover img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .cover .badge{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.04em;
@@ -134,7 +134,7 @@ img{display:block;max-width:100%}
 .cover figcaption{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .cover figcaption b{color:var(--ink2)}
 
-.prose p{font-size:15.5px;line-height:1.92;color:var(--ink);margin:0 0 18px;word-break:keep-all}
+.prose p{font-size:15.5px;line-height:1.92;color:var(--ink);margin:0 0 18px;word-break:keep-all;max-width:660px}
 .prose p.note{font-size:12.5px;color:var(--muted);line-height:1.7;background:var(--paper2);border:1px dashed var(--line);
   border-radius:10px;padding:9px 12px;margin-bottom:22px}
 .ph{display:flex;align-items:center;gap:11px;margin:0 0 18px;padding:8px 10px;border:1px dashed #DCC9BE;
@@ -403,8 +403,7 @@ function richHTML(p){
     }
     const t = line.trim();
     if(t) out.push('<p style="line-height:1.9">'+esc(t)+'</p>');
-  });
-  out.push('<p style="line-height:1.9">'+esc(p.tags)+'</p>');
+  });out.push('<p style="line-height:1.9">'+esc(p.tags)+'</p>');
   return out.join('\n');
 }
 async function copyRich(p, btn){
@@ -595,29 +594,36 @@ function coverBlock(p){
   </figure>`;
 }
 function proseBlock(p){
-  const lines = p.body.split('\n');
-  let out = '', buf = [];
+  const out = [];
+  let buf = [];
   const flush = () => {
     const t = buf.join('\n').trim();
-    if(t) out += '<p>' + esc(t).replace(/\n/g,'<br>') + '</p>';
+    if(t){
+      const isNote = /^\[(본 포스팅|본 게시물|이 포스팅)/.test(t);
+      out.push('<p' + (isNote ? ' class="note"' : '') + '>' + esc(t).replace(/\n/g,'<br>') + '</p>');
+    }
     buf = [];
   };
-  lines.forEach((line, idx) => {
+  p.body.split('\n').forEach(line => {
     const m = line.trim().match(/^\[(사진|영상)\s*(\d+)\]$/);
-    if(!m){ buf.push(line); return; }
-    flush();
-    const label = m[1] + ' ' + Number(m[2]);
-    const md = p.media[label];
-    if(!md){ out += '<p>[[' + label + ' 없음]]</p>'; return; }
-    const isV = md.type === 'video';
-    out += `<div class="ph" data-ph="${label}">
-      <img src="${isV ? md.poster : md.thumb}" alt="">
-      <div class="ph-t"><b>${label}</b><span>${isV ? '영상 · MP4 · ' + md.dur : md.dim + ' · ' + kb(md.size)}</span></div>
-      <button class="ph-go" data-focus="${label}">사진 보기</button>
-    </div>`;
+    if(m){
+      flush();
+      const label = m[1] + ' ' + Number(m[2]);
+      const md = p.media[label];
+      if(!md){ out.push('<p>[[' + label + ' 없음]]</p>'); return; }
+      const isV = md.type === 'video';
+      out.push(`<div class="ph" data-ph="${label}">
+        <img src="${isV ? md.poster : md.thumb}" alt="">
+        <div class="ph-t"><b>${label}</b><span>${isV ? '영상 · MP4 · ' + md.dur : md.dim + ' · ' + kb(md.size)}</span></div>
+        <button class="ph-go" data-focus="${label}">${isV ? '영상 보기' : '사진 보기'}</button>
+      </div>`);
+      return;
+    }
+    if(line.trim() === ''){ flush(); return; }
+    buf.push(line);
   });
   flush();
-  return out;
+  return out.join('');
 }
 function articleHTML(p){
   const photos = Object.keys(p.media).filter(k => p.media[k].type !== 'video').length;
@@ -665,9 +671,9 @@ function mediaCardHTML(p, label, m){
   const isV = m.type === 'video';
   const pid = p.id + ':' + label;
   return `<div class="mcard" data-card="${label}">
-    <div class="mc-img">
+    <div class="mc-img"${isV ? ' data-video="' + pid + '"' : ''}>
       <img src="${isV ? m.poster : m.file}" alt="${esc(m.alt || label)}" ${isV ? '' : 'draggable="true"'} loading="lazy" decoding="async"
-           ${isV ? 'data-video="' + pid + '"' : 'data-zoom="' + m.file + '"'}
+           ${isV ? '' : 'data-zoom="' + m.file + '"'}
            data-cap="${esc(label + ' · ' + p.name)}">
       <span class="tag">${esc(label)}</span>
       ${isV ? '<span class="play"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.5l12 7.5-12 7.5z"/></svg></span></span>' : ''}
