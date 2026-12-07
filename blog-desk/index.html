@@ -237,7 +237,8 @@ img{display:block;max-width:100%}
   .layout{grid-template-columns:minmax(0,1fr)}
   .rail{order:1;position:static;max-height:none;padding:8px}
   .rail-h,.rail-tip{display:none}
-  .rail .rnavs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .rail .rnavs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .rail .rnavs::-webkit-scrollbar{display:none;height:0}
   .rnav{margin-top:0;flex:none;border:1px solid var(--line);background:#fff;padding:7px 10px}
   .rnav .sub{display:none}
   .rnav .nm{display:block;white-space:nowrap;overflow:visible;font-size:12px}
