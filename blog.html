@@ -198,6 +198,12 @@ textarea#body{min-height:330px;line-height:1.85;resize:vertical;letter-spacing:-
 .btn-danger{background:#fff;border-color:#e9cdc7;color:var(--bad)}
 .row-btn{display:flex;gap:7px;margin-top:10px}
 .row-btn .btn{flex:1}
+.btn-full{grid-column:1 / -1;min-height:48px;font-size:14px;background:var(--olive-d);border-color:var(--olive-d);color:#fff;
+  box-shadow:0 5px 14px rgba(47,64,34,.22)}
+.btn-full:active{background:#24331a}
+.pc-tip{display:flex;gap:6px;align-items:flex-start;margin-top:10px;padding:8px 10px;border-radius:10px;
+  background:#f5f7ee;border:1px solid #e3ead2;font-size:11.5px;color:#5f6b52;line-height:1.5}
+.pc-tip b{color:#3f4c31;font-weight:700}
 .small{font-size:11.5px;color:var(--muted);line-height:1.5}
 
 /* ---------- floating bar ---------- */
@@ -414,6 +420,10 @@ noscript{display:block;padding:16px;font-size:13px;color:var(--bad)}
       복사 &amp; 저장
     </h2>
     <div class="actions">
+      <button class="btn btn-full" id="copyFull">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+        제목+본문+해시태그 한 번에
+      </button>
       <button class="btn" id="copyTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
         제목
@@ -429,8 +439,8 @@ noscript{display:block;padding:16px;font-size:13px;color:var(--bad)}
     </div>
     <div class="row-btn">
       <button class="btn btn-danger" id="resetAll">초기화</button>
-      <button class="btn" id="copyFull">제목+본문+태그 한 번에</button>
     </div>
+    <div class="pc-tip"><span aria-hidden="true">💻</span><span><b>PC 크롬</b>은 버튼 누르고 네이버 에디터에서 <b>Ctrl+V</b>. [사진 n] 자리에 사진만 넣으면 끝나요.</span></div>
     <div class="small" style="margin-top:9px" id="saveInfo">작성하는 동안 자동으로 이 기기에 저장돼요. 앱을 닫았다 열어도 이어서 쓸 수 있습니다.</div>
   </section>
 
@@ -439,6 +449,7 @@ noscript{display:block;padding:16px;font-size:13px;color:var(--bad)}
 
 <div class="fab">
   <button class="btn" id="fabTitle">제목 복사</button>
+  <button class="btn" id="fabFull">전체 복사</button>
   <button class="btn btn-primary" id="fabAll">본문+태그 복사</button>
 </div>
 
@@ -956,6 +967,7 @@ $('copyBody').onclick = function(){ copyText(bodyText(), '본문'); };
 $('copyAll').onclick = function(){ copyText(bodyWithTags(), '본문+태그'); };
 $('copyFull').onclick = function(){ copyText(allText(), '제목+본문+태그'); };
 $('fabTitle').onclick = function(){ copyText(titleText(), '제목'); };
+$('fabFull').onclick = function(){ copyText(allText(), '제목+본문+태그'); };
 $('fabAll').onclick = function(){ copyText(bodyWithTags(), '본문+태그'); };
 
 var blkMap = { hello: HELLO, bye: BYE, photo: PHOTO_MARK };

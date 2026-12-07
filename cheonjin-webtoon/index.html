@@ -144,6 +144,20 @@ nav.filters{
 .btn.primary:active{background:#0F1B2E}
 .btn.gold{background:linear-gradient(180deg,#C9AC70,#B8964F);color:#2A210F;border-color:#B8964F}
 .btn.gold:active{background:#B8964F}
+.btn.wide{grid-column:span 2}
+.btn.copied{background:#EFF5F0;border-color:#CFE0D4;color:#38684C}
+.btn.busy{opacity:.62;pointer-events:none}
+.thumbwrap img{-webkit-user-drag:element;cursor:grab}
+.thumbwrap img:active{cursor:grabbing}
+.copy-hint{
+  margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.5;
+  display:flex;gap:5px;align-items:flex-start;
+}
+.copy-hint .pc{
+  flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#6B5A2C;
+  background:#F7EFDA;border:1px solid #E7D7AF;border-radius:5px;padding:2px 5px;margin-top:1px;
+}
+.copy-hint b{color:var(--ink-2);font-weight:700}
 .done-toggle{
   width:100%;margin-top:9px;min-height:46px;border-radius:13px;font-size:13.5px;font-weight:700;
   border:1px dashed rgba(27,42,65,.22);background:transparent;color:var(--ink-2);
@@ -227,7 +241,7 @@ details[open] summary .caret{transform:rotate(180deg)}
       <span class="kicker">천진영수학원</span><span class="dot"></span>
       <span class="sub">교육 4컷 웹툰 40편</span>
     </div>
-    <h1>블로그 업로드 스튜디오<span class="thin">이미지 저장 → 제목·본문 복사 → 붙여넣기. 하루 2편, 20일.</span></h1>
+    <h1>블로그 업로드 스튜디오<span class="thin">이미지 저장 → 제목·본문 복사 → 붙여넣기. PC는 글+사진 복사로 한 번에.</span></h1>
     <div class="prog">
       <div class="track"><div class="fill" id="progFill"></div></div>
       <div class="num"><b id="progDone">0</b> / 40 업로드</div>
@@ -250,9 +264,17 @@ details[open] summary .caret{transform:rotate(180deg)}
     <details>
       <summary>사용법 3단계 <span class="caret">▼</span></summary>
       <ol>
-        <li><b>이미지 저장</b> — 카드의 이미지를 눌러 크게 연 뒤, 사진을 <b>길게 눌러 ‘사진에 저장’</b>.</li>
-        <li><b>블로그에 이미지 먼저 올리기</b> — 본문 첫머리에 4컷 이미지를 넣습니다.</li>
+        <li><b>이미지 저장</b> — 카드의 이미지를 눌러 크게 연 뒤, 사진을 <b>길게 눌러 ‘사진에 저장’</b>. PC는 <b>[이미지 복사] → Ctrl+V</b>로 바로 넣을 수 있어요.</li>
+        <li><b>블로그에 이미지 올리기</b> — 본문 첫머리에 4컷 이미지를 넣습니다.</li>
         <li><b>제목 복사 → 본문 복사 → 해시태그 복사</b> — 순서대로 붙여넣고, 올렸으면 <b>업로드 완료</b>를 눌러 주세요. 체크는 이 폰에 저장됩니다.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>PC 크롬에서 복붙하기 <span class="caret">▼</span></summary>
+      <ol>
+        <li><b>글+사진 복사</b> — 카드의 금색 버튼을 누르고 네이버 에디터에서 <b>Ctrl+V</b>. 사진·본문·해시태그가 순서대로 들어갑니다. (에디터가 외부 사진을 못 불러오면 아래 2번으로 사진만 넣어 주세요.)</li>
+        <li><b>이미지 복사</b> — 사진만 클립보드에 담깁니다. 에디터에서 <b>Ctrl+V</b> 하면 바로 들어가요.</li>
+        <li><b>드래그</b> — 카드의 웹툰 이미지를 네이버 에디터 화면으로 그대로 끌어다 놓아도 됩니다.</li>
       </ol>
     </details>
     <details>
@@ -279,9 +301,13 @@ details[open] summary .caret{transform:rotate(180deg)}
   </div>
   <div class="stage"><img id="lbImg" alt="웹툰 4컷 이미지"></div>
   <div class="lb-bottom">
-    <p class="savehint">사진을 <em>길게 눌러</em> ‘사진에 저장’을 눌러 주세요</p>
+    <p class="savehint">폰은 사진을 <em>길게 눌러</em> ‘사진에 저장’ · PC는 <em>이미지 복사</em> 후 <em>Ctrl+V</em></p>
     <div class="lb-btns">
       <a class="btn gold" id="lbDownload" download>다운로드</a>
+      <button class="btn" id="lbCopyImg">이미지 복사</button>
+    </div>
+    <div class="lb-btns" style="margin-top:8px">
+      <button class="btn" id="lbCopyRich">글+사진 복사</button>
       <button class="btn" id="lbClose2">닫기</button>
     </div>
   </div>
@@ -385,6 +411,101 @@ function openSheet(text, title){
   $('#sheet').setAttribute('aria-hidden','false');
   document.body.classList.add('locked');
   setTimeout(()=>{ ta.focus(); ta.select(); }, 120);
+}
+
+/* ---------- PC 복붙: 글+사진 · 이미지 ---------- */
+const absUrl = p => new URL(p, location.href).href;
+const imgSrcOf = ep => ep.image || ep.viewImage;
+
+function richHTML(ep){
+  const out = [];
+  const src = imgSrcOf(ep);
+  if(src) out.push('<p><img src="' + absUrl(src) + '" alt="' + esc(ep.no + '화 4컷 웹툰') + '" style="max-width:100%;height:auto"></p>');
+  String(ep.body || '').split('\n').forEach(line => {
+    const t = line.trim();
+    if(t) out.push('<p style="line-height:1.9">' + esc(t) + '</p>');
+  });
+  if(ep.hashtags) out.push('<p style="line-height:1.9">' + esc(ep.hashtags) + '</p>');
+  return out.join('\n');
+}
+function richText(ep){
+  return [ep.body || '', ep.hashtags || ''].filter(t => t.trim()).join('\n\n');
+}
+function flashDone(btn){
+  if(!btn || !btn.classList) return;
+  btn.classList.add('copied');
+  setTimeout(()=> btn.classList.remove('copied'), 1400);
+}
+function execCopyHTML(html){
+  const d = document.createElement('div');
+  d.contentEditable = 'true';
+  d.style.cssText = 'position:fixed;left:-9999px;top:0;width:600px;opacity:0';
+  d.innerHTML = html;
+  document.body.appendChild(d);
+  const r = document.createRange();
+  r.selectNodeContents(d);
+  const s = getSelection();
+  s.removeAllRanges(); s.addRange(r);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  s.removeAllRanges();
+  d.remove();
+  return ok;
+}
+async function copyRich(ep, btn){
+  if(!ep) return;
+  const html = richHTML(ep);
+  const text = richText(ep);
+  try{
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([ new ClipboardItem({
+        'text/html':  new Blob([html], {type:'text/html'}),
+        'text/plain': new Blob([text], {type:'text/plain'})
+      })]);
+      toast(`${ep.no}화 글+사진 복사됐어요 — 에디터에서 <b>Ctrl+V</b>`);
+      flashDone(btn);
+      return;
+    }
+    throw new Error('no ClipboardItem');
+  }catch(e){
+    if(execCopyHTML(html)){
+      toast(`${ep.no}화 글+사진 복사됐어요 — 에디터에서 <b>Ctrl+V</b>`);
+      flashDone(btn);
+      return;
+    }
+    copyText(text, `${ep.no}화 본문만 복사됐어요 — 사진은 [이미지 복사]로 넣어 주세요`);
+  }
+}
+
+const imgCache = new Map();
+async function fetchImgBlob(src){
+  if(imgCache.has(src)) return imgCache.get(src);
+  const res = await fetch(absUrl(src), {cache:'force-cache'});
+  if(!res.ok) throw new Error('fetch ' + res.status);
+  const b = await res.blob();
+  imgCache.set(src, b);
+  return b;
+}
+async function copyImage(ep, btn){
+  const src = ep && imgSrcOf(ep);
+  if(!src){ toast('복사할 이미지가 없어요'); return; }
+  if(btn) btn.classList.add('busy');
+  try{
+    if(!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error('no ClipboardItem');
+    const blob = await fetchImgBlob(src);
+    const bmp = await createImageBitmap(blob);
+    const cv = document.createElement('canvas');
+    cv.width = bmp.width; cv.height = bmp.height;
+    cv.getContext('2d').drawImage(bmp, 0, 0);
+    const png = await new Promise(r => cv.toBlob(r, 'image/png'));
+    await navigator.clipboard.write([ new ClipboardItem({'image/png': png}) ]);
+    toast(`${ep.no}화 사진 복사됐어요 — 에디터에서 <b>Ctrl+V</b>`);
+    flashDone(btn);
+  }catch(e){
+    toast('복사가 막혔어요 — [이미지 저장] 후 사진을 끌어다 놓아 주세요', 2800);
+  }finally{
+    if(btn) setTimeout(()=> btn.classList.remove('busy'), 500);
+  }
 }
 
 /* ---------- render ---------- */
@@ -497,15 +618,18 @@ function actionsHTML(ep){
   const img = ep.viewImage || ep.image;
   return `
   <div class="thumbwrap" data-open-img="${ep.no}">
-    <img src="${esc(img)}" alt="${ep.no}화 4컷 웹툰" loading="lazy">
+    <img src="${esc(img)}" alt="${ep.no}화 4컷 웹툰" loading="lazy" draggable="true" data-drag-img="${ep.no}">
     <span class="zoom">🔍 크게 보기</span>
   </div>
   <div class="actions">
     <button class="btn primary" data-act="image" data-no="${ep.no}"><span class="ico">⬇︎</span> 이미지 저장</button>
+    <button class="btn gold wide" data-act="rich" data-no="${ep.no}"><span class="ico">◎</span> 글+사진 복사</button>
+    <button class="btn" data-act="copyimg" data-no="${ep.no}"><span class="ico">⧉</span> 이미지 복사</button>
     <button class="btn" data-act="title" data-no="${ep.no}"><span class="ico">T</span> 제목 복사</button>
     <button class="btn" data-act="body" data-no="${ep.no}"><span class="ico">¶</span> 본문 복사</button>
     <button class="btn" data-act="tags" data-no="${ep.no}"><span class="ico">#</span> 해시태그 복사</button>
   </div>
+  <p class="copy-hint"><span class="pc">PC</span><span><b>글+사진 복사</b> 또는 <b>이미지 복사</b> → 네이버 에디터에서 <b>Ctrl+V</b> · 사진은 그대로 <b>끌어다 놓아도</b> 돼요</span></p>
   ${ep.alts && ep.alts.length > 1 ? `
   <details>
     <summary>대안 제목 ${ep.alts.length - 1}개 <span class="caret">▼</span></summary>
@@ -560,9 +684,11 @@ function renderList(filter){
 }
 
 /* ---------- lightbox ---------- */
+let LB_NO = null;
 function openImage(no){
   const ep = epOf(no);
   if(!ep) return;
+  LB_NO = no;
   const src = ep.image || ep.viewImage;
   $('#lbImg').src = src;
   $('#lbTitle').textContent = `${ep.no}화 · 4컷 웹툰`;
@@ -615,6 +741,8 @@ document.addEventListener('click', (ev) => {
     const ep = epOf(no);
     const act = t.dataset.act;
     if(act === 'image'){ openImage(no); }
+    if(act === 'rich'){ copyRich(ep, t); }
+    if(act === 'copyimg'){ copyImage(ep, t); }
     if(act === 'title'){ copyText(ep.alts[0] || ep.title, '제목이 복사됐어요 — 블로그 제목칸에 붙여넣으세요'); }
     if(act === 'body'){ copyText(ep.body || '', '본문이 복사됐어요 — 이미지 아래에 붙여넣으세요'); }
     if(act === 'tags'){ copyText(ep.hashtags || '', '해시태그가 복사됐어요'); }
@@ -623,6 +751,8 @@ document.addEventListener('click', (ev) => {
 
 $('#lbClose').addEventListener('click', closeImage);
 $('#lbClose2').addEventListener('click', closeImage);
+$('#lbCopyImg').addEventListener('click', ()=>{ const ep = epOf(LB_NO); if(ep) copyImage(ep, $('#lbCopyImg')); });
+$('#lbCopyRich').addEventListener('click', ()=>{ const ep = epOf(LB_NO); if(ep) copyRich(ep, $('#lbCopyRich')); });
 $('#lb').addEventListener('click', (e)=>{ if(e.target.id === 'lb') closeImage(); });
 $('#sheetSelect').addEventListener('click', ()=>{ const ta = $('#sheetText'); ta.focus(); ta.select(); });
 $('#sheetClose').addEventListener('click', ()=>{ $('#sheet').classList.remove('open'); $('#sheet').setAttribute('aria-hidden','true'); document.body.classList.remove('locked'); });
