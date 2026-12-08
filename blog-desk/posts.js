@@ -24,6 +24,10 @@ const POSTS = [
 
 7과는 환경과 재활용 이야기라 어휘가 낯설고, 8과는 재능발표회를 앞둔 아이의 이야기라 감정과 사건의 흐름을 따라가야 합니다. 두 단원의 성격이 완전히 달라서, 한쪽만 준비하고 들어가면 절반을 놓치게 되는 구성이었어요.
 
+아래 표는 이번 시험 26문항 전체를 문항 번호, 배점, 출제 단원, 문제 유형, 문법·어휘 포인트까지 한 장에 담은 충남여중 1학년 기말고사 전 문항 출제 분석표입니다. 아래 첨부 PDF 파일로도 내려받으실 수 있습니다.
+
+[분석표]
+
 ■ 2. 변별력 포인트 ① 본문을 통째로 외운 아이가 틀리는 본문 변형 어법
 
 가장 아까운 감점이 나온 자리는 11번, 5점짜리 문항이었습니다.
@@ -97,6 +101,8 @@ const POSTS = [
 
 📍 대전 중구 태평동 · 유천동`,
   cover:{thumb:'media/cover_academy_20261208-t.jpg', file:'media/cover_academy_20261208.jpg', save:'천진영수학원_충남여중영어_대표.jpg', size:215697, dim:'1000×1000', alt:'2026 충남여중 1학년 2학기 영어 기말고사 출제 경향 분석 대표 이미지'},
+  pdf:{file:'media/chungnam_1_analysis_table.pdf', save:'천진영수학원_2026_충남여중1_2학기기말_영어출제분석표.pdf', size:91298, pages:1},
+  table:{thumb:'media/chungnam_1_analysis_table-t.jpg', file:'media/chungnam_1_analysis_table.png', save:'충남여중영어_출제분석표.png', size:413597, dim:'1654×2339', alt:'2026 충남여중 1학년 2학기 영어 기말고사 26문항 전체 출제 분석표'},
   media:{
     '사진 1':{thumb:'media/chungnam-1-t.jpg', file:'media/chungnam-1.jpg', save:'충남여중영어_사진1_어휘테스트.jpg', size:427442, dim:'1400×1400', alt:'천진영수학원 5과 6과 어휘 테스트와 고1 3월 모의고사 구문·직독직해 워크시트'},
     '사진 2':{thumb:'media/chungnam-3-t.jpg', file:'media/chungnam-3.jpg', save:'충남여중영어_사진2_내신프린트.jpg', size:267768, dim:'1400×1400', alt:'중2 YBM 7·8과 내신 프린트 간접의문문·직독직해 풀이'},

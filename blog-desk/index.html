@@ -70,6 +70,10 @@ img{display:block;max-width:100%}
 .btn.primary{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 10px 22px -12px rgba(165,86,95,.9)}
 .btn.primary .ic{background:rgba(255,255,255,.22);color:#fff}
 .btn.primary:hover{background:var(--rose-d);border-color:var(--rose-d)}
+.btn.pdf{background:linear-gradient(180deg,#C39A56,#A87C3B);border-color:#A87C3B;color:#fff;
+  box-shadow:0 10px 22px -12px rgba(168,124,59,.95);gap:8px}
+.btn.pdf .ic{background:rgba(255,255,255,.24);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.02em;width:21px;border-radius:4px}
+.btn.pdf:hover{background:linear-gradient(180deg,#B98F4B,#96702E);border-color:#96702E;color:#fff}
 .btn.ghost{background:transparent}
 .btn.sm{min-height:31px;padding:0 10px;font-size:11.5px;border-radius:8px;gap:5px}
 .btn.sm .ic{width:15px;height:15px;font-size:9.5px}
@@ -147,6 +151,12 @@ img{display:block;max-width:100%}
   border-radius:8px;padding:5px 9px;flex:none}
 .ph .ph-go:hover{border-color:#DCCBBE;color:var(--rose-d)}
 .ph.flash{border-color:var(--rose);background:var(--rose-l)}
+.ph.wide{display:block;padding:10px 10px 9px;background:#FBFAF7;border-style:solid;border-color:var(--line)}
+.ph.wide>img{width:100%;height:auto;aspect-ratio:auto;border-radius:9px;border:1px solid var(--line);object-fit:contain;cursor:zoom-in;background:#fff}
+.ph.wide .ph-row{display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+.ph.wide .ph-t{flex:1;min-width:130px}
+.ph.wide .ph-t b{font-size:12.5px}
+.ph.wide .ph-t span{font-size:10.5px}
 
 .tagsbox{padding:6px 30px 26px}
 .sec-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px;
@@ -322,6 +332,10 @@ img{display:block;max-width:100%}
         <b>글 + 사진 한 번에 복사</b>
         <p>맨 위 <b>[글+사진 복사]</b>를 누르고 에디터에 붙여넣으면 글이랑 사진이 자리대로 한 번에 들어가요. (에디터가 외부 이미지를 못 불러오면 사진만 2번 방법으로 넣어 주세요.)</p>
       </div></div>
+      <div class="step"><span class="n">5</span><div>
+        <b>출제 분석표 PDF 첨부</b>
+        <p>금색 <b>[출제 분석표 PDF 다운로드]</b> 버튼을 누르면 PDF가 바로 저장돼요. 그 파일을 에디터 아래 <code>첨부파일</code>에 올리면 본문 안내 문구와 이어집니다. (분석표가 있는 글에만 버튼이 보여요.)</p>
+      </div></div>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:18px">
       <button class="btn primary" id="helpClose">알겠어요</button>
@@ -335,13 +349,14 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=3"></script>
+<script src="posts.js?v=4"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const kb = n => n >= 1048576 ? (n/1048576).toFixed(1)+'MB' : Math.round(n/1024)+'KB';
-const chars = b => b.replace(/\[(사진|영상)\s*\d+\]/g,'').replace(/\s+/g,'').length;
+const chars = b => b.replace(/\[(사진|영상)\s*\d+\]|\[분석표\]/g,'').replace(/\s+/g,'').length;
+const assetOf = (p, label) => label === '대표' ? p.cover : (label === '분석표' ? p.table : p.media[label]);
 const absUrl = p => new URL(p, location.href).href;
 const today = () => new Date();
 
@@ -393,6 +408,11 @@ function richHTML(p){
   out.push('<h2 style="font-size:23px;line-height:1.4">'+esc(p.title)+'</h2>');
   if(p.cover) out.push('<p><img src="'+absUrl(p.cover.file)+'" alt="'+esc(p.cover.alt)+'" style="max-width:100%;height:auto"></p>');
   p.body.split('\n').forEach(line=>{
+    const t0 = line.trim();
+    if(t0 === '[분석표]'){
+      if(p.table) out.push('<p><img src="'+absUrl(p.table.file)+'" alt="'+esc(p.table.alt)+'" style="max-width:100%;height:auto"></p>');
+      return;
+    }
     const m = line.trim().match(/^\[(사진|영상)\s*(\d+)\]$/);
     if(m){
       const md = p.media[m[1]+' '+Number(m[2])];
@@ -606,6 +626,20 @@ function proseBlock(p){
     buf = [];
   };
   p.body.split('\n').forEach(line => {
+    if(line.trim() === '[분석표]'){
+      flush();
+      const t = p.table;
+      if(!t){ out.push('<p>[[분석표 없음]]</p>'); return; }
+      out.push(`<div class="ph wide" data-ph="분석표">
+        <img src="${t.thumb}" alt="${esc(t.alt)}" loading="lazy" data-zoom="${t.file}" data-cap="충남여중 1학년 기말고사 전 문항 출제 분석표">
+        <div class="ph-row">
+          <div class="ph-t"><b>출제 분석표</b><span>26문항 전체 · ${t.dim} · ${kb(t.size)}</span></div>
+          <button class="btn sm" data-save="${p.id}:분석표"><span class="ic">↓</span>이미지 저장</button>
+          <button class="btn sm" data-copyimg="${p.id}:분석표"><span class="ic">⧉</span>복사</button>
+        </div>
+      </div>`);
+      return;
+    }
     const m = line.trim().match(/^\[(사진|영상)\s*(\d+)\]$/);
     if(m){
       flush();
@@ -648,6 +682,7 @@ function articleHTML(p){
     <button class="btn" data-copy="body"><span class="ic">¶</span>본문 복사</button>
     <button class="btn" data-copy="tags"><span class="ic">#</span>태그 복사</button>
     <span class="spacer"></span>
+    ${p.pdf ? `<button class="btn pdf" data-pdf="${p.id}"><span class="ic">PDF</span>출제 분석표 PDF 다운로드</button>` : ''}
     <button class="btn primary" data-copy="rich"><span class="ic">◎</span>글+사진 복사</button>
   </div>
   <div class="prose-wrap">
@@ -749,11 +784,18 @@ document.addEventListener('click', async (e) => {
   const chip = e.target.closest('[data-chip]');
   if(chip){ return copyText(chip.dataset.chip, chip.dataset.chip, null); }
 
+  const pdfBtn = e.target.closest('[data-pdf]');
+  if(pdfBtn){
+    const p = POSTS.find(x => x.id === pdfBtn.dataset.pdf);
+    if(p && p.pdf) return saveMedia(p.pdf, pdfBtn);
+    return;
+  }
+
   const save = e.target.closest('[data-save]');
   if(save){
     const [pid, label] = save.dataset.save.split(':');
     const p = POSTS.find(x => x.id === pid);
-    const m = label === '대표' ? p.cover : p.media[label];
+    const m = assetOf(p, label);
     return saveMedia(m, save);
   }
 
@@ -761,7 +803,7 @@ document.addEventListener('click', async (e) => {
   if(ci){
     const [pid, label] = ci.dataset.copyimg.split(':');
     const p = POSTS.find(x => x.id === pid);
-    const m = label === '대표' ? p.cover : p.media[label];
+    const m = assetOf(p, label);
     return copyImage(m, ci);
   }
 
