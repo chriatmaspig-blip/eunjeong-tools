@@ -275,7 +275,7 @@ img{display:block;max-width:100%}
       <h1>블로그 데스크 <em>·</em> 글 복붙 + 사진 한 번에</h1>
     </div>
     <div class="top-right">
-      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">0</b>/4</span>
+      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">0</b>/5</span>
       <button class="icon-btn" id="helpBtn" title="사용법" aria-label="사용법">?</button>
     </div>
   </div>
@@ -284,7 +284,7 @@ img{display:block;max-width:100%}
 <main class="wrap">
   <div class="layout">
     <aside class="rail">
-      <div class="rail-h"><span>원고</span><b>4편</b></div>
+      <div class="rail-h"><span>원고</span><b>5편</b></div>
       <div class="rnavs" id="railNav"></div>
       <div class="rail-tip">
         <b>PC 작업 순서</b><br>
@@ -335,7 +335,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=1"></script>
+<script src="posts.js?v=2"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -832,7 +832,7 @@ $('#help').addEventListener('click', e => { if(e.target.id === 'help') $('#help'
 
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ $('#lb').classList.remove('on'); $('#help').classList.remove('on'); }
-  if(e.altKey && !e.ctrlKey && !e.metaKey && /^[1-4]$/.test(e.key)){
+  if(e.altKey && !e.ctrlKey && !e.metaKey && /^[1-5]$/.test(e.key)){
     const p = POSTS[Number(e.key)-1];
     if(p){ state.cur = p.id; sessionStorage.setItem('bd_tab', p.id); render(); }
   }
