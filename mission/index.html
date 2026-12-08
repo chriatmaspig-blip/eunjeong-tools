@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 29건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 30건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,210,070원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,293,070원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-08 기준</b> 당첨 29건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-08 기준</b> 당첨 30건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-08 기준 당첨 29건
+   데이터 — 2026-12-08 기준 당첨 30건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1406,6 +1406,40 @@ const MISSIONS = [
       {t:'<b>AI 리뷰 금지(비용 청구)</b> · <b>플레이스 사진 사용 불가</b> · 타 쿠폰·테이크아웃 불가 · 초대권 <b>사용처리</b>는 매장에서'}
     ],
     note:'아침엔 미선정이었는데 11:32에 추가 선정됐어요. 화·수·목 저녁 18~21시나 일요일만 가능하니 학원 수업 끝난 뒤가 자연스럽고, 2~3일 전에 010-4422-3172로 예약만 먼저 하면 됩니다. 리뷰는 12/23까지예요.'
+  },
+  {
+    id:'eng777',
+    kind:'product',
+    platform:'디너의여왕',
+    title:'777영어학습지 2개월 수강권 (온라인 교재)',
+    benefit:'<b>2개월 수강권</b> · 초급편/중급편/실전편 中 택1 · <b>온라인 교재만(실물 교재 X)</b> · 공고에 정가가 없어 공식몰 초급편 24권 249,000원(6개월) 기준 <b>83,000원 추산</b>',
+    value:'83,000원 (추산)',
+    due:'2026-12-23',
+    dueLabel:'리뷰 마감',
+    ship:{status:'12/8 13:02 알림톡 당첨 · 택배 없음 · 회원가입 + 업체 승인 후 수강권 지급', channel:'인스타 릴스 @lunaris_now 30~50초'},
+    steps:[
+      {id:'join', label:'777english.co.kr 회원가입'},
+      {id:'send', label:'milgarussem_com@naver.com으로 아이디·비밀번호·선택편 전달'},
+      {id:'shoot', label:'수강하며 촬영 (학습 5컷+ · 홈페이지 2컷+)'},
+      {id:'upload', label:'인스타 릴스 30~50초 업로드'},
+      {id:'submit', label:'디너의여왕에 리뷰 등록 (12/23까지)'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1674268'},
+      {label:'777영어학습지', href:'https://www.777english.co.kr/'}
+    ],
+    mission:[
+      {t:'12/8 13:02 알림톡 <b>추가 선정</b>(오전 8:50엔 미선정) · 디너의여왕 캠페인 #1674268 3차 · <b>2개월 수강권 초급/중급/실전 택1</b> · 온라인 교재만이라 <b>택배는 안 옴</b>', hot:true},
+      {t:'수강권 수령: <b>777english.co.kr 회원가입</b> → <b>milgarussem_com@naver.com</b>으로 <b>아이디·비밀번호·선택편</b> 전달 → <b>업체 승인 후 지급</b> (비밀번호는 자주 쓰지 않는 것으로)', hot:true},
+      {t:'인스타 <b>릴스 30~50초</b> · 썸네일 문구 필수 · 나레이션 또는 자막 필수 · 직접 촬영·편집만(사진 슬라이드 금지 · 피드로 올리면 재업로드 요청)', hot:true},
+      {t:'<b>캡션 첫 줄과 영상 첫 자막에 "777영어학습지" 필수</b> · 협찬 표시를 영상 첫 화면·캡션 상단에 명시', hot:true},
+      {t:'<b>얼굴 직접 노출 금지</b> — 수강하는 옆모습·뒷모습·온라인 교재 필기 등 <b>학습 장면 5컷 이상</b> + <b>홈페이지 화면 2컷 이상</b>', hot:true},
+      {t:'캡션에 <b>www.777english.co.kr</b> + <b>1만원 할인코드 blog777</b> · 마지막 컷에 "링크와 할인코드는 캡션 확인" 자막', hot:true},
+      {t:'<b>#협찬 맨 앞</b> + #성인영어학습지 #영어공부혼자하기 #777영어학습지 (+ #디너의여왕 #브랜드 #상품명)', hot:true},
+      {t:'구성: 첫 3초 훅 → 학습지·선택편 소개 → 필기 장면 → 하루 루틴(시간대·분량·장소) → 느낀 장점 2~3가지 → 추천 대상 → 할인코드', hot:true},
+      {t:'<b>AI 리뷰 금지(적발 시 비용 청구)</b> · 플레이스 사진 사용 불가 · <b>180일 이상 전체공개 유지</b>'}
+    ],
+    note:'아침엔 미선정이었는데 13:02에 추가 선정됐어요. 택배가 오는 게 아니라서, 777english.co.kr 회원가입만 하고 아이디·비밀번호·선택편을 메일로 보내면 업체 승인 뒤 수강권이 열립니다. 수강 시작하면 옆모습·손·노트 위주로 찍어 두면 되고, 리뷰는 12/23까지예요.'
   }
 ];
 
