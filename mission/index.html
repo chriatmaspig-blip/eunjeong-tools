@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 28건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 29건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,180,070원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,210,070원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-08 기준</b> 당첨 28건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-08 기준</b> 당첨 29건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-08 기준 당첨 28건
+   데이터 — 2026-12-08 기준 당첨 29건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1366,6 +1366,46 @@ const MISSIONS = [
       {t:'<b>AI 리뷰 금지(비용 청구)</b> · <b>플레이스 사진 사용 불가</b> · 타 쿠폰·테이크아웃 불가 · 초대권 <b>사용처리</b>는 매장에서'}
     ],
     note:'오늘 아침엔 미선정이었는데 10:44에 추가 선정됐어요. 19시 이후에만 되니 학원 수업 끝나고 가면 되고, 2~3일 전에 010-3450-1853으로 전화 예약만 먼저 하면 됩니다. 리뷰는 12/23까지예요.'
+  },
+  {
+    id:'senkushi',
+    kind:'visit',
+    platform:'디너의여왕',
+    title:'센쿠시 (대전 중구 대흥동)',
+    benefit:'<b>3만원 체험권</b> · 2인 기준 1팀 · 추가금액 본인부담',
+    value:'30,000원',
+    due:'2026-12-23',
+    dueLabel:'리뷰 마감',
+    visit:{
+      at:null,
+      booking:true,
+      window:'체험 12/9(수)~12/23(수) · <b>화·수·목·일 18:00~21:00</b> · <b>월·금·토 체험불가</b>',
+      hours:'화·수·목·일 18:00~21:00',
+      phone:'010-4422-3172',
+      phoneNote:'방문 2~3일 전 예약 필수 · 당일 체험 불가 · 문의 영업시간 내',
+      addr:'대전 중구 대흥동 479-6',
+      cond:'2인 기준 1팀 · 추가금액 본인부담 · 초대권 사용처리는 매장에서 · 월·금·토 체험불가'
+    },
+    steps:[
+      {id:'call', label:'방문 2~3일 전 전화 예약 (010-4422-3172)'},
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영'},
+      {id:'upload', label:'인스타 릴스 30~50초 업로드'},
+      {id:'submit', label:'디너의여왕에 리뷰 등록 (12/23까지)'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1675831'},
+      {label:'초대권', href:'https://dinnerqueen.net/i/1QNkUe0x'},
+      {label:'매장 지도', href:'https://naver.me/GB3K0XYY'}
+    ],
+    mission:[
+      {t:'12/8 11:32 알림톡 <b>추가 선정</b>(오전 8:50엔 미선정) · <b>3만원 체험권</b> · 디너의여왕 캠페인 #1675831 6차', hot:true},
+      {t:'릴스 <b>30~50초</b> · 썸네일 문구 필수 · <b>나레이션 또는 자막 필수</b> · 직접 촬영·편집만(사진 슬라이드 금지 · 피드로 올리면 재업로드 요청)', hot:true},
+      {t:'<b>#협찬 맨 앞</b> + #대전대흥동이자카야 #대전중구이자카야 #대전분위기좋은술집 (+ #디너의여왕 #브랜드 #상품명)', hot:true},
+      {t:'가이드: 매장 소개·인테리어 → 방문 목적별 분위기 → 수제 야키토리·쿠시야키(비장탄 숯불) → <b>오마카세 6종·9종 직접 촬영</b> → 나베·일품요리 → 하이볼·사케·생맥주 페어링 → 총평', hot:true},
+      {t:'<b>화·수·목·일 18:00~21:00만</b> · <b>월·금·토 체험불가</b> · <b>예약 필수(2~3일 전·당일 불가)</b> — "디너의여왕 당첨자 이은정"으로', hot:true},
+      {t:'<b>AI 리뷰 금지(비용 청구)</b> · <b>플레이스 사진 사용 불가</b> · 타 쿠폰·테이크아웃 불가 · 초대권 <b>사용처리</b>는 매장에서'}
+    ],
+    note:'아침엔 미선정이었는데 11:32에 추가 선정됐어요. 화·수·목 저녁 18~21시나 일요일만 가능하니 학원 수업 끝난 뒤가 자연스럽고, 2~3일 전에 010-4422-3172로 예약만 먼저 하면 됩니다. 리뷰는 12/23까지예요.'
   }
 ];
 
