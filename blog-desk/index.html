@@ -107,11 +107,21 @@ img{display:block;max-width:100%}
 .rnav .txt{min-width:0;flex:1}
 .rnav .nm{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm-s{display:none}
 .rnav .sub{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
 .rnav .tick{opacity:0;font-size:12px;color:var(--sage);font-weight:800;flex:none}
 .rnav.is-done .tick{opacity:1}
 .rail-tip{margin:12px 4px 0;padding:10px 11px;border-radius:11px;background:var(--sage-l);color:#3E5544;font-size:11.5px;line-height:1.6}
 .rail-tip b{font-weight:800}
+.rail-sec{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:12px 8px 2px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rail-sec:first-child{margin-top:2px;padding-top:0;border-top:0}
+.rail-sec b{font-size:10.5px;letter-spacing:0;color:var(--rose);font-weight:800;font-variant-numeric:tabular-nums}
+.rail-sec.done-sec b{color:var(--sage)}
+.rnav.is-done .nm{color:var(--muted);font-weight:600}
+.rnav.is-done .no{color:#B9A99E}
+.rnav.is-done .sub{color:#B3A69D}
 
 /* ---------------- stage ---------------- */
 .stage{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);box-shadow:var(--sh2);overflow:clip;min-height:420px}
@@ -248,11 +258,18 @@ img{display:block;max-width:100%}
   .layout{grid-template-columns:minmax(0,1fr)}
   .rail{order:1;position:static;max-height:none;padding:8px}
   .rail-h,.rail-tip{display:none}
-  .rail .rnavs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-  .rail .rnavs::-webkit-scrollbar{display:none;height:0}
-  .rnav{margin-top:0;flex:none;border:1px solid var(--line);background:#fff;padding:7px 10px}
-  .rnav .sub{display:none}
-  .rnav .nm{display:block;white-space:nowrap;overflow:visible;font-size:12px}
+  /* 모바일·태블릿: 탭 11개를 한눈에 — 누르기 쉬운 칩 그리드(2열~여러 열) */
+  .rail .rnavs{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;overflow:visible;padding:0}
+  .rail-sec{grid-column:1/-1;margin:8px 2px 0;padding-top:6px;font-size:9px;letter-spacing:.12em}
+  .rail-sec:first-child{margin-top:0;padding-top:0}
+  .rnav{margin-top:0;min-width:0;gap:6px;border:1px solid var(--line);background:#fff;padding:8px 9px;border-radius:10px}
+  .rnav .no{width:auto;min-width:15px;font-size:10px}
+  .rnav .txt{min-width:0}
+  .rnav .sub,.rnav .nm{display:none}
+  .rnav .nm-s{display:block;font-size:12px;font-weight:700;color:var(--ink);line-height:1.35;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rnav.is-done .nm-s{color:var(--muted);font-weight:600}
+  .rnav .tick{font-size:11px}
   .stage{order:2}
   .panel{order:3;position:static;max-height:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -274,6 +291,10 @@ img{display:block;max-width:100%}
   .prog{padding:5px 10px;font-size:11px}
   .grid{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
   .top-right .icon-btn{width:34px;height:34px}
+  .rail{padding:6px}
+  .rail .rnavs{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:5px}
+  .rnav{padding:7px 8px;gap:5px}
+  .rnav .nm-s{font-size:11.5px}
 }
 </style>
 </head>
@@ -286,7 +307,7 @@ img{display:block;max-width:100%}
       <h1>블로그 데스크 <em>·</em> 글 복붙 + 사진 한 번에</h1>
     </div>
     <div class="top-right">
-      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">0</b>/<b id="totalNum">6</b></span>
+      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">2</b>/<b id="totalNum">11</b></span>
       <button class="icon-btn" id="helpBtn" title="사용법" aria-label="사용법">?</button>
     </div>
   </div>
@@ -295,7 +316,7 @@ img{display:block;max-width:100%}
 <main class="wrap">
   <div class="layout">
     <aside class="rail">
-      <div class="rail-h"><span>원고</span><b id="railCount">6편</b></div>
+      <div class="rail-h"><span>원고</span><b id="railCount">9편 남음</b></div>
       <div class="rnavs" id="railNav"></div>
       <div class="rail-tip">
         <b>PC 작업 순서</b><br>
@@ -350,7 +371,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=6"></script>
+<script src="posts.js?v=8"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -594,12 +615,21 @@ async function downloadAll(p){
 }
 
 /* ============ 상태 ============ */
+/* 저장값이 없으면 글 데이터의 done(기본값)을 따른다.
+   → localStorage가 비워져 있어도 이미 발행한 글은 완료(✓)로 보인다.
+   한 번이라도 직접 체크/해제하면 그 저장값('1'/'0')이 우선한다. */
+const doneMap = {};
+POSTS.forEach(p => {
+  const saved = localStorage.getItem(p.key);
+  doneMap[p.id] = saved === null ? !!p.done : saved === '1';
+});
+const firstTodo = POSTS.find(p => !doneMap[p.id]) || POSTS[0];
 const state = {
-  cur: sessionStorage.getItem('bd_tab') || POSTS[0].id,
-  done: {}
+  cur: sessionStorage.getItem('bd_tab') || firstTodo.id,
+  done: doneMap
 };
-POSTS.forEach(p => { state.done[p.id] = localStorage.getItem(p.key) === '1'; });
-if(!POSTS.some(p => p.id === state.cur)) state.cur = POSTS[0].id;
+if(!POSTS.some(p => p.id === state.cur)) state.cur = firstTodo.id;
+const doneLbl = v => v ? '발행 완료 · 체크를 풀면 되돌아가요' : '체크하면 완료로 기록돼요';
 
 /* ============ 렌더 ============ */
 function coverBlock(p){
@@ -671,6 +701,7 @@ function articleHTML(p){
     <div class="brandline">${esc(p.brand)}</div>
     <h2>${esc(p.title)}</h2>
     <div class="meta">
+      ${'<span data-donebadge style="background:var(--sage-l);border-color:#CFDCC9;color:#3E5544' + (state.done[p.id] ? '' : ';display:none') + '">✓ 발행 완료</span>'}
       <span>사진 <b>${photos}</b>${p.cover ? ' <i style="font-style:normal;color:var(--muted)">+대문</i>' : ''}</span>
       ${vids ? `<span>영상 <b>${vids}</b></span>` : ''}
       <span>본문 <b>${chars(p.body).toLocaleString()}</b>자</span>
@@ -699,7 +730,7 @@ function articleHTML(p){
   <div class="donebar">
     <button class="donebox" role="switch" aria-checked="${state.done[p.id]}" data-done="${p.id}">
       <span class="sw"></span>
-      <span class="lbl"><b>업로드 완료</b><span>체크하면 완료로 기록돼요</span></span>
+      <span class="lbl"><b>업로드 완료</b><span>${doneLbl(state.done[p.id])}</span></span>
     </button>
     <span style="font-size:11px;color:var(--muted)">${esc(p.kicker || '')}</span>
   </div>`;
@@ -743,27 +774,44 @@ function panelHTML(p){
   </div>
   <div class="dragtip">사진을 에디터로 <b>끌어다 놓기</b> 하거나, <b>[복사]</b> 후 에디터에서 <code>Ctrl+V</code> 하면 바로 들어가요.</div>`;
 }
+function railItemHTML(x){
+  return `
+    <button class="rnav${state.done[x.id] ? ' is-done' : ''}" data-tab="${x.id}" aria-selected="${x.id === state.cur}">
+      <span class="no">${x.no}</span>
+      <span class="txt"><span class="nm">${esc(x.name)}</span><span class="nm-s" title="${esc(x.name)}">${esc(x.short || x.name)}</span><span class="sub">${Object.keys(x.media).length + (x.cover?1:0)}개 파일</span></span>
+      <span class="tick">✓</span>
+    </button>`;
+}
+/* 미완료 글을 위로, 발행 완료(✓) 글은 아래로 — 번호(01~11)는 그대로 둔다 */
+function railHTML(){
+  const todo = POSTS.filter(p => !state.done[p.id]);
+  const done = POSTS.filter(p => state.done[p.id]);
+  let out = `<div class="rail-sec"><span>남은 원고</span><b>${todo.length}</b></div>` + todo.map(railItemHTML).join('');
+  if(done.length) out += `<div class="rail-sec done-sec"><span>발행 완료</span><b>${done.length}</b></div>` + done.map(railItemHTML).join('');
+  return out;
+}
 function render(){
   const p = POSTS.find(x => x.id === state.cur);
   $('#stage').innerHTML = articleHTML(p);
   $('#panel').innerHTML = panelHTML(p);
-  $('#railNav').innerHTML = POSTS.map(x => `
-    <button class="rnav${state.done[x.id] ? ' is-done' : ''}" data-tab="${x.id}" aria-selected="${x.id === state.cur}">
-      <span class="no">${x.no}</span>
-      <span class="txt"><span class="nm">${esc(x.name)}</span><span class="sub">${Object.keys(x.media).length + (x.cover?1:0)}개 파일</span></span>
-      <span class="tick">✓</span>
-    </button>`).join('');
-  $('#dots').innerHTML = POSTS.map(x => `<i class="${state.done[x.id] ? 'on' : ''}"></i>`).join('');
   updateCount();
   window.scrollTo({top:0, behavior:'auto'});
   const grid = $('#mediaGrid'); if(grid) grid.scrollTop = 0;
 }
 function updateCount(){
-  $('#doneNum').textContent = POSTS.filter(p => state.done[p.id]).length;
+  const doneN = POSTS.filter(p => state.done[p.id]).length;
+  $('#doneNum').textContent = doneN;
   const tn = $('#totalNum'); if(tn) tn.textContent = POSTS.length;
-  const rc = $('#railCount'); if(rc) rc.textContent = POSTS.length + '편';
+  const rc = $('#railCount'); if(rc) rc.textContent = (POSTS.length - doneN) + '편 남음';
   $('#dots').innerHTML = POSTS.map(x => `<i class="${state.done[x.id] ? 'on' : ''}"></i>`).join('');
-  document.querySelectorAll('.rnav').forEach(el => el.classList.toggle('is-done', !!state.done[el.dataset.tab]));
+  const rn = $('#railNav');
+  if(rn){
+    const rail = rn.closest('.rail');
+    const st = rail ? rail.scrollTop : 0, sl = rn.scrollLeft;
+    rn.innerHTML = railHTML();
+    if(rail) rail.scrollTop = st;
+    rn.scrollLeft = sl;
+  }
 }
 
 /* ============ 이벤트 ============ */
@@ -828,8 +876,11 @@ document.addEventListener('click', async (e) => {
     const v = !state.done[p.id];
     state.done[p.id] = v;
     localStorage.setItem(p.key, v ? '1' : '0');
-    document.querySelectorAll('[data-done="' + p.id + '"]').forEach(el => el.setAttribute('aria-checked', String(v)));
-    document.querySelector(`[data-done="${p.id}"]`).classList.toggle('is-done', v);
+    done.setAttribute('aria-checked', String(v));
+    const lbl = done.querySelector('.lbl span');
+    if(lbl) lbl.textContent = doneLbl(v);
+    const badge = document.querySelector('[data-donebadge]');
+    if(badge) badge.style.display = v ? '' : 'none';
     updateCount();
     toast(v ? p.name + ' · 업로드 완료로 표시' : p.name + ' · 완료 해제');
     return;
