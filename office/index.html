@@ -144,8 +144,16 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 .tile:active{transform:scale(.972);background:#fff;border-color:#E2D3F1}
 .tile .ti{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;background:var(--tb,#F5EAF8)}
 .tile .ti svg.ic{width:18px;height:18px}
+.tile .tx{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .tile b{font-size:11.5px;font-weight:850;letter-spacing:-0.03em;line-height:1.28;word-break:keep-all;color:var(--ink)}
 .tile span.td{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.32;word-break:keep-all}
+@media(min-width:560px){
+  .tile{flex-direction:row;gap:10px;padding:12px 13px;text-align:left}
+  .tile .ti{width:34px;height:34px;flex:0 0 34px}
+  .tile .tx{align-items:flex-start}
+  .tile b{font-size:12.5px}
+  .tile span.td{font-size:10.5px}
+}
 @media(max-width:359px){.tile span.td{display:none}}
 .mapcard{
   margin-top:16px; padding:10px; border-radius:30px; position:relative;
@@ -653,15 +661,15 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       <div class="tiles">
         <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog-desk/" target="_blank" rel="noopener">
           <span class="ti" style="--tb:#F6EBF9"><svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg></span>
-          <b>블로그 데스크</b><span class="td">복붙용 원고·사진</span>
+          <span class="tx"><b>블로그 데스크</b><span class="td">복붙용 원고·사진</span></span>
         </a>
         <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/" target="_blank" rel="noopener">
           <span class="ti" style="--tb:#FBEFE0"><svg class="ic" aria-hidden="true"><use href="#ic-books"></use></svg></span>
-          <b>교육웹툰 40편</b><span class="td">제목·본문 복사</span>
+          <span class="tx"><b>교육웹툰 40편</b><span class="td">제목·본문 복사</span></span>
         </a>
         <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog.html" target="_blank" rel="noopener">
           <span class="ti" style="--tb:#E9F1F8"><svg class="ic" aria-hidden="true"><use href="#ic-school"></use></svg></span>
-          <b>학원 블로그 도우미</b><span class="td">글감·태그</span>
+          <span class="tx"><b>학원 블로그 도우미</b><span class="td">글감·태그</span></span>
         </a>
       </div>
     </div>
