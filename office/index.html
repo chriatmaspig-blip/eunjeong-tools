@@ -128,6 +128,25 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 .boardcta .bt span{font-size:11px;font-weight:650;color:#8A7561}
 .boardcta .bg{margin-left:auto; font-size:11.5px;font-weight:850;color:#7A5E96;background:rgba(255,255,255,.85);border:1px solid #E2D3F1;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .linkrow.board{background:linear-gradient(120deg,#F6EFFC,#FDF3E4); border-color:#E2D3F1}
+
+/* ── 학원 블로그 바로가기 (상단) ── */
+.studio{
+  margin-top:13px; padding:12px 13px 13px; border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,249,239,.84));
+  border:1px solid rgba(214,190,157,.6); box-shadow:0 16px 32px -28px rgba(90,64,40,.9);
+}
+.studio .sh{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:850;letter-spacing:.05em;color:var(--muted)}
+.studio .sh svg.ic{width:13px;height:13px}
+.studio .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center;text-decoration:none;
+  padding:11px 7px 10px;border-radius:15px;background:rgba(255,253,248,.96);border:1px solid var(--line);
+  box-shadow:0 8px 18px -20px rgba(90,64,40,.95);transition:transform .16s,background .16s,border-color .16s}
+.tile:active{transform:scale(.972);background:#fff;border-color:#E2D3F1}
+.tile .ti{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;background:var(--tb,#F5EAF8)}
+.tile .ti svg.ic{width:18px;height:18px}
+.tile b{font-size:11.5px;font-weight:850;letter-spacing:-0.03em;line-height:1.28;word-break:keep-all;color:var(--ink)}
+.tile span.td{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.32;word-break:keep-all}
+@media(max-width:359px){.tile span.td{display:none}}
 .mapcard{
   margin-top:16px; padding:10px; border-radius:30px; position:relative;
   background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,248,238,.75));
@@ -594,6 +613,13 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <circle cx="12" cy="12" r="9" fill="none" stroke="#E0937B" stroke-width="1.1" opacity=".22"/>
 </symbol>
 
+<symbol id="ic-pen" viewBox="0 0 24 24">
+  <rect x="3.4" y="3.2" width="13.4" height="17.6" rx="3.3" fill="url(#gCream)"/>
+  <path d="M6.6 8.2h6.2M6.6 11.2h4.4M6.6 14.2h2.8" stroke="#DCC7A8" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M12.6 20.6l.6-3.5 5.9-7.4 2.7 2.2-5.9 7.4-3.3 1.3Z" fill="url(#gLilac)"/>
+  <path d="M18.6 9.2l2.7 2.2" stroke="#fff" stroke-width="1.1" opacity=".6" stroke-linecap="round"/>
+</symbol>
+
 <symbol id="ic-close" viewBox="0 0 24 24">
   <path d="M7.2 7.2 16.8 16.8M16.8 7.2 7.2 16.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
 </symbol>
@@ -620,6 +646,24 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
       <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-calendar"></use></svg><b>2026.12.09</b> 수요일</span>
       <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-pin"></use></svg>오늘 할 일 <b>4건</b></span>
       <span class="pill"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#ic-gift"></use></svg>당첨 <b>1,293,070원</b></span>
+    </div>
+
+    <div class="studio" aria-label="학원 블로그 바로가기">
+      <div class="sh"><svg class="ic" aria-hidden="true"><use href="#ic-sparkle"></use></svg>학원 블로그 작업실 · 새 창으로 열려요</div>
+      <div class="tiles">
+        <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog-desk/" target="_blank" rel="noopener">
+          <span class="ti" style="--tb:#F6EBF9"><svg class="ic" aria-hidden="true"><use href="#ic-pen"></use></svg></span>
+          <b>블로그 데스크</b><span class="td">복붙용 원고·사진</span>
+        </a>
+        <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/" target="_blank" rel="noopener">
+          <span class="ti" style="--tb:#FBEFE0"><svg class="ic" aria-hidden="true"><use href="#ic-books"></use></svg></span>
+          <b>교육웹툰 40편</b><span class="td">제목·본문 복사</span>
+        </a>
+        <a class="tile" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog.html" target="_blank" rel="noopener">
+          <span class="ti" style="--tb:#E9F1F8"><svg class="ic" aria-hidden="true"><use href="#ic-school"></use></svg></span>
+          <b>학원 블로그 도우미</b><span class="td">글감·태그</span>
+        </a>
+      </div>
     </div>
 
     <a class="boardcta" href="../mission/">
@@ -699,9 +743,19 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
         <span class="lt"><b>천진영수학원 홈페이지</b><span>모던 3D 홈페이지 · 무료 학습 진단</span></span>
         <span class="go">›</span>
       </a>
+      <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog-desk/" target="_blank" rel="noopener">
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-pen"></use></svg></span>
+        <span class="lt"><b>블로그 데스크</b><span>복붙용 원고·사진 목록 · 편하게 붙여넣기</span></span>
+        <span class="go">›</span>
+      </a>
       <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/cheonjin-webtoon/" target="_blank" rel="noopener">
         <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-books"></use></svg></span>
         <span class="lt"><b>교육웹툰 40편 웹앱</b><span>제목·본문·해시태그 원클릭 복사</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="linkrow" href="https://chriatmaspig-blip.github.io/eunjeong-tools/blog.html" target="_blank" rel="noopener">
+        <span class="li"><svg class="ic" width="19" height="19" aria-hidden="true"><use href="#ic-mortarboard"></use></svg></span>
+        <span class="lt"><b>학원 블로그 도우미</b><span>글감·태그·학원법 4종 문구까지 한 번에</span></span>
         <span class="go">›</span>
       </a>
       <a class="linkrow" href="https://map.naver.com/p/entry/place/1159634736" target="_blank" rel="noopener">
