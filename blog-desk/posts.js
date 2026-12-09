@@ -862,8 +862,8 @@ const POSTS = [
   cover:{thumb:'media/cover-chamsae-t.jpg', file:'media/cover-chamsae.jpg', save:'참새집_대표.jpg', size:125801, dim:'1000×1000', alt:'참새집 홍도동 닭날개 튀김 대표 이미지'},
   media:{
     '사진 1':{thumb:'media/chamsae-1-t.jpg', file:'media/chamsae-1.jpg', save:'참새집_01_상차림.jpg', size:203004, dim:'1080×1080', alt:'물만두 계란탕과 닭날개 튀김, 황도 화채가 차려진 상'},
-    '사진 2':{thumb:'media/chamsae-2-t.jpg', file:'media/chamsae-2.jpg', save:'참새집_02_안주.jpg', size:172882, dim:'1080×1080', alt:'닭날개 튀김 트레이와 땅콩·건포도·바나나칩·당근 기본 안주'},
-    '사진 3':{thumb:'media/chamsae-3-t.jpg', file:'media/chamsae-3.jpg', save:'참새집_03_닭날개.jpg', size:100197, dim:'1080×1080', alt:'양념소스와 함께 나온 닭날개 튀김 한 트레이'},
+    '사진 2':{thumb:'media/chamsae-2-t.jpg', file:'media/chamsae-2.jpg', save:'참새집_02_안주.jpg', size:167670, dim:'1080×1080', alt:'닭날개 튀김 트레이와 땅콩·건포도·바나나칩·당근 기본 안주'},
+    '사진 3':{thumb:'media/chamsae-3-t.jpg', file:'media/chamsae-3.jpg', save:'참새집_03_닭날개.jpg', size:166400, dim:'1080×1080', alt:'양념소스와 함께 나온 닭날개 튀김 한 트레이'},
     '사진 4':{thumb:'media/chamsae-4-t.jpg', file:'media/chamsae-4.jpg', save:'참새집_04_한입.jpg', size:109146, dim:'1080×1080', alt:'손에 든 바삭한 닭날개 튀김'},
     '사진 5':{thumb:'media/chamsae-5-t.jpg', file:'media/chamsae-5.jpg', save:'참새집_05_계란탕.jpg', size:201689, dim:'1080×1080', alt:'물만두 계란탕 6,800원이 끓고 있는 냄비'},
     '사진 6':{thumb:'media/chamsae-6-t.jpg', file:'media/chamsae-6.jpg', save:'참새집_06_황도화채.jpg', size:144288, dim:'1080×1080', alt:'얼음물에 띄운 황도 화채 5,800원'},
