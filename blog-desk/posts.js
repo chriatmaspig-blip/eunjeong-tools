@@ -345,6 +345,7 @@ const POSTS = [
 },
 {
   id:'mantiz', key:'done_mantiz', no:'02', brand:'MANTIZ · 타투케어',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'멘티스 타투케어 30g',
   short:'멘티스',
   kicker:'끈적임 없는 투명 수분 젤',
@@ -386,6 +387,7 @@ const POSTS = [
 },
 {
   id:'rowce', key:'done_rowce', no:'03', brand:'ROWCé · 스킨케어',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'로우쎄 하이드라 글로우 세럼·크림',
   short:'로우쎄',
   kicker:'콜라겐수 74% 수분광 루틴',
@@ -422,6 +424,7 @@ const POSTS = [
 },
 {
   id:'drteeny', key:'done_drteeny', no:'04', brand:'Dr.teeny · 앰플',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'닥터티니 마이 퍼스트 엑소 세럼 샷 37ml',
   short:'닥터티니',
   kicker:'미세 스피큘 홈 스킨부스터',
@@ -461,6 +464,7 @@ const POSTS = [
 },
 {
   id:'sunsak', key:'done_sunsak', no:'05', brand:'순삭곱창 · 대전태평점',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'순삭곱창 대전태평점',
   short:'순삭곱창',
   kicker:'비 오는 날 노포 야장 감성',
@@ -610,6 +614,7 @@ const POSTS = [
 },
 {
   id:'chuncheon', key:'done_chuncheon', no:'07', brand:'춘천집닭갈비 · 산성동',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'춘천집닭갈비 산성점',
   short:'춘천집닭갈비',
   kicker:'철판 닭갈비부터 치즈 볶음밥까지',
@@ -669,6 +674,7 @@ const POSTS = [
 },
 {
   id:'kkeut', key:'done_kkeut', no:'08', brand:'끝 · 대흥동 본점',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'끝 대흥동 본점',
   short:'끝 대흥동',
   kicker:'시그니처 하이볼 · 푸짐한 과일안주',
@@ -727,6 +733,7 @@ const POSTS = [
 },
 {
   id:'sangbaek', key:'done_sangbaek', no:'09', brand:'상백 · 유성 봉명동',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'상백 (대전 유성 봉명동)',
   short:'상백(봉명동)',
   kicker:'숯불 소고기 · 같이 나온 돼지고기까지',
@@ -776,6 +783,7 @@ const POSTS = [
 },
 {
   id:'yukcheop', key:'done_yukcheop', no:'10', brand:'육첩반상 · 은행동',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'육첩반상 대전은행동점',
   short:'육첩반상',
   kicker:'뚝배기 소고기 반상 · 불향 제대로',
@@ -825,6 +833,7 @@ const POSTS = [
 },
 {
   id:'cheongdameo', key:'done_cheongdameo', no:'11', brand:'청담고등어 · 가오동',
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'청담고등어 (대전 동구 가오동)',
   short:'청담고등어',
   kicker:'화덕 생선구이 · 20여 가지 샐러드바',
@@ -884,7 +893,7 @@ const POSTS = [
 },
 {
   id:'chamsae', key:'done_chamsae', no:'12', brand:'참새집 · 홍도동',
-  done:false,
+  done:true, // 2026-12-09 원장 확인 — 업로드 완료
   name:'참새집 (대전 동구 홍도동)',
   short:'참새집',
   kicker:'닭날개 900원 · 계란탕 6,800원 · 일~목 20:00~05:00',
