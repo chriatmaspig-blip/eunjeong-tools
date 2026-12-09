@@ -974,20 +974,22 @@ const MISSIONS = [
     title:'백령도식 알배기 간장게장 2마리',
     benefit:'간장게장 <b>2마리</b> · 60,000원 상당',
     value:'60,000원',
-    due:'2026-12-06',
-    dueLabel:'체험 후 5일 이내(추정)',
-    ship:{status:'11/30 냉동 발송 · 촬영 완료(사진 15장·움짤 4·15초 영상)', channel:'네이버 일상 블로그 (학원 블로그 아님)'},
+    due:'2026-12-01',
+    dueLabel:'리뷰 완료',
+    ship:{status:'11/30 냉동 발송 · <b>12/1 일상 블로그 발행 + 투잡커넥트 후기 등록 완료</b>', channel:'네이버 일상 블로그 (학원 블로그 아님)'},
     steps:[
-      {id:'receive', label:'택배 수령'},
-      {id:'shoot', label:'촬영 · 편집 · 초안 작성'},
-      {id:'upload', label:'일상 블로그에 발행'},
-      {id:'submit', label:'투잡커넥트에 후기 링크 제출'}
+      {id:'receive', label:'택배 수령 (11/30)'},
+      {id:'shoot', label:'촬영 · 편집 · 초안 작성 (완료)'},
+      {id:'upload', label:'일상 블로그에 발행 (12/1 완료)'},
+      {id:'submit', label:'투잡커넥트에 후기 링크 제출 (12/1 완료)'}
     ],
-    seed:['receive','shoot'],
+    seed:['receive','shoot','upload','submit'],
     links:[
+      {label:'내 블로그 글', href:'https://blog.naver.com/vici0229/224500408884'},
       {label:'캠페인 보기', href:'https://www.tojobcn.com/bbs/board.php?bo_table=blog_go1&wr_id=119271'}
     ],
     mission:[
+      {t:'<strong>리뷰 완료 (12/1)</strong> — 일상 블로그 발행 + 투잡커넥트 <strong>수익 인증·체험후기</strong> 게시판에 링크 등록까지 끝냈어요', hot:true},
       {t:'본문 약 <strong>1,500자</strong> · 직접 촬영 사진 <strong>15장</strong> · 10~20초 영상 1개', hot:true},
       {t:'글 <strong>첫 줄에 제공 문구</strong>("제품을 제공받아 작성한 후기")', hot:true},
       {t:'필수 키워드 4개: <strong>간장게장 · 알배기게장 · 꽃게장 · 양념게장</strong>', hot:true},
@@ -995,7 +997,7 @@ const MISSIONS = [
       {t:'캠페인 원문 조건: 인스타 피드 · #협찬 맨 앞 · 콘텐츠 6개월 유지'},
       {t:'업체 가이드 플레이스: 서울 관악구 신림동길 24'}
     ],
-    note:'사진·움짤·영상·1,500자 초안은 업무폰 메일(vici0229@naver.com)로 보내 뒀어요. 대용량 첨부 만료 2026-12-31 — 그 전에 블로그에 발행하면 돼요.'
+    note:'12/1 일상 블로그(vici0229)에 발행하고 투잡커넥트 수익 인증·체험후기 게시판에 링크를 등록해 리뷰를 끝냈어요. 남은 건 게시물 6개월 유지입니다.'
   },
   {
     id:'macadamia',
@@ -1595,6 +1597,13 @@ if(!db.mig.chuncheonKkeutDone1209){
   save();
 }
 
+/* 2026-12-09 간장게장 — 12/1 일상 블로그 발행·투잡커넥트 후기 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.crabDone1201){
+  db.checked['crab'] = ['receive','shoot','upload','submit'];
+  db.mig.crabDone1201 = 1;
+  save();
+}
+
 function save(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(db));
@@ -1807,7 +1816,7 @@ function cardHtml(m){
   } else if(m.visit && m.visit.at && dayDiff(m.visit.at) <= (m.due? dayDiff(m.due) : 999)){
     badge = '<span class="dday visitd">'+visitBadge(m.visit.at)+'</span>';
   } else if(m.due){
-    badge = '<span class="dday '+ddClass(m.due)+'">'+ddText(m.due)+'</span>';
+    badge = st==='done' ? '' : '<span class="dday '+ddClass(m.due)+'">'+ddText(m.due)+'</span>';
   } else {
     badge = '<span class="dday">날짜 미정</span>';
   }
