@@ -371,13 +371,13 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=9"></script>
+<script src="posts.js?v=10"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const kb = n => n >= 1048576 ? (n/1048576).toFixed(1)+'MB' : Math.round(n/1024)+'KB';
-const chars = b => b.replace(/\[(사진|영상)\s*\d+\]|\[분석표\]/g,'').replace(/\s+/g,'').length;
+const chars = b => b.replace(/\[(사진|영상)\s*\d+[^\]]*\]|\[분석표\]/g,'').replace(/\s+/g,'').length;
 const assetOf = (p, label) => label === '대표' ? p.cover : (label === '분석표' ? p.table : p.media[label]);
 const absUrl = p => new URL(p, location.href).href;
 const today = () => new Date();
@@ -435,6 +435,7 @@ function richHTML(p){
       if(p.table) out.push('<p><img src="'+absUrl(p.table.file)+'" alt="'+esc(p.table.alt)+'" style="max-width:100%;height:auto"></p>');
       return;
     }
+    if(/^\[(사진|영상)\s*\d+\s*:/.test(line.trim())) return; // 사진 자리 표시 — 아직 이미지가 없으니 글+사진 복사에서는 건너뛴다
     const m = line.trim().match(/^\[(사진|영상)\s*(\d+)\]$/);
     if(m){
       const md = p.media[m[1]+' '+Number(m[2])];
@@ -671,6 +672,15 @@ function proseBlock(p){
       </div>`);
       return;
     }
+    const pd = line.trim().match(/^\[(사진|영상)\s*(\d+)\s*:\s*([^\]]*)\]$/);
+    if(pd){
+      flush();
+      const plabel = pd[1] + ' ' + Number(pd[2]);
+      out.push(`<div class="ph" data-ph="${plabel}">
+        <div class="ph-t"><b>${plabel} · 촬영 대기</b><span>${esc(pd[3] || '')}</span></div>
+      </div>`);
+      return;
+    }
     const m = line.trim().match(/^\[(사진|영상)\s*(\d+)\]$/);
     if(m){
       flush();
@@ -702,7 +712,7 @@ function articleHTML(p){
     <h2>${esc(p.title)}</h2>
     <div class="meta">
       ${'<span data-donebadge style="background:var(--sage-l);border-color:#CFDCC9;color:#3E5544' + (state.done[p.id] ? '' : ';display:none') + '">✓ 발행 완료</span>'}
-      <span>사진 <b>${photos}</b>${p.cover ? ' <i style="font-style:normal;color:var(--muted)">+대문</i>' : ''}</span>
+      <span>사진 <b>${photos}</b>${p.cover ? ' <i style="font-style:normal;color:var(--muted)">+대문</i>' : ''}${(!photos && p.photoPlan) ? ' <i style="font-style:normal;color:var(--muted)">촬영 ' + Object.keys(p.photoPlan).length + '장 대기</i>' : ''}</span>
       ${vids ? `<span>영상 <b>${vids}</b></span>` : ''}
       <span>본문 <b>${chars(p.body).toLocaleString()}</b>자</span>
       <span>태그 <b>${p.tags.split(/\s+/).length}</b>개</span>
@@ -757,6 +767,22 @@ function mediaCardHTML(p, label, m){
 }
 function panelHTML(p){
   const list = mediaList(p);
+  if(!list.length && p.photoPlan){
+    const keys = Object.keys(p.photoPlan);
+    return `<div class="panel-h">
+      <div class="row">
+        <h2>촬영 목록 <span class="cnt">${keys.length}</span></h2>
+        <span style="font-size:10.5px;color:var(--muted)">사진 없음 · 촬영 대기</span>
+      </div>
+    </div>
+    <div class="grid" id="mediaGrid" style="grid-template-columns:1fr;padding:12px;gap:8px">
+      ${keys.map(k => `<div class="mcard" style="padding:9px 11px">
+        <div class="mc-name" style="white-space:normal;margin-bottom:2px">${esc(k)}</div>
+        <div style="font-size:11.5px;line-height:1.55;color:var(--ink2)">${esc(p.photoPlan[k])}</div>
+      </div>`).join('')}
+    </div>
+    <div class="dragtip">촬영 후 에디터의 <b>[사진 N]</b> 자리에 넣어 주세요. 목록 순서대로 찍으면 편합니다.</div>`;
+  }
   const totalSize = list.reduce((a,b) => a + b.m.size, 0);
   return `<div class="panel-h">
     <div class="row">
@@ -778,7 +804,7 @@ function railItemHTML(x){
   return `
     <button class="rnav${state.done[x.id] ? ' is-done' : ''}" data-tab="${x.id}" aria-selected="${x.id === state.cur}">
       <span class="no">${x.no}</span>
-      <span class="txt"><span class="nm">${esc(x.name)}</span><span class="nm-s" title="${esc(x.name)}">${esc(x.short || x.name)}</span><span class="sub">${Object.keys(x.media).length + (x.cover?1:0)}개 파일</span></span>
+      <span class="txt"><span class="nm">${esc(x.name)}</span><span class="nm-s" title="${esc(x.name)}">${esc(x.short || x.name)}</span><span class="sub">${Object.keys(x.media).length + (x.cover?1:0)}개 파일${(!Object.keys(x.media).length && x.photoPlan) ? ' · 촬영 ' + Object.keys(x.photoPlan).length + '장' : ''}</span></span>
       <span class="tick">✓</span>
     </button>`;
 }
