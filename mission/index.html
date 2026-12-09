@@ -1352,22 +1352,26 @@ const MISSIONS = [
     id:'collamide',
     kind:'product',
     platform:'뷰티의여왕',
-    title:'어나더페이스 콜라마이드 탱글 핏 세럼 + 크림',
+    title:'어나더페이스 콜라마이드 탱글 핏 세럼 + 크림 (리뷰완료)',
     benefit:'세럼 40ml + 크림 50ml · 정가 <b>60,000원</b>(각 30,000원)',
     value:'60,000원',
-    due:'2026-12-23',
-    dueLabel:'리뷰 마감',
-    ship:{status:'12/7 알림톡 당첨 · 2~3일 내 발송', channel:'인스타 릴스 @lunaris_now 30~50초'},
+    due:'2026-12-22',
+    dueLabel:'리뷰 마감(사이트 표기)',
+    ship:{status:'수령 완료 · 12/9 릴스 업로드 + 뷰티의여왕 리뷰 등록 완료', channel:'인스타 릴스 @lunaris_now 30~50초'},
     steps:[
-      {id:'receive', label:'택배 수령'},
-      {id:'shoot', label:'촬영 (세럼 → 캡슐크림)'},
-      {id:'upload', label:'인스타 릴스 업로드'},
-      {id:'submit', label:'뷰티의여왕에 리뷰 등록'}
+      {id:'receive', label:'택배 수령 (완료)'},
+      {id:'shoot', label:'촬영 · 편집 (완료)'},
+      {id:'upload', label:'인스타 릴스 업로드 (12/9 완료)'},
+      {id:'submit', label:'뷰티의여왕에 리뷰 등록 (12/9 완료)'}
     ],
+    seed:['receive','shoot','upload','submit'],
     links:[
-      {label:'캠페인 보기', href:'https://bqueens.net/taste/1674058'}
+      {label:'캠페인 보기', href:'https://bqueens.net/taste/1674058'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DguxVIghmv1/'}
     ],
     mission:[
+      {t:'<b>리뷰 등록 완료 (12/9 23:28)</b> — 인스타 릴스 업로드 + 뷰티의여왕 등록(#1674058) · 사이트 "리뷰가 등록되었습니다" · 마이페이지 리뷰한 캠페인으로 이동', hot:true},
+      {t:'처음엔 <b>해시태그 미충족</b>으로 반려 — 캡션에 <b>#탱글핏크림</b>을 넣고 재등록해 통과(필수 5개: #협찬 #어나더페이스 #콜라마이드 #탱글핏세럼 #탱글핏크림)', hot:true},
       {t:'<strong>#협찬 맨 앞</strong> + #어나더페이스 #콜라마이드 #탱글핏세럼 #탱글핏크림 #디너의여왕 · 계정 태그 <strong>@anotherface.official_global</strong>', hot:true},
       {t:'필수 문구 <strong>"피부 20층 겉 탄력 +9.15%와 피부 20층 속 탄력 +7.4%의 만남"</strong> + <strong>콜라겐+세라마이드=콜라마이드</strong> 독자성분 설명', hot:true},
       {t:'릴스 <strong>30~50초</strong> · 썸네일 문구 필수 · 나레이션 또는 자막 필수 · 사진 슬라이드 금지(피드로 올리면 재업로드 요청)', hot:true},
@@ -1375,7 +1379,7 @@ const MISSIONS = [
       {t:'구성: 겨울 건조 피부 인트로 → 세럼(모찌처럼 늘어나는 실타래 제형) → 캡슐크림(팝핑보바 비타민 캡슐) → 세럼 더블레이어링 전후 비교 → 솔직한 사용감'},
       {t:'<strong>180일 이상 전체공개 유지</strong> · 미등록·재판매 시 제품가 청구'}
     ],
-    note:'얼굴 노출 조건은 없어요 — 턱 아래·목선·손 기준으로 찍으면 돼요. 수령하면 세럼 → 크림 순서로 영상 2개만 찍어 주시면 릴스·캡션까지 제가 맞출게요.'
+    note:'12/9 인스타 릴스(https://www.instagram.com/reel/DguxVIghmv1/) 업로드 → 뷰티의여왕 리뷰 등록까지 끝냈어요. 태그 5개 제한에 맞춰 캡션을 줄일 때 #탱글핏크림이 빠져 한 번 반려됐고, 원장님이 캡션에 넣어 주신 뒤 등록됐습니다. 사이트 표기 마감은 12/22이고 남은 건 180일 전체공개 유지예요.'
   },
   {
     id:'oneultongdak',
