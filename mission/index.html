@@ -652,7 +652,7 @@ const MISSIONS = [
     id:'chuncheon',
     kind:'visit',
     platform:'디너의여왕',
-    title:'춘천집닭갈비 산성점 17차 (대전 중구)',
+    title:'춘천집닭갈비 산성점 17차 (대전 중구) (리뷰완료)',
     benefit:'<b>3만원 체험권</b> · 2인 기준 1팀 · 추가금 본인부담',
     value:'30,000원',
     due:'2026-12-17',
@@ -674,9 +674,11 @@ const MISSIONS = [
       {id:'upload', label:'인스타 릴스 업로드'},
       {id:'submit', label:'디너의여왕 리뷰 등록'}
     ],
+    seed:['call','visit','upload','submit'],
     links:[
       {label:'초대권 열기', href:'https://dinnerqueen.net/i/VARNB0k3'},
-      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669344'}
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1669344'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DgslXXGBTft/'}
     ],
     mission:[
       {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
@@ -686,7 +688,7 @@ const MISSIONS = [
       {t:'촬영: 입구·외관, 테이블·인테리어, 치즈닭갈비·간장닭갈비 여러 각도, 치즈 늘어나는 장면·익는 모습', hot:true},
       {t:'내용: 매장 깔끔·직원 친절, 가족외식·친구모임·회식 분위기'}
     ],
-    note:'화·수·목 18~20시만 되고 주말은 안 돼요. 학원 수업 끝나고 18시에 맞춰 가기 좋은 자리로 2~3일 전에 전화 예약하세요.'
+    note:'12/9 인스타 릴스 업로드 → 디너의여왕 리뷰 등록까지 끝냈어요(사이트 "리뷰가 등록되었습니다!"). 새벽엔 사이트 504로 막혔는데 오전에 자동 리뷰목록에서 그대로 등록됐습니다. 릴스는 6개월 전체공개만 유지하면 됩니다.'
   },
   {
     id:'chamsae',
@@ -735,11 +737,11 @@ const MISSIONS = [
     id:'kkeut',
     kind:'visit',
     platform:'디너의여왕',
-    title:'끝 대흥동 본점 7차 (대전 중구)',
+    title:'끝 대흥동 본점 7차 (대전 중구) (리뷰완료)',
     benefit:'<b>3만5천원 체험권</b> · 2인 1팀 · 추가금 본인부담',
     value:'35,000원',
-    due:'2026-12-25',
-    dueLabel:'체험·리뷰 마감',
+    due:'2026-12-18',
+    dueLabel:'체험·리뷰 마감(사이트 표기)',
     visit:{
       at:null,
       booking:true,
@@ -757,9 +759,11 @@ const MISSIONS = [
       {id:'upload', label:'인스타 릴스 업로드'},
       {id:'submit', label:'디너의여왕 리뷰 등록'}
     ],
+    seed:['call','visit','upload','submit'],
     links:[
       {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1682407'},
-      {label:'매장 지도', href:'https://naver.me/xeAfcrxL'}
+      {label:'매장 지도', href:'https://naver.me/xeAfcrxL'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/Dgsk4gbh5ZB/'}
     ],
     mission:[
       {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
@@ -770,7 +774,7 @@ const MISSIONS = [
       {t:'수작업 찹스테이크 · 아롱사태 전골 · 수비드 수육 · 로제치킨 파스타 강조, 가장 잘 나온 음식 사진을 썸네일로'},
       {t:'넓은 매장·편한 분위기, 가성비 좋은 안주·술집이라는 점 강조 · 오는 길 안내도 자세히'}
     ],
-    note:'선정은 빨리 났지만 체험은 12/11부터예요. 일~목 저녁 17시 이후(수업 끝나고)로 날짜를 정해 1일 전에 네이버 예약하고, 예약란에 “디너+휴대폰 뒷번호 4자리”를 적으면 돼요.'
+    note:'12/9 인스타 릴스 업로드 → 디너의여왕 리뷰 등록까지 끝냈어요(사이트 "리뷰가 등록되었습니다!"). 사이트 표기 마감은 12/18이라 알림톡의 12/25보다 빨라요. 릴스는 6개월 전체공개만 유지하면 됩니다.'
   },
   {
     id:'yukcheop',
@@ -1515,6 +1519,14 @@ if(!db.mig.dinner3Done1207){
   db.checked['chamsae'] = ['call','visit','upload','submit'];
   db.checked['yukcheop'] = ['call','visit','upload','submit'];
   db.mig.dinner3Done1207 = 1;
+  save();
+}
+
+/* 2026-12-09 디너의여왕 춘천집·끝집 — 인스타 릴스 업로드·디너의여왕 리뷰 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.chuncheonKkeutDone1209){
+  db.checked['chuncheon'] = ['call','visit','upload','submit'];
+  db.checked['kkeut'] = ['call','visit','upload','submit'];
+  db.mig.chuncheonKkeutDone1209 = 1;
   save();
 }
 
