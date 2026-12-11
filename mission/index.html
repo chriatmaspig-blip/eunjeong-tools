@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 37건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 38건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,521,870원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,611,870원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-10 기준</b> 당첨 37건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-11 기준</b> 당첨 38건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,51 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-10 기준 당첨 37건
+   데이터 — 2026-12-11 기준 당첨 38건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'eastfit',
+    kind:'visit',
+    platform:'리뷰노트',
+    title:'[대전/동구] 이스트핏 (PT 3회 + 헬스장 이용권 2개월)',
+    benefit:'<b>PT 3회 + 헬스장 이용권 2개월</b> · PT 3회라 <b>방문 3회</b> 필요 · 공고 정가 없어 이스트핏 가격표(피티 10회 300,000원 · 1회 30,000원) 기준 <b>90,000원 추산</b>',
+    value:'90,000원',
+    due:'2026-12-24',
+    dueLabel:'리뷰 마감 (리뷰노트 리뷰 등록 · D-13)',
+    visit:{
+      at:null,
+      booking:false,
+      bookingNote:'<b>당일 예약·방문 가능</b> · 일정은 담당자와 조율(방문형 안내상 5일 이내 연락 권장) · <b>PT 3회 = 방문 3회</b>',
+      window:'체험 <b>12/11(금)~12/24(목)</b> · <b>월~토 09:00~22:00</b>(일요일 불가)',
+      hours:'체험 가능 월~토 09:00~22:00 (매주 일요일 PT 휴무)',
+      phone:'010-7144-3023',
+      phoneNote:'담당자 연락처 · 당일 예약·방문도 되지만 PT 3회 일정을 한 번에 잡는 게 편해요',
+      addr:'대전 동구 은어송로51번길 12 (가오동, 프리존빌딩) 201호 이스트핏',
+      map:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EB%8F%99%EA%B5%AC%20%EC%9D%80%EC%96%B4%EC%86%A1%EB%A1%9C51%EB%B2%88%EA%B8%B8%2012',
+      cond:'PT 3회 + 헬스장 2개월 · 방문 3회 필요 · 당첨 후 단순 변심 취소 시 취소횟수 부과 · 공정위 문구(배너) 필수'
+    },
+    steps:[
+      {id:'call', label:'방문 3회 일정 잡기 (010-7144-3023 · 당일 가능)'},
+      {id:'visit', label:'PT 3회 체험 + 헬스장 이용 (월~토 09~22시)'},
+      {id:'insta', label:'인스타 피드 사진 3장↑ + 100자↑ + 계정 태그 · #협찬 #리뷰노트 · 공정위 배너'},
+      {id:'submit', label:'리뷰노트에 리뷰 등록 (12/24까지)'}
+    ],
+    links:[
+      {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1576157'},
+      {label:'매장 지도', href:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EB%8F%99%EA%B5%AC%20%EC%9D%80%EC%96%B4%EC%86%A1%EB%A1%9C51%EB%B2%88%EA%B8%B8%2012'}
+    ],
+    mission:[
+      {t:'<b>12/11 발표 선정</b> · 리뷰노트 #1576157 (12/2 11:35 신청 · 지원 1/모집 5) · <b>PT 3회 + 헬스장 이용권 2개월</b>', hot:true},
+      {t:'<b>월~토 09:00~22:00</b> · <b>당일 예약·방문 가능</b> · 일정은 담당 <b>010-7144-3023</b>과 조율 · <b>PT 3회라 방문 3회</b> 필요', hot:true},
+      {t:'대전 동구 은어송로51번길 12 (가오동, 프리존빌딩) 201호 이스트핏 · 지하주차장 무료', hot:true},
+      {t:'인스타그램 <b>피드</b> · 사진 <b>3장 이상</b> · <b>100자 이상</b> · 계정 태그 · <b>#협찬 #리뷰노트</b> · <b>공정위 문구(배너)</b>', hot:true},
+      {t:'키워드 <b>가오동헬스장 / 가오동피티 / 가오동pt</b> · 게시물 <b>6개월 유지</b>'},
+      {t:'<b>리뷰 마감 12/24(목)</b> — 리뷰노트에 URL을 등록해야 하며, 미등록 시 취소·회수(차감 불가)'}
+    ],
+    note:'오늘(12/11) 발표에서 선정됐고 `내 체험단` 카드가 `리뷰 등록(D-13)`으로 바뀌어 있었어요. 같은 발표일의 피레오·무쿠레몬·셀누아랩·팀쿡 가오점은 미선정이고 이스트핏만 선정됐어요. <b>PT 3회라 방문을 3번</b> 해야 하니 010-7144-3023으로 전화해 수업(13~19시) 밖 시간으로 3회를 한꺼번에 잡는 게 좋아요 — 월~토 09~22시, 일요일 불가, 당일 예약도 됩니다. 장소는 가오동 프리존빌딩 201호(아임일리터 건물)로 지하주차장 무료예요. PT는 수업 장면·자세 교정·기구 사용·운동 전후를 사진 3장 이상으로 담고, 헬스장은 자유운동 시간대를 함께 찍으면 분량이 채워집니다. 12/24까지 인스타 피드(100자 이상·계정 태그·#협찬 #리뷰노트·공정위 배너·키워드 3개)를 올리고 리뷰노트에 URL을 등록하면 끝이에요.'
+  },
   {
     id:'wooaphoto',
     kind:'visit',
