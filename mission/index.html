@@ -1460,35 +1460,34 @@ const MISSIONS = [
     id:'nzero',
     kind:'product',
     platform:'인스타 · @nastykorea',
-    title:'N-ZERO 챌린지 (디바이스 + ZERO 팟 40K 2개)',
+    title:'N-ZERO 챌린지 (스토리·피드 업로드 완료)',
     benefit:'N-ZERO 디바이스 + ZERO 팟 40K 2개 · <b>68,400원</b>',
     value:'68,400원',
     due:'2026-12-23',
-    dueLabel:'스토리+피드 리뷰 마감',
-    ship:{status:'DM 당첨 12/4 09:29 · DM 회신 완료 12/5 → 12/9(수) 발송 예정', channel:'인스타 DM @nastykorea'},
+    dueLabel:'최종 순위 발표',
+    ship:{status:'수령 완료 12/10 · 스토리 11:10 ✓ · 피드 12:3x ✓ · 남은 건 12/30 순위 발표', channel:'인스타 DM @nastykorea'},
     steps:[
       {id:'dm', label:'인스타 DM 회신 (성함·연락처·배송지·배송 요청사항) — 완료'},
       {id:'id', label:'주민등록번호 뒷자리 가린 신분증 사진 첨부 — 완료'},
-      {id:'receive', label:'12/9(수) 발송 → 택배 수령'},
-      {id:'story', label:'인스타 스토리 1회 업로드'},
-      {id:'feed', label:'인스타 피드 1회 업로드'},
-      {id:'rank', label:'12/30(수) 최종 순위 발표 확인'}
+      {id:'receive', label:'택배 수령 (12/10 도착)'},
+      {id:'story', label:'인스타 스토리 1회 업로드 (12/12 11:10)'},
+      {id:'feed', label:'인스타 피드 1회 업로드 (12/12 12:3x · 사진 3장)'},
+      {id:'rank', label:'12/30(수) 최종 순위 발표 확인 (남은 것)'}
     ],
-    seed:['dm','id'],
+    seed:['dm','id','receive','story','feed'],
     links:[
+      {label:'내 피드 게시물 열기', href:'https://www.instagram.com/p/Dg1VgIDpUcp/'},
       {label:'공식몰 nastyzero.com', href:'https://nastyzero.com'},
       {label:'@nastykorea 계정', href:'https://www.instagram.com/nastykorea/'}
     ],
     mission:[
-      {t:'<strong>12/8(화)</strong>까지 인스타 DM 회신 — 기한 넘기면 선정이 취소될 수 있어요', hot:true},
-      {t:'보낼 내용: <strong>성함 · 연락처 · 배송지 주소 · 배송 요청 사항</strong>', hot:true},
-      {t:'<strong>주민등록번호 뒷자리 가린 신분증 사진</strong> 첨부 필수', hot:true},
-      {t:'<strong>12/9(수)</strong> 발송 예정 → 수령 후 <strong>12/23(수)</strong>까지 <strong>인스타 스토리 1회 + 피드 1회</strong> 각 업로드', hot:true},
-      {t:'필수 태그: <strong>@nastykorea #NZERO #엔제로 #네스티</strong>', hot:true},
-      {t:'최종 순위는 <strong>12/30(수)</strong> 공식 인스타 발표 · 수령 후 미참여 시 이후 NASTY 이벤트 참여 불가'},
+      {t:'<strong>스토리 1회 + 피드 1회 업로드 완료</strong> — 스토리 11:10 · 피드 12:3x(사진 3장) · 원장님 확인', hot:true},
+      {t:'남은 것: <strong>12/30(수) 최종 순위 발표</strong> 확인 — 그때까지 게시물 삭제·비공개 금지', hot:true},
+      {t:'필수 태그 확인: <strong>@nastykorea #NZERO #엔제로 #네스티</strong> + <strong>#협찬</strong>', hot:true},
+      {t:'미참여 시 이후 NASTY 이벤트 참여 불가 조건은 업로드로 이행 완료'},
       {t:'금액: 디바이스 <strong>23,400원</strong> + ZERO 팟 40K 2개 <strong>45,000원</strong>(22,500원×2) = <strong>68,400원</strong> (공식몰 nastyzero.com)'}
     ],
-    note:'DM 회신은 끝났어요(12/5) — 이제 <b>12/9(수) 발송</b>을 받고 <b>12/23(수)까지 스토리 1회 + 피드 1회</b>만 올리면 돼요. 업로드용 태그는 <b>@nastykorea #NZERO #엔제로 #네스티</b> 그대로 복사하시면 돼요.'
+    note:'<b>스토리 1회(11:10) + 피드 1회(12:3x)</b>를 다 올리셔서 리뷰 미션은 끝났어요. 인스타가 전자담배 콘텐츠에 건 <b>연령 제한</b> 때문에 Pickle 쪽에서는 캡션을 열어 보지 못했고, 원장님이 직접 확인해 주신 것으로 확정했습니다. 남은 건 <b>12/30(수) 최종 순위 발표</b>이고, 그때까지 게시물은 지우거나 비공개로 돌리지 마세요.'
   },
   {
     id:'sanbi',
