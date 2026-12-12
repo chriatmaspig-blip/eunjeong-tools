@@ -1892,6 +1892,13 @@ if(!db.mig.ssalUpload1212){
   save();
 }
 
+/* 2026-12-12 N-ZERO 챌린지 — 스토리·피드 업로드 완료(수령·스토리·피드)를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.nzeroUpload1212){
+  db.checked['nzero'] = Array.from(new Set([].concat(db.checked['nzero'] || [], ['dm','id','receive','story','feed'])));
+  db.mig.nzeroUpload1212 = 1;
+  save();
+}
+
 function save(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(db));
