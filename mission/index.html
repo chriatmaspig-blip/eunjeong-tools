@@ -1497,14 +1497,16 @@ const MISSIONS = [
     value:'24,000원',
     due:'2026-12-17',
     dueLabel:'리뷰 마감 23:00',
-    ship:{status:'선정 12/4 · 택배 수령 대기', channel:'인스타 @lunaris_now · 피드'},
+    ship:{status:'리뷰 등록 완료 12/12', channel:'인스타 @lunaris_now · 피드'},
     steps:[
       {id:'receive', label:'택배 수령'},
       {id:'shoot', label:'촬영 (패키지·샴푸바·사용 장면·전후)'},
       {id:'upload', label:'인스타 피드 업로드'},
       {id:'submit', label:'리뷰노트에 리뷰 등록'}
     ],
+    seed:['receive','shoot','upload','submit'],
     links:[
+      {label:'내 게시물 열기', href:'https://www.instagram.com/p/Dg1F954pRE-/'},
       {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1553976'}
     ],
     mission:[
@@ -1514,7 +1516,7 @@ const MISSIONS = [
       {t:'체험 12/4~12/17 · <strong>리뷰 마감 12/17(목) 23시</strong>', hot:true},
       {t:'배송 문의 010-2123-0837 · 안내문은 반려견 기준 → 고양이 사용 가능 여부 먼저 확인'}
     ],
-    note:'택배가 오면 패키지·실물·거품·전후 4컷만 남기면 돼요. 집에 강아지는 없고 고양이 셋이라, 안내문이 반려견 기준인 점만 확인하고 손·거품 위주로 찍으면 안전해요.'
+    note:'리뷰노트 등록까지 끝났어요(12/12 10:15 · "리뷰 등록이 완료되었습니다." · 버튼 수정하기). 8장짜리 피드에 패키지·실물·거품·털 컬이 다 들어갔고, <b>필수노출 ‘전후 비교’만 후(後) 털 컬 하나</b>예요 — 마감 12/17 전에 전/후를 붙인 컬을 한 장 넣으면 더 확실해요(게시물만 고치면 되고 리뷰노트 재등록은 필요 없어요).'
   },
   {
     id:'collamide',
