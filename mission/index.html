@@ -1729,24 +1729,28 @@ const MISSIONS = [
     id:'heukmi',
     kind:'product',
     platform:'택배의여왕',
-    title:'[릴스] 스낵큐 저당 흑미비스킷 356g',
+    title:'[릴스] 스낵큐 저당 흑미비스킷 356g (리뷰 등록 완료)',
     benefit:'<b>저당 흑미비스킷 356g 1개</b>(개별포장 12봉 × 3개) · 공고에 정가가 없어 판매처 표기 기준 <b>8,900원</b>',
     value:'8,900원',
     due:'2026-12-24',
     dueLabel:'리뷰 마감',
-    ship:{status:'12/9 13:59 알림톡 선정 · 배송 대기(선정 확정 · 별도 당첨확인 없음)', channel:'인스타 릴스 @lunaris_now 30~50초'},
+    ship:{status:'리뷰 등록 완료 12/12 15:57 · 택배의여왕 「리뷰 완료」(선정 7→6 · 리뷰 8→9) · 남은 건 6개월 전체공개 유지', channel:'인스타 릴스 @lunaris_now 30~50초'},
+    seed:['receive','shoot','upload','submit'],
     steps:[
       {id:'receive', label:'택배 수령'},
       {id:'shoot', label:'커피와 먹는 장면 · 개별포장 3개씩 촬영'},
       {id:'upload', label:'인스타 릴스 30~50초 업로드(썸네일 문구·나레이션/자막)'},
-      {id:'comment', label:'구매 링크 snackq.co.kr 댓글 작성'},
+      {id:'comment', label:'구매 링크 snackq.co.kr 댓글 작성(댓글 내용 미확인 — 원장님 확인 필요)'},
       {id:'submit', label:'택배의여왕에 리뷰 등록 (12/24까지)'}
     ],
     links:[
+      {label:'내 릴스 열기', href:'https://www.instagram.com/reel/Dg1gKEShum3/'},
       {label:'캠페인 보기', href:'https://tqueens.net/taste/1658619'},
       {label:'스낵큐 스토어', href:'https://snackq.co.kr'}
     ],
     mission:[
+      {t:'<strong>리뷰 등록 완료</strong> — 12/12 15:57 · 택배의여왕 <b>"리뷰가 등록되었습니다!"</b> · 마이페이지 <b>선정 7→6 · 리뷰 8→9</b> · 리뷰한 캠페인 [리뷰 완료]', hot:true},
+      {t:'남은 일 = <b>6개월 전체공개 유지</b> · 댓글 구매 링크는 로그아웃 열람으로 확인 불가(원장님 폰에서 한 번 확인)', hot:true},
       {t:'12/9 13:59 알림톡 <b>선정</b> · 캠페인 #1658619 138-1차 · 신청 35명/선정 10명 · <b>리뷰 12/10~12/24</b>', hot:true},
       {t:'제공 = <b>저당 흑미비스킷 356g 1개</b>(개별포장 12봉×3개 · 흑미가루 10.9% · 글루텐프리)', hot:true},
       {t:'<b>릴스 30~50초</b> · <b>썸네일 문구 필수</b> · <b>나레이션 또는 자막 필수</b> · 직접 촬영·편집만(사진 슬라이드 금지 · <b>피드로 올리면 재업로드 요청</b>)', hot:true},
@@ -1754,7 +1758,7 @@ const MISSIONS = [
       {t:'구매 링크 <b>https://snackq.co.kr</b>를 <b>댓글에</b> 작성 · 가이드: 커피와 먹으면 맛있다 / 개별포장 3개씩 깔끔 / 저당간식이라 사무실 간식 / 상세페이지 참고', hot:true},
       {t:'<b>복사 붙여넣기 금지</b> · 키워드는 띄어쓰기까지 정확히'}
     ],
-    note:'오늘 13:59에 선정 알림이 온 배송형 릴스 캠페인이에요. 도착하면 커피와 함께 먹는 장면과 개별포장 3개씩 든 모습을 중심으로 30~50초를 찍고, 썸네일 문구·자막을 넣어 릴스로 올린 뒤 댓글에 스낵큐 링크를 남기고 12/24까지 택배의여왕에 등록하면 됩니다.'
+    note:'릴스를 <b>12/12 오후에 올리시고 택배의여왕 리뷰 등록까지 끝냈어요</b>(15:57 · 사이트 "리뷰가 등록되었습니다!" · 마이페이지 선정 7→6 · 리뷰 8→9). 캡션은 <b>첫 줄 `#협찬`</b> · 본문에 <b>구매 링크 snackq.co.kr</b> · <b>#저당간식 #사무실간식 #커피간식 #디너의여왕</b> 모두 링크로 인식돼 공고 조건을 충족했어요. 다만 공고의 "구매 링크를 <b>댓글에</b> 작성"은 인스타가 댓글 더보기에 로그인을 요구해 <b>내용을 확인하지 못했습니다</b>(화면엔 "32초 전" 댓글이 `-`로만 표시) — 폰에서 댓글 한 번만 봐 주세요. 본문에도 링크가 있어 수정요청 위험은 낮아요. 남은 건 <b>6개월 전체공개 유지</b>입니다.'
   },
   {
     id:'ssal',
@@ -1896,6 +1900,13 @@ if(!db.mig.ssalUpload1212){
 if(!db.mig.nzeroUpload1212){
   db.checked['nzero'] = Array.from(new Set([].concat(db.checked['nzero'] || [], ['dm','id','receive','story','feed'])));
   db.mig.nzeroUpload1212 = 1;
+  save();
+}
+
+/* 2026-12-12 스낵큐 흑미비스킷 — 릴스 업로드 + 택배의여왕 리뷰 등록 완료(수령·촬영·업로드·등록)를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.heukmiReview1212){
+  db.checked['heukmi'] = Array.from(new Set([].concat(db.checked['heukmi'] || [], ['receive','shoot','upload','submit'])));
+  db.mig.heukmiReview1212 = 1;
   save();
 }
 
