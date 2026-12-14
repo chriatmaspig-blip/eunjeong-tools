@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 40건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 41건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,645,870원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,683,870원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-14 기준</b> 당첨 40건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-14 기준</b> 당첨 41건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-14 기준 당첨 40건
+   데이터 — 2026-12-14 기준 당첨 41건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1796,6 +1796,40 @@ const MISSIONS = [
       {t:'양도·판매 불가 · <b>신청 후 주소 변경 불가</b> · 공정위 표시 이미지는 자율 삽입'}
     ],
     note:'릴스를 올리셨어요(12/12 12:07 · 22.1초 · 첫 줄 <b>#협찬</b> · "대용량 간식"·"간식의 후예" · <b>#간식의후예</b> 링크 인식). 공고 조건(15~30초 · 필수 삽입 · 브랜드명 해시태그 · 본문 맨 앞 표시광고)은 <b>전부 충족</b>이고, 사이트에 제출 단계가 없어 <b>업체 담당(그루브애드 김민희) 카톡으로 릴스 링크만 보내면 끝</b>입니다. 마지막 해시태그가 `#찹쌀누룽지 쌀과자`로 띄어 써 ‘쌀과자’는 링크가 아니고, 게시물은 <b>6개월 이상 유지</b>해 주세요.'
+  },
+  {
+    id:'drclere',
+    kind:'product',
+    platform:'투잡커넥트 · 인스타 릴스',
+    title:'닥터끌레르 요철 피부 좁쌀 3세대 솔루션 30ml (12/14 선정 · 주소 회신 대기)',
+    benefit:'<b>30ml 본품 1개</b> · 정가 <b>38,000원</b>(공식몰 판매가 32,800원 · 공고 표기 \'3만원 상당 본품\')',
+    value:'38,000원',
+    due:'2026-12-14',
+    dueLabel:'오늘 주소 회신 · 콘텐츠는 수령 후 5일 이내',
+    ship:{status:'<b>12/14 13:57 닥터끌레르 업체 문자(010-9149-6286)로 선정</b> · 주소·우편번호 회신 대기(원장님 폰) → 회신 후 <b>제품 발송 + 미션 가이드 전달</b>', channel:'인스타 릴스 @lunaris_now · 15~30초 · 9:16 세로'},
+    steps:[
+      {id:'reply', label:'문자 답장 — 주소·우편번호 회신 (닥터끌레르 010-9149-6286 · 원장님 폰)'},
+      {id:'receive', label:'택배 수령 (30ml 본품)'},
+      {id:'guide', label:'업체 미션 가이드 확인 (메인 해시태그·얼굴 노출 범위)'},
+      {id:'shoot', label:'릴스 15~30초 9:16 촬영 (실제 얼굴 사용 장면 · 좁쌀·요철 고민 언급)'},
+      {id:'upload', label:'인스타 릴스 업로드 (#협찬 맨 앞 · 브랜드 해시태그 · 6개월 유지)'},
+      {id:'submit', label:'투잡커넥트 체험후기 게시판에 릴스 링크 등록'}
+    ],
+    seed:[],
+    links:[
+      {label:'캠페인 보기', href:'https://www.tojobcn.com/bbs/blog_go1/119395'},
+      {label:'제품 페이지', href:'https://drclere.com/product/detail.html?product_no=13'}
+    ],
+    mission:[
+      {t:'<b>12/14 13:57 업체 문자로 선정 통보</b> — "투잡커넥트 인스타릴스 체험단 선정 · 내용확인 후 가능하시면 <b>배송받으실 주소 우편번호 회신</b> 주시면 제품 발송 및 가이드 전달"', hot:true},
+      {t:'회신 문구 = <code>대전 중구 대전천서로 239-15 1층 (우편번호: 35035) 이은정</code> — 문자 발송은 <b>원장님 폰</b>', hot:true},
+      {t:'필수정보에 <b>\'실제 얼굴에 사용하는 영상\'</b>이 있어 <b>얼굴 노출 범위는 원장님 결정</b>(지금까지 원칙 = 턱 아래·목선·손)', hot:true},
+      {t:'릴스 <b>15~30초 · 9:16 세로</b> · <b>#협찬/#광고 본문 맨 앞</b> · 브랜드명 해시태그 · <b>좁쌀·요철 고민 언급</b>', hot:true},
+      {t:'콘텐츠는 <b>제품 수령 후 5일 이내</b> · 게시물 <b>6개월 이상 유지</b> · 양도·판매 불가(초과비용 본인부담)'},
+      {t:'제출 = 투잡커넥트 <b>체험후기 작성하기 → 커뮤니티 수익 인증·체험후기 게시판</b>에 릴스 링크(사이트에 리뷰 URL 칸 없음)'},
+      {t:'메인 해시태그는 <b>미션 가이드에서 확정</b> — 인스타 해시태그 5개 제한에 맞춰 고르기'}
+    ],
+    note:'12/7 10:40 신청분(모집 12/3~12/11 · 신청 14/모집 50)이 <b>12/14 13:57 업체 문자(010-9149-6286)</b>로 선정됐어요. 지금 할 일은 <b>주소·우편번호 회신 한 통</b>이고(원장님 폰), 회신하면 업체가 제품과 미션 가이드를 보내 줍니다. 가이드의 메인 해시태그와 <b>얼굴 노출 범위</b>를 정해 주시면 릴스 컷을 바로 짤 수 있어요.'
   }
 ];
 
