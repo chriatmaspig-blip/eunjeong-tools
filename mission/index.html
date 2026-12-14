@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 41건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 44건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,683,870원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,748,570원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-14 기준</b> 당첨 41건 정리 · 체크는 이 기기(브라우저)에만 저장돼요.<br>
+    <b>2026-12-14 기준</b> 당첨 44건 정리(44건 · 1,748,570원) · 체크는 이 기기(브라우저)에만 저장돼요.<br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-14 기준 당첨 41건
+   데이터 — 2026-12-14 기준 당첨 44건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -1830,6 +1830,72 @@ const MISSIONS = [
       {t:'메인 해시태그는 <b>미션 가이드에서 확정</b> — 인스타 해시태그 5개 제한에 맞춰 고르기'}
     ],
     note:'12/7 10:40 신청분(모집 12/3~12/11 · 신청 14/모집 50)이 <b>12/14 13:57 업체 문자(010-9149-6286)</b>로 선정됐어요. 지금 할 일은 <b>주소·우편번호 회신 한 통</b>이고(원장님 폰), 회신하면 업체가 제품과 미션 가이드를 보내 줍니다. 가이드의 메인 해시태그와 <b>얼굴 노출 범위</b>를 정해 주시면 릴스 컷을 바로 짤 수 있어요.'
+  }
+,
+  {
+    id:'hanwha',
+    kind:'coupon',
+    platform:'인스타 · 한화자산운용',
+    title:'배달의민족 모바일상품권 5만원권 (정보 기입 마감 12/21)',
+    benefit:'배달의민족 모바일상품권 <b>50,000원</b>',
+    value:'50,000원',
+    due:'2026-12-21',
+    dueLabel:'정보 기입 마감 — 미기입 시 당첨 취소',
+    steps:[
+      {id:'info', label:'정보 기입 (12/21까지 · naver.me/Ftod3WxD)'},
+      {id:'receive', label:'상품권 수령 확인'},
+      {id:'use', label:'배달의민족 앱에서 사용'}
+    ],
+    seed:[],
+    links:[
+      {label:'정보 기입 링크 열기', href:'https://naver.me/Ftod3WxD'}
+    ],
+    mission:[
+      {t:'<b>12/21(월)까지 정보 기입 필수</b> — 넘기면 당첨이 취소돼요', hot:true},
+      {t:'인스타 <b>@hanwha_asset_official</b> · 글로벌AI병목인프라액티브 사전 모의고사 이벤트 · <b>12/14 DM 당첨 확인</b>'},
+      {t:'기입 링크 <code>https://naver.me/Ftod3WxD</code>'}
+    ],
+    note:'오늘 보고해 주신 3건 중 제일 급한 건이에요. <b>정보 기입만 하면 끝</b>이고, 기한을 넘기면 상품권이 사라집니다.'
+  },
+  {
+    id:'tums',
+    kind:'coupon',
+    platform:'기프티콘 · 출처 확인 중',
+    title:'투썸플레이스 모바일 금액권 1만원권',
+    benefit:'투썸플레이스 모바일 금액권 <b>10,000원</b>',
+    value:'10,000원',
+    due:null,
+    dueLabel:'유효기간 확인 필요',
+    steps:[
+      {id:'receive', label:'기프티콘 수령·유효기간 확인'},
+      {id:'use', label:'매장에서 사용'}
+    ],
+    seed:[],
+    mission:[
+      {t:'<b>12/14 당첨 보고</b> — 어느 이벤트에서 당첨되었는지 확인 중이에요', hot:true},
+      {t:'기프티콘 유효기간을 먼저 확인해 주세요'}
+    ],
+    note:'출처를 알려 주시면 이 카드에 같이 적어 둘게요.'
+  },
+  {
+    id:'starbucks',
+    kind:'coupon',
+    platform:'기프티콘 · 출처 확인 중',
+    title:'스타벅스 아메리카노 (톨)',
+    benefit:'아메리카노 톨 1매 · <b>4,700원</b>(톨 정가 기준)',
+    value:'4,700원',
+    due:null,
+    dueLabel:'유효기간 확인 필요',
+    steps:[
+      {id:'receive', label:'기프티콘 수령·유효기간 확인'},
+      {id:'use', label:'매장에서 사용'}
+    ],
+    seed:[],
+    mission:[
+      {t:'<b>12/14 당첨 보고</b> — 어느 이벤트에서 당첨되었는지 확인 중이에요', hot:true},
+      {t:'기프티콘 유효기간을 먼저 확인해 주세요'}
+    ],
+    note:'출처를 알려 주시면 이 카드에 같이 적어 둘게요.'
   }
 ];
 
