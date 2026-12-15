@@ -932,7 +932,7 @@ const PARTS = [
 ];
 
 const CHAT = [
-  {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', icon:'calendar', t:'09:10', dayLabel:'2026년 12월 15일 화요일',
+  {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', icon:'calendar', t:'09:10',
    msg:'오늘(12/15 화) 마감은 없어요. 이번 주는 <b>12/17 회뜨는돼지·을지로</b> → <b>12/18~19 별밤</b> → <b>12/20 정원쌈밥</b> → <b>12/21 한화 배민 폼</b> 순서로 지나갑니다.'},
   {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', icon:'gift', t:'09:12',
    msg:'리뷰 끝난 건은 보드에서 다 지웠어요. 남은 건 <b>방문·리뷰 16건</b>, 당첨 기록은 <b>44건 · 1,748,570원</b> 그대로 당발 앱에 있어요. 오늘 급한 건 <b>회뜨는돼지 해시태그 8개</b>와 <b>을지로 영수증 리뷰</b>예요(둘 다 12/17).'},
@@ -1029,7 +1029,7 @@ select('command', false);
 
 /* chat */
 document.getElementById('chatbody').innerHTML =
-  `<div class="datechip"><span>2026년 12월 3일 목요일</span></div>` +
+  `<div class="datechip"><span>2026년 12월 15일 화요일</span></div>` +
   CHAT.map(m=> (m.day ? `<div class="datechip"><span>${m.dayLabel||'2026년 12월 4일 금요일'}</span></div>` : '') + `
     <div class="msg">
       <div class="pf" style="background:${m.bg}">${I(m.icon,18)}</div>
