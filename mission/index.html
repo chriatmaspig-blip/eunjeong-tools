@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 45건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 46건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,796,570원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>1,809,470원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-15 기준</b> 당첨 45건 정리(45건 · 1,796,570원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-15 기준</b> 당첨 46건 정리(46건 · 1,809,470원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,43 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-15 기준 당첨 45건
+   데이터 — 2026-12-15 기준 당첨 46건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'moomaa',
+    kind:'product',
+    platform:'무마(MOOMAA) 브랜드 체험단',
+    title:'무마(MOOMAA) 그레인비건 주방세제 (아기주방세제·젖병세정제)',
+    benefit:'<b>무마 그레인 비건 주방세제 본품 480ml</b> · 무향·무색소 · 한국비건인증원 비건 인증 · EWG 그린등급 · 쌀겨추출물+코코넛 유래 계면활성제 · 정가 <b>12,900원</b>(공식 판매처 할인 전 · 할인가 9,900원)',
+    value:'12,900원',
+    due:'2026-12-23',
+    dueLabel:'게시 마감 (피드 1 + 릴스 1 업로드 + @moomaa.official DM)',
+    ship:{status:'<b>12/15 13:02 브랜드 선정 메일</b> · 제품은 업체가 별도 발송(송장 안내 없음 · 메일에 수량 미기재 = 본품 1개 기준)', channel:'인스타 @lunaris_now · 피드 1회 + 릴스 1회'},
+    steps:[
+      {id:'receive', label:'제품 수령 (무마 그레인 비건 주방세제 본품 480ml)'},
+      {id:'feedshoot', label:'피드 사진 촬영 — 제품 실제 사용 모습 · 거품 · 세정 과정'},
+      {id:'feed', label:'이미지 피드 게시물 1회 업로드 (@moomaa.official · 해시태그 9개)'},
+      {id:'reelshoot', label:'릴스 촬영 — 설거지·세정 과정 + 핵심 소구점 2~3가지'},
+      {id:'reel', label:'인스타그램 릴스 1회 업로드 (@moomaa.official · 해시태그 9개)'},
+      {id:'submit', label:'두 게시물 링크를 @moomaa.official DM으로 전송 (12/23까지)'}
+    ],
+    links:[
+      {label:'무마 공식 판매처', href:'https://stores.auction.co.kr/moomaa'}
+    ],
+    mission:[
+      {t:'<b>12/15 13:02 브랜드 메일</b>로 선정 통보(moomaa.works@gmail.com · 받는사람 jwy9510@naver.com · 숨은참조 iiiejlove1@naver.com) — 체험단 사이트 캠페인이 아니라 <b>무마가 직접 보내는 체험단</b>', hot:true},
+      {t:'제공 = <b>무마 그레인 비건 주방세제</b>(아기주방세제·젖병세정제 · 본품 480ml / 리필 450ml) · <b>가액 12,900원</b> = 공식 판매처(주식회사 무마 · G마켓·옥션) 본품 480ml 할인 전 기존가(할인가 9,900원·배송비 3,000원 별도 · 쿠팡 자체가 8,230~9,150원)', hot:true},
+      {t:'<b>게시 마감 12/23(수)</b> · 필수 미션 = <b>이미지 피드 게시물 1회 + 인스타그램 릴스 1회, 총 2회 업로드</b>', hot:true},
+      {t:'두 게시물 모두 <b>MOOMAA 공식 계정 @moomaa.official 태그</b> + 필수 해시태그 <b>9개</b>: <b>#무마 #MOOMAA #무마그레인비건주방세제 #그레인비건주방세제 #비건주방세제 #주방세제추천 #프리미엄주방세제 #맨손설거지 #쌀겨추출물</b>', hot:true},
+      {t:'⚠️ 인스타는 캡션 해시태그 <b>5개까지만 링크로 인식</b> → <b>캡션 5개 + 첫 댓글 4개</b>로 나눠 넣고, 댓글도 남기는지 업체에 DM으로 한 번 확인'},
+      {t:'콘텐츠 가이드 = <b>제품을 실제 사용하는 모습</b> 포함 · <b>설거지·거품·세정 과정</b>을 자연스럽게 촬영 · 핵심 소구점 <b>2~3가지 이상</b> 소개 · 직접 써 본 <b>솔직한 후기</b> · <b>얼굴 노출 조건 없음</b>(손·주방·제품 중심 가능)'},
+      {t:'핵심 소구점 5가지 = ① 맨손 설거지도 부담 없는 순한 세제 ② <b>쌀겨추출물</b> 함유 ③ <b>식물 유래 계면활성제</b>·비건 인증 ④ <b>무향(Fragrance-Free)</b> ⑤ 온 가족 패밀리 케어(아기 식기~과일·채소 세척까지 1종)'},
+      {t:'업로드 완료 후 <b>피드·릴스 두 게시물 링크를 @moomaa.official DM으로 전송</b> — 업체가 링크로 게시 여부를 확인한다고 안내받았어요'}
+    ],
+    note:'13:02에 온 브랜드 선정 메일을 원장님이 캡처 3장으로 보내 주셨어요. 체험단 사이트(리뷰노트·미블·퀸즈·클립뷰 등) 어디에도 이 캠페인이 없고 로컬 신청 기록도 없어서 <b>원장님이 인스타 DM이나 폼으로 직접 응모한 무마 자체 체험단</b>으로 보입니다(메일 받는사람이 jwy9510@naver.com). 이 건은 <b>한 제품으로 피드와 릴스를 따로 두 번</b> 올려야 해서, 하루에 몰아 찍어 두는 게 편해요 — 피드용은 물때·거품·개수대 전경처럼 <b>정지 사진</b>, 릴스용은 설거지 시작부터 헹굼까지 <b>손 동작 위주</b>로 찍으면 얼굴을 안 드러내고도 두 번을 다 채울 수 있습니다. 해시태그가 9개인데 인스타는 5개까지만 링크로 잡히니 <b>#협찬 대신 필수 9개를 캡션 5 + 첫 댓글 4</b>로 나눠 넣고, DM에서 "댓글에 해시태그를 나눠도 되냐"고 한 줄 물어 두면 안전합니다. 마지막에 두 링크를 <b>@moomaa.official DM</b>으로 보내야 미션이 닫혀요.'
+  },
   {
     id:'perello',
     kind:'product',
