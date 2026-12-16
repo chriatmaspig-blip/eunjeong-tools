@@ -235,11 +235,11 @@ const POSTS = [
 
 이 글은 인스타그램 이벤트(@cos_hida)로 제품을 제공받아 작성한 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/kate-1-t.jpg', file:'media/kate-1.jpg', save:'케이트_사진1_케이스정면.jpg', size:129377, dim:'1280×1280', alt:'KATE TOKYO 로고가 있는 블랙 케이스 정면'},
+    '사진 1':{thumb:'media/kate-1-t.jpg', file:'media/kate-1.jpg', save:'케이트_사진1_케이스정면.jpg', size:163431, dim:'1280×1280', alt:'손에 쥔 KATE TOKYO 로고 무광 케이스'},
     '사진 2':{thumb:'media/kate-2-t.jpg', file:'media/kate-2.jpg', save:'케이트_사진2_케이스오픈.jpg', size:152756, dim:'1280×1280', alt:'뚜껑을 연 케이스와 퍼프·거울'},
-    '사진 3':{thumb:'media/kate-3-t.jpg', file:'media/kate-3.jpg', save:'케이트_사진3_메쉬필터.jpg', size:240399, dim:'1280×1280', alt:'촘촘한 메쉬 필터 위에 올린 퍼프'},
-    '사진 4':{thumb:'media/kate-4-t.jpg', file:'media/kate-4.jpg', save:'케이트_사진4_손등발색.jpg', size:284280, dim:'1280×1280', alt:'손등에 얇게 발라 본 01 포쉐린 발색'},
-    '사진 5':{thumb:'media/kate-5-t.jpg', file:'media/kate-5.jpg', save:'케이트_사진5_박스뒷면.jpg', size:163431, dim:'1280×1280', alt:'테스트 완료 표기가 있는 박스 뒷면'}
+    '사진 3':{thumb:'media/kate-3-t.jpg', file:'media/kate-3.jpg', save:'케이트_사진3_메쉬필터.jpg', size:284280, dim:'1280×1280', alt:'거울과 메쉬 필터 — 케이스 두 개를 나란히'},
+    '사진 4':{thumb:'media/kate-4-t.jpg', file:'media/kate-4.jpg', save:'케이트_사진4_손등발색.jpg', size:129377, dim:'1280×1280', alt:'손등에 얇게 올린 01 포쉐린과 케이스'},
+    '사진 5':{thumb:'media/kate-5-t.jpg', file:'media/kate-5.jpg', save:'케이트_사진5_박스뒷면.jpg', size:240399, dim:'1280×1280', alt:'테스트 완료 표기가 있는 박스 뒷면'}
   }
 },
 
@@ -354,7 +354,7 @@ const POSTS = [
 
 이 글은 리뷰노트 체험단으로 식사권을 제공받아 다녀온 후기다.`,
   media:{
-    '사진 1':{thumb:'media/lala-1-t.jpg', file:'media/lala-1.jpg', save:'라라코스트_사진1_매장.jpg', size:444279, dim:'1280×1280', alt:'세이프존 2층 라라코스트 가오점 매장'},
+    '사진 1':{thumb:'media/lala-1-t.jpg', file:'media/lala-1.jpg', save:'라라코스트_사진1_상차림.jpg', size:444279, dim:'1280×1280', alt:'해산물 파스타와 찹스테이크 플레이트 상차림'},
     '사진 2':{thumb:'media/lala-2-t.jpg', file:'media/lala-2.jpg', save:'라라코스트_사진2_찹스테이크.jpg', size:347482, dim:'1280×1280', alt:'밥과 샐러드, 감자튀김이 함께 나온 찹스테이크 플레이트'},
     '사진 3':{thumb:'media/lala-3-t.jpg', file:'media/lala-3.jpg', save:'라라코스트_사진3_고기결.jpg', size:172399, dim:'1280×990', alt:'고기 결이 살아 있는 찹스테이크'},
     '사진 4':{thumb:'media/lala-4-t.jpg', file:'media/lala-4.jpg', save:'라라코스트_사진4_해산물파스타.jpg', size:297120, dim:'1280×1066', alt:'홍합과 꽃게가 올라간 매콤한 해산물 토마토 파스타'},
