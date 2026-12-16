@@ -2350,6 +2350,13 @@ if(!db.mig.heukmiReview1212){
   save();
 }
 
+/* 2026-12-16 닥터끌레르 — 12/16 제품 수령·릴스 업로드·투잡커넥트 후기 등록 완료를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.drclereDone1216){
+  db.checked['drclere'] = ['reply','receive','shoot','upload','submit'];
+  db.mig.drclereDone1216 = 1;
+  save();
+}
+
 function save(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(db));
