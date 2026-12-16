@@ -111,6 +111,12 @@ img{display:block;max-width:100%}
 .rnav .sub{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
 .rnav .tick{opacity:0;font-size:12px;color:var(--sage);font-weight:800;flex:none}
 .rnav.is-done .tick{opacity:1}
+.rfilter{display:flex;gap:5px;padding:9px 5px 3px;flex-wrap:wrap}
+.rfilter button{flex:1;min-width:0;min-height:28px;border:1px solid var(--line);background:var(--paper2);
+  border-radius:8px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.rfilter button .n{font-variant-numeric:tabular-nums;opacity:.7;margin-left:3px;font-size:10px}
+.rfilter button[aria-pressed="true"]{background:var(--rose-l);border-color:#EBCFCB;color:var(--rose-d)}
+.rfilter button:hover{background:#fff}
 .rail-tip{margin:12px 4px 0;padding:10px 11px;border-radius:11px;background:var(--sage-l);color:#3E5544;font-size:11.5px;line-height:1.6}
 .rail-tip b{font-weight:800}
 .rail-sec{display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -317,12 +323,14 @@ img{display:block;max-width:100%}
   <div class="layout">
     <aside class="rail">
       <div class="rail-h"><span>원고</span><b id="railCount">9편 남음</b></div>
+      <div class="rfilter" id="railFilter"></div>
       <div class="rnavs" id="railNav"></div>
       <div class="rail-tip">
         <b>PC 작업 순서</b><br>
         ① 글 복사 → 에디터 붙여넣기<br>
         ② 사진은 오른쪽에서 <b>끌어다 놓기</b> 또는 <b>저장</b><br>
-        ③ 한 번에 넣으려면 <b>글+사진 복사</b>
+        ③ 한 번에 넣으려면 <b>글+사진 복사</b><br>
+        <b>일상/학원</b> 버튼으로 원고를 골라 볼 수 있어요
       </div>
     </aside>
 
@@ -371,7 +379,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=26"></script>
+<script src="posts.js?v=27"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -625,10 +633,15 @@ POSTS.forEach(p => {
   doneMap[p.id] = saved === null ? !!p.done : saved === '1';
 });
 const firstTodo = POSTS.find(p => !doneMap[p.id]) || POSTS[0];
+/* 블로그 구분 — 일상(vici0229) / 학원(천진초등영수학원) */
+const famOf = p => /^일상/.test(p.brand || '') ? '일상' : '학원';
+const FAMILIES = ['전체', '일상', '학원'];
 const state = {
   cur: sessionStorage.getItem('bd_tab') || firstTodo.id,
-  done: doneMap
+  done: doneMap,
+  filter: sessionStorage.getItem('bd_filter') || '전체'
 };
+if(!FAMILIES.includes(state.filter)) state.filter = '전체';
 if(!POSTS.some(p => p.id === state.cur)) state.cur = firstTodo.id;
 const doneLbl = v => v ? '발행 완료 · 체크를 풀면 되돌아가요' : '체크하면 완료로 기록돼요';
 
@@ -809,9 +822,10 @@ function railItemHTML(x){
     </button>`;
 }
 /* 미완료 글을 위로, 발행 완료(✓) 글은 아래로 — 번호(01~11)는 그대로 둔다 */
+function inFilter(p){ return state.filter === '전체' || famOf(p) === state.filter; }
 function railHTML(){
-  const todo = POSTS.filter(p => !state.done[p.id]);
-  const done = POSTS.filter(p => state.done[p.id]);
+  const todo = POSTS.filter(p => inFilter(p) && !state.done[p.id]);
+  const done = POSTS.filter(p => inFilter(p) && state.done[p.id]);
   let out = `<div class="rail-sec"><span>남은 원고</span><b>${todo.length}</b></div>` + todo.map(railItemHTML).join('');
   if(done.length) out += `<div class="rail-sec done-sec"><span>발행 완료</span><b>${done.length}</b></div>` + done.map(railItemHTML).join('');
   return out;
@@ -828,7 +842,12 @@ function updateCount(){
   const doneN = POSTS.filter(p => state.done[p.id]).length;
   $('#doneNum').textContent = doneN;
   const tn = $('#totalNum'); if(tn) tn.textContent = POSTS.length;
-  const rc = $('#railCount'); if(rc) rc.textContent = (POSTS.length - doneN) + '편 남음';
+  const rc = $('#railCount'); if(rc) rc.textContent = POSTS.filter(p => inFilter(p) && !state.done[p.id]).length + '편 남음';
+  const rf = $('#railFilter');
+  if(rf) rf.innerHTML = FAMILIES.map(f => {
+    const n = f === '전체' ? POSTS.length : POSTS.filter(p => famOf(p) === f).length;
+    return `<button data-filter="${f}" aria-pressed="${state.filter === f}">${f}<span class="n">${n}</span></button>`;
+  }).join('');
   $('#dots').innerHTML = POSTS.map(x => `<i class="${state.done[x.id] ? 'on' : ''}"></i>`).join('');
   const rn = $('#railNav');
   if(rn){
@@ -847,6 +866,19 @@ document.addEventListener('click', async (e) => {
     state.cur = tab.dataset.tab;
     sessionStorage.setItem('bd_tab', state.cur);
     render(); return;
+  }
+
+  const fl = e.target.closest('[data-filter]');
+  if(fl){
+    state.filter = fl.dataset.filter;
+    sessionStorage.setItem('bd_filter', state.filter);
+    const list = POSTS.filter(inFilter);
+    if(list.length && !list.some(p => p.id === state.cur)){
+      state.cur = (list.find(p => !state.done[p.id]) || list[0]).id;
+      sessionStorage.setItem('bd_tab', state.cur);
+      render(); return;
+    }
+    updateCount(); return;
   }
 
   const c = e.target.closest('[data-copy]');
