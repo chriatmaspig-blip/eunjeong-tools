@@ -79,7 +79,7 @@ const POSTS = [
     '사진 3':{thumb:'media/ds2-mock1-t.jpg', file:'media/ds2-mock1.png', save:'중2YBM_기말모의고사_1회_1쪽.png', size:263826, dim:'1034×1462', alt:'중2 영어 YBM(김은형) 7·8과 기말 모의고사 1회 1쪽 — 어휘·대화 01~08번'},
     '사진 4':{thumb:'media/ds2-grammar-t.jpg', file:'media/ds2-grammar.png', save:'중2YBM_핵심문법5종_50문항_1쪽.png', size:402494, dim:'1654×2339', alt:'중2 영어 YBM(김은형) 7·8과 핵심 문법 5종 집중 고난도 50문항 1쪽'},
     '사진 5':{thumb:'media/ds2-g1worksheet-t.jpg', file:'media/ds2-g1worksheet.jpg', save:'고1_3월모의고사_구문직독직해_수업.jpg', size:398211, dim:'1400×1400', alt:'천진영수학원 고1 3월 모의고사 구문·직독직해 워크시트에 끊어 읽기 표시를 하며 푸는 수업 사진'},
-    '사진 6':{thumb:'media/ds2-vocab-t.jpg', file:'media/ds2-vocab.jpg', save:'단어시험_단어장_학습.jpg', size:418538, dim:'1400×1400', alt:'단어시험지와 단어장을 펴 놓고 어휘 학습 중인 교실 사진'},
+    '사진 6':{thumb:'media/ds2-vocab-t.jpg', file:'media/ds2-vocab.jpg', save:'단어장_어휘학습.jpg', size:262823, dim:'1400×1400', alt:'단어장을 펴 놓고 어휘를 짚어 가며 학습 중인 수업 사진'},
     '사진 7':{thumb:'media/ds2-class-t.jpg', file:'media/ds2-class.jpg', save:'교실_자습_뒷모습.jpg', size:319987, dim:'1400×1400', alt:'교실에서 각자 자리에서 자습에 집중하는 학생들 뒷모습'}
   },
   photoPlan:{
@@ -88,7 +88,7 @@ const POSTS = [
     '사진 3':'기말 모의고사 1회 1쪽(어휘 01~02·03·05~07) — 원본',
     '사진 4':'핵심 문법 5종 50문항 1쪽 — 원본',
     '사진 5':'고1 3월 모의고사 구문·직독직해 워크시트 실사(IMG_9488) — 끊어 읽기 표시 그대로',
-    '사진 6':'단어시험·단어장 학습 실사(IMG_9487) — 원본 그대로',
+    '사진 6':'단어장 어휘 학습 실사(IMG_9486) — 점수·이름이 찍힌 시험지가 보이지 않는 컷으로 선택',
     '사진 7':'교실 자습 뒷모습 실사(IMG_9963) — 원본 그대로'
   }
 },
