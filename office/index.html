@@ -760,7 +760,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   </section>
 
   <div class="foot">
-    은정T 비서실 오피스 · 2026.12.15 (화) 기준<br>
+    은정T 비서실 오피스 · 2026.12.16 (수) 기준<br>
     데이터: 학원·체험단·당첨 달력·보유 종목 기록 / 외부 유료 API 0원
   </div>
 </main>
@@ -948,7 +948,7 @@ const PARTS = [
 
 const CHAT = [
   {who:'일정매니저', role:'일정', c:'#D9A057', bg:'#FBF1E2', icon:'calendar', t:'09:10',
-   msg:'오늘(12/15 화) 마감은 없어요. 이번 주는 <b>12/17 회뜨는돼지·을지로</b> → <b>12/18~19 별밤</b> → <b>12/20 정원쌈밥</b> → <b>12/21 한화 배민 폼</b> 순서로 지나갑니다.'},
+   msg:'오늘(12/16 수) 마감은 없어요. 이번 주는 <b>12/17 회뜨는돼지·을지로</b> → <b>12/18~19 별밤</b> → <b>12/20 정원쌈밥</b> → <b>12/21 한화 배민 폼</b> 순서로 지나가고, 오늘 새로 선정된 <b>디너의여왕 3건</b>은 리뷰 마감이 <b>12/31</b>이라 예약만 잡으면 됩니다.'},
   {who:'체험단헌터', role:'체험단', c:'#E0937B', bg:'#FBEDE7', icon:'gift', t:'09:12',
    msg:'디너의여왕 <b>3건이 오늘 같이 선정</b>됐어요 — <b>비워터</b>(음료 2잔+디저트 1개 · 평일 12~22시/주말 18~22시 · 010-7731-8649 문자) · <b>신대구막창 대흥점</b>(메인 3인분 · 매일 16~20시 · 010-6416-2656 문자) · <b>후톤스시</b>(칸반 12피스 · 화~금 11시/17시 · 010-5526-7549). 셋 다 예약 필수에 리뷰는 <b>12/31</b>까지예요. 같은 발표였던 <b>매취순쇼츠·소크 글래스 핏·보문산쭈꾸미·미도리컬러</b>는 미선정이었고, 남은 발표는 <b>퓨어그라운드 선크림(12/18)</b> 1건뿐이에요. 누적은 <b>50건 · 1,902,170원</b>, 남은 체험은 보드 기준 <b>30건</b>(방문 13 · 택배 13 · 쿠폰 4)이에요.'},
   {who:'학원실장', role:'학원', c:'#6E9E7E', bg:'#E7F1E9', icon:'mortarboard', t:'09:15',
@@ -1044,7 +1044,7 @@ select('command', false);
 
 /* chat */
 document.getElementById('chatbody').innerHTML =
-  `<div class="datechip"><span>2026년 12월 15일 화요일</span></div>` +
+  `<div class="datechip"><span>2026년 12월 16일 수요일</span></div>` +
   CHAT.map(m=> (m.day ? `<div class="datechip"><span>${m.dayLabel||'2026년 12월 4일 금요일'}</span></div>` : '') + `
     <div class="msg">
       <div class="pf" style="background:${m.bg}">${I(m.icon,18)}</div>
