@@ -55,8 +55,8 @@ img{display:block;max-width:100%}
 .prog{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);
   border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;box-shadow:var(--sh)}
 .prog b{color:var(--rose);font-variant-numeric:tabular-nums}
-.dots{display:flex;gap:4px}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block}
+.dots{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;max-width:118px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block;flex:none}
 .dots i.on{background:var(--sage)}
 
 /* ---------------- buttons ---------------- */
@@ -102,7 +102,7 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;gap:9px;border:1px solid transparent;transition:background .15s,border-color .15s}
 .rnav:hover{background:var(--paper2)}
 .rnav[aria-selected="true"]{background:var(--rose-l);border-color:#EBCFCB}
-.rnav .no{font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;width:17px;flex:none}
+.rnav .no{font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;width:auto;min-width:17px;white-space:nowrap;flex:none}
 .rnav[aria-selected="true"] .no{color:var(--rose-d)}
 .rnav .txt{min-width:0;flex:1}
 .rnav .nm{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;
@@ -379,7 +379,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=29"></script>
+<script src="posts.js?v=30"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -848,7 +848,10 @@ function updateCount(){
     const n = f === '전체' ? POSTS.length : POSTS.filter(p => famOf(p) === f).length;
     return `<button data-filter="${f}" aria-pressed="${state.filter === f}">${f}<span class="n">${n}</span></button>`;
   }).join('');
-  $('#dots').innerHTML = POSTS.map(x => `<i class="${state.done[x.id] ? 'on' : ''}"></i>`).join('');
+  const famList = POSTS.filter(inFilter);
+  $('#dots').innerHTML = famList.length <= 12
+    ? famList.map(x => `<i class="${state.done[x.id] ? 'on' : ''}"></i>`).join('')
+    : '';
   const rn = $('#railNav');
   if(rn){
     const rail = rn.closest('.rail');
