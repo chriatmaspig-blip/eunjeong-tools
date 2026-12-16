@@ -48,12 +48,12 @@ const POSTS = [
 
 이 글은 디너의여왕 체험단으로 식사권을 지원받아 다녀온 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/otdak-1-t.jpg', file:'media/otdak-1.jpg', save:'오늘통닭_사진1_입구배너와간판.jpg', size:151693, dim:'675×1200', alt:'입구 배너와 SINCE 1977 간판'},
-    '사진 2':{thumb:'media/otdak-2-t.jpg', file:'media/otdak-2.jpg', save:'오늘통닭_사진2_매장내부.jpg', size:81683, dim:'675×1200', alt:'초록 벽과 우드 테이블, 프로젝터가 있는 매장 내부'},
-    '사진 3':{thumb:'media/otdak-3-t.jpg', file:'media/otdak-3.jpg', save:'오늘통닭_사진3_옛날통닭.jpg', size:105483, dim:'675×1200', alt:'바구니에 담겨 나온 옛날 통닭 한 마리'},
-    '사진 4':{thumb:'media/otdak-4-t.jpg', file:'media/otdak-4.jpg', save:'오늘통닭_사진4_치킨무샐러드.jpg', size:98353, dim:'675×1200', alt:'통닭과 함께 나온 치킨무와 양배추 샐러드'},
-    '사진 5':{thumb:'media/otdak-5-t.jpg', file:'media/otdak-5.jpg', save:'오늘통닭_사진5_한조각.jpg', size:92247, dim:'675×1200', alt:'집게로 집어 든 통닭 한 조각'},
-    '사진 6':{thumb:'media/otdak-6-t.jpg', file:'media/otdak-6.jpg', save:'오늘통닭_사진6_상차림.jpg', size:130571, dim:'675×1200', alt:'통닭과 골뱅이 소면 상차림 전체'},
+    '사진 1':{thumb:'media/otdak-1-t.jpg', file:'media/otdak-1.jpg', save:'오늘통닭_사진1_입구배너와간판.jpg', size:163942, dim:'720×1280', alt:'입구 배너와 SINCE 1977 간판'},
+    '사진 2':{thumb:'media/otdak-2-t.jpg', file:'media/otdak-2.jpg', save:'오늘통닭_사진2_매장내부.jpg', size:87176, dim:'720×1280', alt:'초록 벽과 우드 테이블, 프로젝터가 있는 매장 내부'},
+    '사진 3':{thumb:'media/otdak-3-t.jpg', file:'media/otdak-3.jpg', save:'오늘통닭_사진3_옛날통닭.jpg', size:113589, dim:'720×1280', alt:'바구니에 담겨 나온 옛날 통닭 한 마리'},
+    '사진 4':{thumb:'media/otdak-4-t.jpg', file:'media/otdak-4.jpg', save:'오늘통닭_사진4_치킨무샐러드.jpg', size:105601, dim:'720×1280', alt:'통닭과 함께 나온 치킨무와 양배추 샐러드'},
+    '사진 5':{thumb:'media/otdak-5-t.jpg', file:'media/otdak-5.jpg', save:'오늘통닭_사진5_한조각.jpg', size:98843, dim:'720×1280', alt:'집게로 집어 든 통닭 한 조각'},
+    '사진 6':{thumb:'media/otdak-6-t.jpg', file:'media/otdak-6.jpg', save:'오늘통닭_사진6_상차림.jpg', size:141687, dim:'720×1280', alt:'통닭과 골뱅이 소면 상차림 전체'},
     '사진 7':{thumb:'media/otdak-7-t.jpg', file:'media/otdak-7.jpg', save:'오늘통닭_사진7_골뱅이소면.jpg', size:63287, dim:'720×490', alt:'골뱅이와 채소가 올라간 골뱅이 소면'}
   }
 },
@@ -95,11 +95,11 @@ const POSTS = [
 
 이 글은 투잡커넥트 인스타 릴스 체험단으로 제품을 제공받아 작성한 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/drclaire-1-t.jpg', file:'media/drclaire-1.jpg', save:'닥터끌레르_사진1_패키지정면.jpg', size:108122, dim:'1200×900', alt:'AHA·BHA·PHA 함량이 적힌 패키지 정면'},
-    '사진 2':{thumb:'media/drclaire-2-t.jpg', file:'media/drclaire-2.jpg', save:'닥터끌레르_사진2_박스측면.jpg', size:97579, dim:'1200×900', alt:'박스 측면의 핵심 성분표'},
-    '사진 3':{thumb:'media/drclaire-3-t.jpg', file:'media/drclaire-3.jpg', save:'닥터끌레르_사진3_박스뒷면.jpg', size:105492, dim:'1200×900', alt:'박스 뒷면의 효능 그래프와 안내'},
-    '사진 4':{thumb:'media/drclaire-4-t.jpg', file:'media/drclaire-4.jpg', save:'닥터끌레르_사진4_본품병.jpg', size:51661, dim:'675×1200', alt:'스포이트 마개가 달린 30ml 본품 병'},
-    '사진 5':{thumb:'media/drclaire-5-t.jpg', file:'media/drclaire-5.jpg', save:'닥터끌레르_사진5_제형.jpg', size:29011, dim:'675×1200', alt:'손등에 떨어뜨린 앰플 한 방울'}
+    '사진 1':{thumb:'media/drclaire-1-t.jpg', file:'media/drclaire-1.jpg', save:'닥터끌레르_사진1_패키지정면.jpg', size:124412, dim:'1280×960', alt:'AHA·BHA·PHA 함량이 적힌 패키지 정면'},
+    '사진 2':{thumb:'media/drclaire-2-t.jpg', file:'media/drclaire-2.jpg', save:'닥터끌레르_사진2_박스측면.jpg', size:112279, dim:'1280×960', alt:'박스 측면의 핵심 성분표'},
+    '사진 3':{thumb:'media/drclaire-3-t.jpg', file:'media/drclaire-3.jpg', save:'닥터끌레르_사진3_박스뒷면.jpg', size:121192, dim:'1280×960', alt:'박스 뒷면의 효능 그래프와 안내'},
+    '사진 4':{thumb:'media/drclaire-4-t.jpg', file:'media/drclaire-4.jpg', save:'닥터끌레르_사진4_본품병.jpg', size:53263, dim:'720×1280', alt:'스포이트 마개가 달린 30ml 본품 병'},
+    '사진 5':{thumb:'media/drclaire-5-t.jpg', file:'media/drclaire-5.jpg', save:'닥터끌레르_사진5_제형.jpg', size:28376, dim:'720×1280', alt:'손등에 떨어뜨린 앰플 한 방울'}
   }
 },
 
@@ -138,10 +138,10 @@ const POSTS = [
 
 이 글은 리뷰노트 체험단으로 제품을 제공받아 작성한 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/abeon-1-t.jpg', file:'media/abeon-1.jpg', save:'아베온_사진1_개별파우치.jpg', size:247730, dim:'1200×1200', alt:'하나씩 개별 포장된 아베온 옴니아 이너젤 파우치'},
-    '사진 2':{thumb:'media/abeon-2-t.jpg', file:'media/abeon-2.jpg', save:'아베온_사진2_어플리케이터.jpg', size:267269, dim:'1200×1200', alt:'어플리케이터와 성분 안내가 적힌 포장지'},
-    '사진 3':{thumb:'media/abeon-3-t.jpg', file:'media/abeon-3.jpg', save:'아베온_사진3_젤.jpg', size:137915, dim:'1200×1200', alt:'어플리케이터에서 나온 투명한 젤'},
-    '사진 4':{thumb:'media/abeon-4-t.jpg', file:'media/abeon-4.jpg', save:'아베온_사진4_손등.jpg', size:94836, dim:'1200×1200', alt:'손등에 펴 바른 젤'}
+    '사진 1':{thumb:'media/abeon-1-t.jpg', file:'media/abeon-1.jpg', save:'아베온_사진1_개별파우치.jpg', size:283045, dim:'1280×1280', alt:'하나씩 개별 포장된 아베온 옴니아 이너젤 파우치'},
+    '사진 2':{thumb:'media/abeon-2-t.jpg', file:'media/abeon-2.jpg', save:'아베온_사진2_어플리케이터.jpg', size:303239, dim:'1280×1280', alt:'어플리케이터와 성분 안내가 적힌 포장지'},
+    '사진 3':{thumb:'media/abeon-3-t.jpg', file:'media/abeon-3.jpg', save:'아베온_사진3_젤.jpg', size:156064, dim:'1280×1280', alt:'어플리케이터에서 나온 투명한 젤'},
+    '사진 4':{thumb:'media/abeon-4-t.jpg', file:'media/abeon-4.jpg', save:'아베온_사진4_손등.jpg', size:106846, dim:'1280×1280', alt:'손등에 펴 바른 젤'}
   }
 },
 
@@ -235,11 +235,11 @@ const POSTS = [
 
 이 글은 인스타그램 이벤트(@cos_hida)로 제품을 제공받아 작성한 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/kate-1-t.jpg', file:'media/kate-1.jpg', save:'케이트_사진1_케이스정면.jpg', size:115856, dim:'1200×1200', alt:'KATE TOKYO 로고가 있는 블랙 케이스 정면'},
-    '사진 2':{thumb:'media/kate-2-t.jpg', file:'media/kate-2.jpg', save:'케이트_사진2_케이스오픈.jpg', size:136856, dim:'1200×1200', alt:'뚜껑을 연 케이스와 퍼프·거울'},
-    '사진 3':{thumb:'media/kate-3-t.jpg', file:'media/kate-3.jpg', save:'케이트_사진3_메쉬필터.jpg', size:215307, dim:'1200×1200', alt:'촘촘한 메쉬 필터 위에 올린 퍼프'},
-    '사진 4':{thumb:'media/kate-4-t.jpg', file:'media/kate-4.jpg', save:'케이트_사진4_손등발색.jpg', size:252855, dim:'1200×1200', alt:'손등에 얇게 발라 본 01 포쉐린 발색'},
-    '사진 5':{thumb:'media/kate-5-t.jpg', file:'media/kate-5.jpg', save:'케이트_사진5_박스뒷면.jpg', size:145819, dim:'1200×1200', alt:'테스트 완료 표기가 있는 박스 뒷면'}
+    '사진 1':{thumb:'media/kate-1-t.jpg', file:'media/kate-1.jpg', save:'케이트_사진1_케이스정면.jpg', size:129377, dim:'1280×1280', alt:'KATE TOKYO 로고가 있는 블랙 케이스 정면'},
+    '사진 2':{thumb:'media/kate-2-t.jpg', file:'media/kate-2.jpg', save:'케이트_사진2_케이스오픈.jpg', size:152756, dim:'1280×1280', alt:'뚜껑을 연 케이스와 퍼프·거울'},
+    '사진 3':{thumb:'media/kate-3-t.jpg', file:'media/kate-3.jpg', save:'케이트_사진3_메쉬필터.jpg', size:240399, dim:'1280×1280', alt:'촘촘한 메쉬 필터 위에 올린 퍼프'},
+    '사진 4':{thumb:'media/kate-4-t.jpg', file:'media/kate-4.jpg', save:'케이트_사진4_손등발색.jpg', size:284280, dim:'1280×1280', alt:'손등에 얇게 발라 본 01 포쉐린 발색'},
+    '사진 5':{thumb:'media/kate-5-t.jpg', file:'media/kate-5.jpg', save:'케이트_사진5_박스뒷면.jpg', size:163431, dim:'1280×1280', alt:'테스트 완료 표기가 있는 박스 뒷면'}
   }
 },
 
@@ -300,14 +300,14 @@ const POSTS = [
 
 이 글은 리뷰노트 체험단으로 2인 관람권을 제공받아 작성한 후기입니다.`,
   media:{
-    '사진 1':{thumb:'media/theater-1-t.jpg', file:'media/theater-1.jpg', save:'연극T와F_사진1_티켓포스터.jpg', size:156471, dim:'1200×1200', alt:'티켓과 연극 T와 F의 로맨스 포스터'},
-    '사진 2':{thumb:'media/theater-2-t.jpg', file:'media/theater-2.jpg', save:'연극T와F_사진2_무대.jpg', size:133037, dim:'1200×1200', alt:'공연 전 분홍 벽 세트의 무대'},
-    '사진 3':{thumb:'media/theater-3-t.jpg', file:'media/theater-3.jpg', save:'연극T와F_사진3_캐스트보드.jpg', size:224742, dim:'1200×1200', alt:'오늘의 캐스트 보드'},
-    '사진 4':{thumb:'media/theater-4-t.jpg', file:'media/theater-4.jpg', save:'연극T와F_사진4_MBTI투표판.jpg', size:322981, dim:'1200×1200', alt:'로비의 \'사랑에도 정답이 있나요?\' 스티커 투표판'},
-    '사진 5':{thumb:'media/theater-5-t.jpg', file:'media/theater-5.jpg', save:'연극T와F_사진5_T야F야벽면.jpg', size:357578, dim:'1200×1200', alt:'\'당신은 T인가요 F인가요?\' 벽면과 관객 메모'},
-    '사진 6':{thumb:'media/theater-6-t.jpg', file:'media/theater-6.jpg', save:'연극T와F_사진6_커튼콜소파.jpg', size:190226, dim:'1200×1200', alt:'커튼콜 소파 씬'},
-    '사진 7':{thumb:'media/theater-7-t.jpg', file:'media/theater-7.jpg', save:'연극T와F_사진7_커튼콜테이블.jpg', size:185474, dim:'1200×1200', alt:'커튼콜 테이블 씬'},
-    '사진 8':{thumb:'media/theater-8-t.jpg', file:'media/theater-8.jpg', save:'연극T와F_사진8_커튼콜단체.jpg', size:198212, dim:'1200×1200', alt:'커튼콜 단체 인사'}
+    '사진 1':{thumb:'media/theater-1-t.jpg', file:'media/theater-1.jpg', save:'연극T와F_사진1_티켓포스터.jpg', size:173569, dim:'1280×1280', alt:'티켓과 연극 T와 F의 로맨스 포스터'},
+    '사진 2':{thumb:'media/theater-2-t.jpg', file:'media/theater-2.jpg', save:'연극T와F_사진2_무대.jpg', size:149590, dim:'1280×1280', alt:'공연 전 분홍 벽 세트의 무대'},
+    '사진 3':{thumb:'media/theater-3-t.jpg', file:'media/theater-3.jpg', save:'연극T와F_사진3_캐스트보드.jpg', size:251915, dim:'1280×1280', alt:'오늘의 캐스트 보드'},
+    '사진 4':{thumb:'media/theater-4-t.jpg', file:'media/theater-4.jpg', save:'연극T와F_사진4_MBTI투표판.jpg', size:360789, dim:'1280×1280', alt:'로비의 \'사랑에도 정답이 있나요?\' 스티커 투표판'},
+    '사진 5':{thumb:'media/theater-5-t.jpg', file:'media/theater-5.jpg', save:'연극T와F_사진5_T야F야벽면.jpg', size:400725, dim:'1280×1280', alt:'\'당신은 T인가요 F인가요?\' 벽면과 관객 메모'},
+    '사진 6':{thumb:'media/theater-6-t.jpg', file:'media/theater-6.jpg', save:'연극T와F_사진6_커튼콜소파.jpg', size:212734, dim:'1280×1280', alt:'커튼콜 소파 씬'},
+    '사진 7':{thumb:'media/theater-7-t.jpg', file:'media/theater-7.jpg', save:'연극T와F_사진7_커튼콜테이블.jpg', size:206779, dim:'1280×1280', alt:'커튼콜 테이블 씬'},
+    '사진 8':{thumb:'media/theater-8-t.jpg', file:'media/theater-8.jpg', save:'연극T와F_사진8_커튼콜단체.jpg', size:221240, dim:'1280×1280', alt:'커튼콜 단체 인사'}
   }
 },
 
@@ -354,12 +354,12 @@ const POSTS = [
 
 이 글은 리뷰노트 체험단으로 식사권을 제공받아 다녀온 후기다.`,
   media:{
-    '사진 1':{thumb:'media/lala-1-t.jpg', file:'media/lala-1.jpg', save:'라라코스트_사진1_매장.jpg', size:396965, dim:'1200×1200', alt:'세이프존 2층 라라코스트 가오점 매장'},
-    '사진 2':{thumb:'media/lala-2-t.jpg', file:'media/lala-2.jpg', save:'라라코스트_사진2_찹스테이크.jpg', size:312652, dim:'1200×1200', alt:'밥과 샐러드, 감자튀김이 함께 나온 찹스테이크 플레이트'},
-    '사진 3':{thumb:'media/lala-3-t.jpg', file:'media/lala-3.jpg', save:'라라코스트_사진3_고기결.jpg', size:155707, dim:'1200×928', alt:'고기 결이 살아 있는 찹스테이크'},
-    '사진 4':{thumb:'media/lala-4-t.jpg', file:'media/lala-4.jpg', save:'라라코스트_사진4_해산물파스타.jpg', size:267480, dim:'1200×999', alt:'홍합과 꽃게가 올라간 매콤한 해산물 토마토 파스타'},
-    '사진 5':{thumb:'media/lala-5-t.jpg', file:'media/lala-5.jpg', save:'라라코스트_사진5_면발.jpg', size:111805, dim:'1200×1200', alt:'면을 발라 한입 든 모습'},
-    '사진 6':{thumb:'media/lala-6-t.jpg', file:'media/lala-6.jpg', save:'라라코스트_사진6_샐러드.jpg', size:358641, dim:'1200×1200', alt:'아몬드가 박힌 발사믹 샐러드'}
+    '사진 1':{thumb:'media/lala-1-t.jpg', file:'media/lala-1.jpg', save:'라라코스트_사진1_매장.jpg', size:444279, dim:'1280×1280', alt:'세이프존 2층 라라코스트 가오점 매장'},
+    '사진 2':{thumb:'media/lala-2-t.jpg', file:'media/lala-2.jpg', save:'라라코스트_사진2_찹스테이크.jpg', size:347482, dim:'1280×1280', alt:'밥과 샐러드, 감자튀김이 함께 나온 찹스테이크 플레이트'},
+    '사진 3':{thumb:'media/lala-3-t.jpg', file:'media/lala-3.jpg', save:'라라코스트_사진3_고기결.jpg', size:172399, dim:'1280×990', alt:'고기 결이 살아 있는 찹스테이크'},
+    '사진 4':{thumb:'media/lala-4-t.jpg', file:'media/lala-4.jpg', save:'라라코스트_사진4_해산물파스타.jpg', size:297120, dim:'1280×1066', alt:'홍합과 꽃게가 올라간 매콤한 해산물 토마토 파스타'},
+    '사진 5':{thumb:'media/lala-5-t.jpg', file:'media/lala-5.jpg', save:'라라코스트_사진5_면발.jpg', size:123212, dim:'1280×1280', alt:'면을 발라 한입 든 모습'},
+    '사진 6':{thumb:'media/lala-6-t.jpg', file:'media/lala-6.jpg', save:'라라코스트_사진6_샐러드.jpg', size:394066, dim:'1280×1280', alt:'아몬드가 박힌 발사믹 샐러드'}
   }
 },
 
@@ -398,10 +398,10 @@ const POSTS = [
 
 산비 네이키드 몽쉴드 펫샴푸바는 90g 고체 타입 펫샴푸다.`,
   media:{
-    '사진 1':{thumb:'media/sanbi-1-t.jpg', file:'media/sanbi-1.jpg', save:'산비_사진1_전체구성.jpg', size:197686, dim:'1200×1200', alt:'박스와 샴푸바, 거품망 전체 구성'},
-    '사진 2':{thumb:'media/sanbi-2-t.jpg', file:'media/sanbi-2.jpg', save:'산비_사진2_패키지.jpg', size:150785, dim:'1200×1200', alt:'Naked MongShield 펫샴푸바 패키지 앞면과 성분 표기'},
-    '사진 3':{thumb:'media/sanbi-3-t.jpg', file:'media/sanbi-3.jpg', save:'산비_사진3_거품.jpg', size:166855, dim:'1200×1200', alt:'거품망에 낸 샴푸바 거품'},
-    '사진 4':{thumb:'media/sanbi-4-t.jpg', file:'media/sanbi-4.jpg', save:'산비_사진4_사용.jpg', size:179450, dim:'1200×1200', alt:'샴푸바를 털에 문질러 거품 내는 모습'}
+    '사진 1':{thumb:'media/sanbi-1-t.jpg', file:'media/sanbi-1.jpg', save:'산비_사진1_전체구성.jpg', size:223972, dim:'1280×1280', alt:'박스와 샴푸바, 거품망 전체 구성'},
+    '사진 2':{thumb:'media/sanbi-2-t.jpg', file:'media/sanbi-2.jpg', save:'산비_사진2_패키지.jpg', size:172421, dim:'1280×1280', alt:'Naked MongShield 펫샴푸바 패키지 앞면과 성분 표기'},
+    '사진 3':{thumb:'media/sanbi-3-t.jpg', file:'media/sanbi-3.jpg', save:'산비_사진3_거품.jpg', size:188411, dim:'1280×1280', alt:'거품망에 낸 샴푸바 거품'},
+    '사진 4':{thumb:'media/sanbi-4-t.jpg', file:'media/sanbi-4.jpg', save:'산비_사진4_사용.jpg', size:201233, dim:'1280×1280', alt:'샴푸바를 털에 문질러 거품 내는 모습'}
   }
 },
 
