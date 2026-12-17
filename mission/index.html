@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 52건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 53건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,024,170원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,044,870원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-16 기준</b> 당첨 52건 정리(52건 · 2,024,170원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-17 기준</b> 당첨 53건 정리(53건 · 2,044,870원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,7 +374,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-16 기준 당첨 52건
+   데이터 — 2026-12-17 기준 당첨 53건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
@@ -2223,6 +2223,36 @@ const MISSIONS = [
       {t:'스타벅스 매장에서 쓰면 끝이에요'}
     ],
     note:'12/14 인스타에서 당첨된 아메리카노 톨 1매예요. 기프티콘을 받으면 유효기간을 확인해 두고 매장에서 쓰면 끝입니다.'
+  },
+  {
+    id:'vitarain',
+    kind:'product',
+    platform:'인스타 DM · 비타레인(@shinwkorea)',
+    title:'비타레인 샤워기 필터 체험단 — 일반형 + 휴대용 + 세디필터',
+    benefit:'<b>일반형 비타민 필터 1개 + 휴대용 비타민 필터 1개 + 세디필터 1개</b> · 정가 <b>20,700원</b>(신우코리아 공식 스마트스토어 정가 합계: 일반형 10,000 + 휴대용 6,900 + 세디필터 3,800 · 판매가 합계 17,190원)',
+    value:'20,700원',
+    due:'2027-01-06',
+    dueLabel:'후기 마감 (2주 사용 후 스토리·릴스·피드 중 1건 + 같은 링크로 후기 주소 등록)',
+    ship:{status:'<b>12/17 배송 정보 접수 확인</b>(사이트 “배송 정보가 접수됐어요” · 추가 입력 없음) · <b>12/18(금)부터 순차 발송</b>', channel:'인스타 @lunaris_now · 스토리·릴스·피드 중 1건'},
+    steps:[
+      {id:'receive', label:'제품 수령 (일반형 비타민 필터 1 + 휴대용 비타민 필터 1 + 세디필터 1 · 12/18부터 순차 발송)'},
+      {id:'shoot', label:'2주 사용 촬영 — 향이 퍼지는 순간 · 설치 장면 · 2주 뒤 필터 색 변화'},
+      {id:'upload', label:'인스타 스토리·릴스·피드 중 1건 업로드 (@태그 + “제품을 제공받아 작성” 문구)'},
+      {id:'submit', label:'event.sk-filter.co.kr 같은 링크로 후기 주소 등록 (2027-01-06(수)까지)'}
+    ],
+    seed:[],
+    links:[
+      {label:'비타레인 체험단 페이지', href:'https://event.sk-filter.co.kr/'}
+    ],
+    mission:[
+      {t:'<b>12/17 당첨 확인</b> — 인스타 <b>@shinwkorea</b> DM + <b>event.sk-filter.co.kr</b>에 <b>lunaris_now</b> 입력 → “축하드려요! 체험단에 당첨되셨어요”', hot:true},
+      {t:'<b>배송 정보 접수 완료</b> — 사이트에 “배송 정보가 접수됐어요. 수정은 DM으로 받은 링크에서 할 수 있어요” · 추가 제출 없음 · <b>12/18(금)부터 순차 발송</b>', hot:true},
+      {t:'<b>후기 마감 2027-01-06(수)</b> — 받고 2주 써 본 뒤 <b>스토리·릴스·피드 중 1건</b> 업로드 + <b>@태그</b> + “제품을 제공받아 작성” 표기 · 올린 뒤 <b>같은 링크로 후기 주소 등록</b>', hot:true},
+      {t:'제공 = 일반형 비타민 필터 1개 + 휴대용 비타민 필터 1개 + 세디필터 1개 · 정가 <b>20,700원</b>(일반형 10,000 + 휴대용 6,900 + 세디필터 3,800 · 판매가 7,990 + 5,900 + 3,300 = 17,190원)'},
+      {t:'잘 쓴 후기 5명 추가 선물 = 일반형 비타민 필터 2개 + 비타레인 샤워기헤드(2027-01-11 발표) · 일반형 향 12종 / 휴대용 향 6종'},
+      {t:'촬영 팁 = 물을 틀고 향이 퍼지는 순간 · 설치 장면 · 2주 뒤 필터 색 변화 · 공구 없이 손으로 돌려 끼우면 끝'}
+    ],
+    note:'인스타 DM(@shinwkorea)으로 받은 체험단 당첨 건이에요. event.sk-filter.co.kr에 인스타 ID lunaris_now를 넣어 당첨을 확인했고, 사이트가 “배송 정보가 접수됐어요. 수정은 DM으로 받은 링크에서 할 수 있어요”라고 안내해 추가 입력은 하지 않았습니다. 12/18(금)부터 순차 발송되고, 후기 마감은 2027-01-06(수)이에요.'
   }
 ];
 
