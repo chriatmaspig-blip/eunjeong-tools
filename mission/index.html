@@ -1753,43 +1753,45 @@ const MISSIONS = [
   {
     id:'byulbam',
     kind:'visit',
-    platform:'디너의여왕',
-    title:'대흥동 별이 빛나는 밤에 30차 (대전 중구)',
+    platform:'디너의여왕 · 인스타 릴스',
+    title:'대흥동 별이 빛나는 밤에 30차 (대전 중구 · 리뷰 완료)',
     benefit:'안주 1개 택1(과일·과일화채·마른오징어) + <b>맥주 6병</b> · 1·2인 모두 제공 · <b>정가 50,000원</b>',
     value:'50,000원',
     due:'2026-12-19',
-    dueLabel:'체험·리뷰 마감',
+    dueLabel:'리뷰 마감 (12/19 22:16 인스타 릴스 + 디너의여왕 등록 완료)',
     visit:{
       at:null,
       booking:true,
       bookingNote:'방문 2일 전 전화 예약 필수',
-      window:'체험 12/5(토)~12/19(토)',
+      window:'<b>12/19(토) 21:00 방문 · 인스타 릴스 업로드 + 디너의여왕 리뷰 등록(22:16)</b> → <b>리뷰 완료 · 남은 건 릴스 6개월 전체공개 유지</b>',
       hours:'금·토·연휴 전날 21:00~03:00만 (일·월·화·수·목 휴무)',
       phone:'010-8348-8782',
-      phoneNote:'문의 20:00~03:00(다음날까지)',
+      phoneNote:'문의 20:00~03:00(다음날까지) · 월~목 전체 대관 문의',
       addr:'대전 중구 중앙로122번길 23 지하1층',
       map:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C122%EB%B2%88%EA%B8%B8%2023',
-      cond:'방문 2일 전 예약 필수 · "디너의여왕 당첨자 이은정"으로 말하기 · 금·토 21시 이후만 · 리뷰 12/19까지'
+      cond:'방문 2일 전 예약 필수 · 금·토 21시 이후만 · 리뷰 12/19까지'
     },
+    seed:['call','visit','upload','submit'],
     steps:[
-      {id:'call', label:'전화 예약하기 (아직 안 됨 · 010-8348-8782)'},
-      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영'},
-      {id:'upload', label:'인스타 릴스 업로드 (@sta_r8782 공동작업자)'},
-      {id:'submit', label:'디너의여왕 리뷰 등록'}
+      {id:'call', label:'전화 예약하기 (완료)'},
+      {id:'visit', label:'매장 방문 · 초대권 제시 · 릴스 촬영 (12/19 21:00 완료)'},
+      {id:'upload', label:'인스타 릴스 업로드 — 33.2초 자막본 · 5태그 (완료)'},
+      {id:'submit', label:'디너의여왕 리뷰 등록 (12/19 22:16 완료)'}
     ],
     links:[
-      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1660255'}
+      {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1660255'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DhIZ7IqBoLZ/'},
+      {label:'초대권', href:'https://dinnerqueen.net/i2/sdFMKqS0'}
     ],
     mission:[
-      {t:'<strong>릴스 30~50초</strong> · 썸네일 문구 · 나레이션 또는 자막 필수', hot:true},
-      {t:'<strong>#협찬 맨 앞</strong> + #대흥동술집 #대흥동놀거리 #대전중앙로술집 #대전중앙로핫플', hot:true},
-      {t:'<b>@sta_r8782</b> 인스타 계정 <strong>공동작업자 필수</strong>', hot:true},
-      {t:'<strong>방문 2일 전</strong> 010-8348-8782 전화 예약 · 문의 20:00~03:00', hot:true},
-      {t:'제공: 안주 1택(과일 / 과일화채 / 마른오징어) + 맥주 6병 — 1·2인 모두 제공'},
-      {t:'리뷰 마감 <strong>12/19(토)</strong> · 인스타 릴스 + 디너의여왕 리뷰 등록까지'},
-      {t:'초대권 사용처리 버튼은 매장에서 담당자에게 보여준 뒤 누르기'}
+      {t:'<strong>리뷰 등록 완료 (12/19 22:16)</strong> — 12/19 방문 후 인스타 릴스 업로드 + 디너의여왕 리뷰 등록(#1660255 · \"리뷰가 등록되었습니다!\") · 마이페이지 선정 11→10 · 리뷰한 캠페인 11→12 · 카드 [리뷰 완료 · 26.12.19까지]', hot:true},
+      {t:'등록한 릴스 <b>33.2초 · 1080×1920 자막본</b> · 썸네일 문구(원본 0~3.2초 타이틀) — 30~50초 조건 충족', hot:true},
+      {t:'<b>#협찬 맨 앞</b> + #대흥동술집 #대흥동놀거리 #대전중앙로술집 #대전중앙로핫플 — 필수 5개 모두 링크 인식(반려 없음) · 본문에 월~목 전체 대관 안내·010-8348-8782 반영', hot:true},
+      {t:'<b>⚠️ 공동작업자 @sta_r8782</b> — 게시물 공개 데이터(coauthor_producers)에 아직 미표시 · 공동작업자 초대·수락 확인 필요', hot:true},
+      {t:'남은 것: <b>릴스 6개월 전체공개 유지</b>(26.12.19~27.06.19) · 초대권 사용처리 버튼은 누르지 않음'},
+      {t:'증빙: downloads/dinnerqueen_별밤_2026-12-19.png · downloads/2026-12-19_디너의여왕_별밤_리뷰등록_완료/'}
     ],
-    note:'금·토 21시 이후만 되고 리뷰가 12/19까지라 실제로 갈 수 있는 날은 12/11(금)·12/12(토)·12/18(금)뿐이에요. 2일 전까지 예약해야 하니 날짜만 정해 주시면 예약 문구를 만들어 드릴게요.'
+    note:'<b>12/19 22:16 디너의여왕 리뷰 등록까지 끝냈어요.</b> 리뷰 등록화면이 인스타 최근 게시물을 자동으로 불러와서 12/19에 올린 별밤 릴스를 그대로 선택해 등록했습니다. 필수 태그 5개가 모두 링크로 인식돼 반려 없이 한 번에 통과했고, 남은 건 <b>릴스 6개월 전체공개 유지</b>와 공동작업자 @sta_r8782 표시 확인이에요.'
   },
   {
     id:'nzero',
@@ -2445,6 +2447,13 @@ if(!db.mig.drclereDone1216){
 if(!db.mig.jeongwonReview1219){
   db.checked['jeongwon'] = Array.from(new Set([].concat(db.checked['jeongwon'] || [], ['call','visit','upload','submit'])));
   db.mig.jeongwonReview1219 = 1;
+  save();
+}
+
+/* 2026-12-19 대흥동 별밤 30차 — 인스타 릴스 업로드·디너의여왕 리뷰 등록 완료(예약·방문·업로드·등록)를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.byulbamReview1219){
+  db.checked['byulbam'] = Array.from(new Set([].concat(db.checked['byulbam'] || [], ['call','visit','upload','submit'])));
+  db.mig.byulbamReview1219 = 1;
   save();
 }
 
