@@ -539,25 +539,34 @@ const MISSIONS = [
   {
     id:'moomaa',
     kind:'product',
-    platform:'무마(MOOMAA) 브랜드 체험단',
-    title:'무마(MOOMAA) 그레인비건 주방세제 (아기주방세제·젖병세정제)',
+    platform:'무마(MOOMAA) 브랜드 체험단 · 인스타 피드+릴스',
+    title:'무마(MOOMAA) 그레인비건 주방세제 (아기주방세제·젖병세정제) (리뷰 완료)',
     benefit:'<b>무마 그레인 비건 주방세제 본품 480ml</b> · 무향·무색소 · 한국비건인증원 비건 인증 · EWG 그린등급 · 쌀겨추출물+코코넛 유래 계면활성제 · 정가 <b>12,900원</b>(공식 판매처 할인 전 · 할인가 9,900원)',
     value:'12,900원',
     due:'2026-12-23',
-    dueLabel:'게시 마감 (피드 1 + 릴스 1 업로드 + @moomaa.official DM)',
-    ship:{status:'<b>12/15 13:02 브랜드 선정 메일</b> · 제품은 업체가 별도 발송(송장 안내 없음 · 메일에 수량 미기재 = 본품 1개 기준)', channel:'인스타 @lunaris_now · 피드 1회 + 릴스 1회'},
+    dueLabel:'리뷰 완료 (12/20 15:19 인스타 피드 1 + 릴스 1 업로드 · @moomaa.official DM 제출)',
+    ship:{status:'<b>12/15 13:02 브랜드 선정 메일</b> → <b>12/20 15:19 리뷰 완료</b>(피드 1 + 릴스 1 · @moomaa.official DM 제출 · 사용자 확인) · 남은 건 게시물 유지(12/23 기준)·DM 회신 확인', channel:'인스타 @lunaris_now · 피드 1회 + 릴스 1회'},
+    seed:['receive','feedshoot','feed','reelshoot','reel','submit'],
     steps:[
-      {id:'receive', label:'제품 수령 (무마 그레인 비건 주방세제 본품 480ml)'},
-      {id:'feedshoot', label:'피드 사진 촬영 — 제품 실제 사용 모습 · 거품 · 세정 과정'},
-      {id:'feed', label:'이미지 피드 게시물 1회 업로드 (@moomaa.official · 해시태그 9개)'},
-      {id:'reelshoot', label:'릴스 촬영 — 설거지·세정 과정 + 핵심 소구점 2~3가지'},
-      {id:'reel', label:'인스타그램 릴스 1회 업로드 (@moomaa.official · 해시태그 9개)'},
-      {id:'submit', label:'두 게시물 링크를 @moomaa.official DM으로 전송 (12/23까지)'}
+      {id:'receive', label:'제품 수령 (무마 그레인 비건 주방세제 본품 480ml) (완료)'},
+      {id:'feedshoot', label:'피드 사진 촬영 — 제품 실제 사용 모습 · 거품 · 세정 과정 (완료)'},
+      {id:'feed', label:'이미지 피드 게시물 1회 업로드 — 캐러셀 2장 · 캡션 5태그 확인 (완료)'},
+      {id:'reelshoot', label:'릴스 촬영 — 설거지·세정 과정 + 핵심 소구점 2~3가지 (완료)'},
+      {id:'reel', label:'인스타그램 릴스 1회 업로드 — 15.0초 · 720×1280 · 캡션 5태그 확인 (완료)'},
+      {id:'submit', label:'두 게시물 링크를 @moomaa.official DM으로 전송 (12/20 15:19 완료 · 사용자 확인)'}
     ],
     links:[
+      {label:'내 피드', href:'https://www.instagram.com/p/DhKMuEFJUal/'},
+      {label:'내 릴스', href:'https://www.instagram.com/reel/DhKO0SRh22T/'},
       {label:'무마 공식 판매처', href:'https://stores.auction.co.kr/moomaa'}
     ],
     mission:[
+      {t:'<strong>리뷰 완료 (12/20 15:19, 사용자 확인)</strong> — 인스타 <b>피드 1 + 릴스 1</b> 업로드 후 두 링크를 <b>@moomaa.official DM</b>으로 전송(사용자 확인 · DM 회신은 미확인) · 당첨 수치는 그대로 <b>55건 · 2,068,470원</b>', hot:true},
+      {t:'공개 확인 피드 <a href="https://www.instagram.com/p/DhKMuEFJUal/" target="_blank" rel="noopener">내 게시물 ↗</a> — 캐러셀 2장 · 12/20 14:54 업로드 · 좋아요 25 · 댓글 2 · 첫 줄 <b>[협찬]</b> · @moomaa.official 사람 태그(usertags) 1건 · 캡션 해시태그 <b>#무마 #MOOMAA #무마그레인비건주방세제 #그레인비건주방세제 #비건주방세제</b> 5개 링크 인식', hot:true},
+      {t:'공개 확인 릴스 <a href="https://www.instagram.com/reel/DhKO0SRh22T/" target="_blank" rel="noopener">내 릴스 ↗</a> — <b>15.0초 · 720×1280</b> · 15:13 업로드 · 좋아요 25 · 댓글 2 · 첫 줄 <b>[협찬]</b> · @moomaa.official 사람 태그 1건(coauthor_producers 빈 배열 — 공동작업자 조건 없음) · 캡션 5태그 동일 · 자막 "향도 색도 뺀 순한 주방세제"·"과일·채소·아기 젖병 세척까지 OK"·"비건 인증·EWG 그린등급"', hot:true},
+      {t:'<b>⚠️ 필수 해시태그 9개 중 캡션 5개만 확인</b> — 나머지 4개(<b>#주방세제추천 #프리미엄주방세제 #맨손설거지 #쌀겨추출물</b>)는 캡션에 없고, 공개 화면 첫 댓글은 lunaris_now `-` 한 글자뿐(댓글 2개 중 1개는 로그인 벽에 가려 열람 불가) → 댓글에 4개 태그가 없으면 댓글로 보완 필요', hot:true},
+      {t:'남은 것: <b>게시물 유지(마감 기준 12/23)</b> · <b>@moomaa.official DM 회신 확인</b> · (필요 시) 댓글 4태그 보완'},
+      {t:'증빙: downloads/2026-12-20_무마_공개검수/ (1 무마 피드 · 2 무마 릴스 · 3 릴스 임베드 영상프레임)'},
       {t:'<b>12/15 13:02 브랜드 메일</b>로 선정 통보(moomaa.works@gmail.com · 받는사람 jwy9510@naver.com · 숨은참조 iiiejlove1@naver.com) — 체험단 사이트 캠페인이 아니라 <b>무마가 직접 보내는 체험단</b>', hot:true},
       {t:'제공 = <b>무마 그레인 비건 주방세제</b>(아기주방세제·젖병세정제 · 본품 480ml / 리필 450ml) · <b>가액 12,900원</b> = 공식 판매처(주식회사 무마 · G마켓·옥션) 본품 480ml 할인 전 기존가(할인가 9,900원·배송비 3,000원 별도 · 쿠팡 자체가 8,230~9,150원)', hot:true},
       {t:'<b>게시 마감 12/23(수)</b> · 필수 미션 = <b>이미지 피드 게시물 1회 + 인스타그램 릴스 1회, 총 2회 업로드</b>', hot:true},
@@ -567,7 +576,7 @@ const MISSIONS = [
       {t:'핵심 소구점 5가지 = ① 맨손 설거지도 부담 없는 순한 세제 ② <b>쌀겨추출물</b> 함유 ③ <b>식물 유래 계면활성제</b>·비건 인증 ④ <b>무향(Fragrance-Free)</b> ⑤ 온 가족 패밀리 케어(아기 식기~과일·채소 세척까지 1종)'},
       {t:'업로드 완료 후 <b>피드·릴스 두 게시물 링크를 @moomaa.official DM으로 전송</b> — 업체가 링크로 게시 여부를 확인한다고 안내받았어요'}
     ],
-    note:'13:02에 온 브랜드 선정 메일을 원장님이 캡처 3장으로 보내 주셨어요. 체험단 사이트(리뷰노트·미블·퀸즈·클립뷰 등) 어디에도 이 캠페인이 없고 로컬 신청 기록도 없어서 <b>원장님이 인스타 DM이나 폼으로 직접 응모한 무마 자체 체험단</b>으로 보입니다(메일 받는사람이 jwy9510@naver.com). 이 건은 <b>한 제품으로 피드와 릴스를 따로 두 번</b> 올려야 해서, 하루에 몰아 찍어 두는 게 편해요 — 피드용은 물때·거품·개수대 전경처럼 <b>정지 사진</b>, 릴스용은 설거지 시작부터 헹굼까지 <b>손 동작 위주</b>로 찍으면 얼굴을 안 드러내고도 두 번을 다 채울 수 있습니다. 해시태그가 9개인데 인스타는 5개까지만 링크로 잡히니 <b>#협찬 대신 필수 9개를 캡션 5 + 첫 댓글 4</b>로 나눠 넣고, DM에서 "댓글에 해시태그를 나눠도 되냐"고 한 줄 물어 두면 안전합니다. 마지막에 두 링크를 <b>@moomaa.official DM</b>으로 보내야 미션이 닫혀요.'
+    note:'<b>12/20 15:19 무마 리뷰 완료 — 인스타 피드 1 + 릴스 1 업로드 후 @moomaa.official DM으로 두 링크 전송(사용자 확인 · DM 회신은 미확인).</b> 공개 열람으로 피드 <b>DhKMuEFJUal</b>(캐러셀 2장 · 14:54)과 릴스 <b>DhKO0SRh22T</b>(15.0초 · 720×1280 · 15:13)를 확인했고, 두 게시물 모두 [협찬] 첫 줄 · @moomaa.official 사람 태그 · 캡션 5태그(#무마 #MOOMAA #무마그레인비건주방세제 #그레인비건주방세제 #비건주방세제)는 확인됐지만 나머지 4태그(#주방세제추천 #프리미엄주방세제 #맨손설거지 #쌀겨추출물)는 캡션에 없고 공개 화면 첫 댓글이 `-` 한 글자뿐이에요(댓글 2개 중 1개는 로그인 벽에 가려 열람 불가 → 댓글에 없으면 보완 필요). 남은 건 게시물 유지(12/23 기준)와 DM 회신 확인. <b>(원래 안내)</b> 13:02에 온 브랜드 선정 메일을 원장님이 캡처 3장으로 보내 주셨어요. 체험단 사이트(리뷰노트·미블·퀸즈·클립뷰 등) 어디에도 이 캠페인이 없고 로컬 신청 기록도 없어서 <b>원장님이 인스타 DM이나 폼으로 직접 응모한 무마 자체 체험단</b>으로 보입니다(메일 받는사람이 jwy9510@naver.com). 이 건은 <b>한 제품으로 피드와 릴스를 따로 두 번</b> 올려야 해서, 하루에 몰아 찍어 두는 게 편해요 — 피드용은 물때·거품·개수대 전경처럼 <b>정지 사진</b>, 릴스용은 설거지 시작부터 헹굼까지 <b>손 동작 위주</b>로 찍으면 얼굴을 안 드러내고도 두 번을 다 채울 수 있습니다. 해시태그가 9개인데 인스타는 5개까지만 링크로 잡히니 <b>#협찬 대신 필수 9개를 캡션 5 + 첫 댓글 4</b>로 나눠 넣고, DM에서 "댓글에 해시태그를 나눠도 되냐"고 한 줄 물어 두면 안전합니다. 마지막에 두 링크를 <b>@moomaa.official DM</b>으로 보내야 미션이 닫혀요.'
   },
   {
     id:'ediya',
@@ -2470,6 +2479,13 @@ if(!db.mig.maracheonReview1219){
 if(!db.mig.soqueReview1220){
   db.checked['soque'] = Array.from(new Set([].concat(db.checked['soque'] || [], ['receive','shoot','edit','upload','submit'])));
   db.mig.soqueReview1220 = 1;
+  save();
+}
+
+/* 2026-12-20 무마 그레인비건 주방세제 — 인스타 피드+릴스 업로드·@moomaa.official DM 제출 완료(수령·피드촬영·피드·릴스촬영·릴스·제출)를 기존 저장 상태에도 1회 반영 */
+if(!db.mig.moomaaReview1220){
+  db.checked['moomaa'] = Array.from(new Set([].concat(db.checked['moomaa'] || [], ['receive','feedshoot','feed','reelshoot','reel','submit'])));
+  db.mig.moomaaReview1220 = 1;
   save();
 }
 
