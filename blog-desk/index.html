@@ -313,7 +313,7 @@ img{display:block;max-width:100%}
       <h1>블로그 데스크 <em>·</em> 글 복붙 + 사진 한 번에</h1>
     </div>
     <div class="top-right">
-      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">12</b>/<b id="totalNum">45</b></span>
+      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">12</b>/<b id="totalNum">46</b></span>
       <button class="icon-btn" id="helpBtn" title="사용법" aria-label="사용법">?</button>
     </div>
   </div>
@@ -379,7 +379,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=38"></script>
+<script src="posts.js?v=39"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -701,10 +701,11 @@ function proseBlock(p){
       const md = p.media[label];
       if(!md){ out.push('<p>[[' + label + ' 없음]]</p>'); return; }
       const isV = md.type === 'video';
+      const isG = md.type === 'gif';
       out.push(`<div class="ph" data-ph="${label}">
         <img src="${isV ? md.poster : md.thumb}" alt="">
-        <div class="ph-t"><b>${label}</b><span>${isV ? '영상 · MP4 · ' + md.dur : md.dim + ' · ' + kb(md.size)}</span></div>
-        <button class="ph-go" data-focus="${label}">${isV ? '영상 보기' : '사진 보기'}</button>
+        <div class="ph-t"><b>${label}</b><span>${isV ? '영상 · MP4 · ' + md.dur : (isG ? 'GIF · ' + md.dur + ' · ' : '') + md.dim + ' · ' + kb(md.size)}</span></div>
+        <button class="ph-go" data-focus="${label}">${isV ? '영상 보기' : (isG ? 'GIF 보기' : '사진 보기')}</button>
       </div>`);
       return;
     }
@@ -715,8 +716,9 @@ function proseBlock(p){
   return out.join('');
 }
 function articleHTML(p){
-  const photos = Object.keys(p.media).filter(k => p.media[k].type !== 'video').length;
+  const photos = Object.keys(p.media).filter(k => p.media[k].type !== 'video' && p.media[k].type !== 'gif').length;
   const vids = Object.keys(p.media).filter(k => p.media[k].type === 'video').length;
+  const gifs = Object.keys(p.media).filter(k => p.media[k].type === 'gif').length;
   const total = mediaList(p).length;
   const totalSize = mediaList(p).reduce((a,b) => a + b.m.size, 0);
   return `
@@ -727,6 +729,7 @@ function articleHTML(p){
       ${'<span data-donebadge style="background:var(--sage-l);border-color:#CFDCC9;color:#3E5544' + (state.done[p.id] ? '' : ';display:none') + '">✓ 발행 완료</span>'}
       <span>사진 <b>${photos}</b>${p.cover ? ' <i style="font-style:normal;color:var(--muted)">+대문</i>' : ''}${(!photos && p.photoPlan) ? ' <i style="font-style:normal;color:var(--muted)">촬영 ' + Object.keys(p.photoPlan).length + '장 대기</i>' : ''}</span>
       ${vids ? `<span>영상 <b>${vids}</b></span>` : ''}
+      ${gifs ? `<span>GIF <b>${gifs}</b></span>` : ''}
       <span>본문 <b>${chars(p.body).toLocaleString()}</b>자</span>
       <span>태그 <b>${p.tags.split(/\s+/).length}</b>개</span>
       <span>전체 파일 <b>${total}</b>개 · ${kb(totalSize)}</span>
@@ -760,13 +763,14 @@ function articleHTML(p){
 }
 function mediaCardHTML(p, label, m){
   const isV = m.type === 'video';
+  const isG = m.type === 'gif';
   const pid = p.id + ':' + label;
   return `<div class="mcard" data-card="${label}">
     <div class="mc-img"${isV ? ' data-video="' + pid + '"' : ''}>
       <img src="${isV ? m.poster : m.file}" alt="${esc(m.alt || label)}" ${isV ? '' : 'draggable="true"'} loading="lazy" decoding="async"
            ${isV ? '' : 'data-zoom="' + m.file + '"'}
            data-cap="${esc(label + ' · ' + p.name)}">
-      <span class="tag">${esc(label)}</span>
+      <span class="tag">${esc(label)}${isG ? ' · GIF' : ''}</span>
       ${isV ? '<span class="play"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.5l12 7.5-12 7.5z"/></svg></span></span>' : ''}
     </div>
     <div class="mc-body">
