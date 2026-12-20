@@ -153,6 +153,13 @@ img{display:block;max-width:100%}
   color:#fff;background:rgba(43,35,32,.72);border-radius:999px;padding:4px 10px;backdrop-filter:blur(4px)}
 .cover figcaption{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .cover figcaption b{color:var(--ink2)}
+.bannernote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 20px;padding:11px 14px;max-width:660px;
+  border:1px solid #E8D08A;border-radius:12px;background:#FFF9E8}
+.bannernote .bn-l{display:flex;flex-direction:column;gap:2px;min-width:120px}
+.bannernote b{font-size:12.5px;color:#7A5B00}
+.bannernote span{font-size:11px;color:var(--muted)}
+.bannernote code{flex:1;min-width:200px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink2);
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px;word-break:break-all;line-height:1.45;user-select:all}
 
 .prose p{font-size:15.5px;line-height:1.92;color:var(--ink);margin:0 0 18px;word-break:keep-all;max-width:660px}
 .prose p.note{font-size:12.5px;color:var(--muted);line-height:1.7;background:var(--paper2);border:1px dashed var(--line);
@@ -313,7 +320,7 @@ img{display:block;max-width:100%}
       <h1>블로그 데스크 <em>·</em> 글 복붙 + 사진 한 번에</h1>
     </div>
     <div class="top-right">
-      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">12</b>/<b id="totalNum">46</b></span>
+      <span class="prog"><span class="dots" id="dots"></span>완료 <b id="doneNum">12</b>/<b id="totalNum">55</b></span>
       <button class="icon-btn" id="helpBtn" title="사용법" aria-label="사용법">?</button>
     </div>
   </div>
@@ -379,7 +386,7 @@ img{display:block;max-width:100%}
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="posts.js?v=40"></script>
+<script src="posts.js?v=41"></script>
 <script>
 /* ============ 공통 유틸 ============ */
 const $  = s => document.querySelector(s);
@@ -739,11 +746,17 @@ function articleHTML(p){
     <button class="btn" data-copy="title"><span class="ic">T</span>제목 복사</button>
     <button class="btn" data-copy="body"><span class="ic">¶</span>본문 복사</button>
     <button class="btn" data-copy="tags"><span class="ic">#</span>태그 복사</button>
+    ${p.banner ? `<button class="btn" data-copy="banner"><span class="ic">⧉</span>공정위 배너 복사</button>` : ''}
     <span class="spacer"></span>
     ${p.pdf ? `<button class="btn pdf" data-pdf="${p.id}"><span class="ic">PDF</span>출제 분석표 PDF 다운로드</button>` : ''}
     <button class="btn primary" data-copy="rich"><span class="ic">◎</span>글+사진 복사</button>
   </div>
   <div class="prose-wrap">
+    ${p.banner ? `<div class="bannernote">
+      <div class="bn-l"><b>리뷰노트 공정위 배너</b><span>네이버 블로그 글 맨 위에 붙여넣는 이미지 주소</span></div>
+      <code>${esc(p.banner)}</code>
+      <button class="btn sm" data-copy="banner"><span class="ic">⧉</span>주소 복사</button>
+    </div>` : ''}
     ${coverBlock(p)}
     <div class="prose">${proseBlock(p)}</div>
   </div>
@@ -895,6 +908,7 @@ document.addEventListener('click', async (e) => {
     if(kind === 'title') return copyText(p.title, '제목', c);
     if(kind === 'body')  return copyText(p.body, '본문', c);
     if(kind === 'tags')  return copyText(p.tags, '태그', c);
+    if(kind === 'banner') return copyText(p.banner, '배너 주소', c);
     if(kind === 'rich')  return copyRich(p, c);
   }
 
