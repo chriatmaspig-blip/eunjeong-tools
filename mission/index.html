@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 55건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 56건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,068,470원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,198,470원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-18 기준</b> 당첨 55건 정리(55건 · 2,068,470원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-21 기준</b> 당첨 56건 정리(56건 · 2,198,470원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,38 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-18 기준 당첨 55건
+   데이터 — 2026-12-21 기준 당첨 56건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'regenskin',
+    kind:'product',
+    platform:'인스타 · 리젠스킨(@regenskin_srs_kr)',
+    title:'리젠스킨 크리스마스 랜덤박스 이벤트 — 본품 3종 중 1종 랜덤 × 2박스 (당첨)',
+    benefit:'<b>본품 3종 중 1종 랜덤 구성 × 2박스</b>(이은정 + 함께 당첨 권병학 각 1박스) · 후보 3종 = 셀파크림 50ml(일본 공식가 ¥9,700 ≈ 8.7만 원) / 더마크림 플러스 50ml(일본 공식가 ¥7,900 ≈ 7.1만 원) / 글루타시카 워터 선세럼 50ml(판매자 표기 정가 52,000원 · 국내 공시 정가 미확인) · 가액 <b>130,000원</b>(원장님 지정 추정액 — 랜덤 1종×2박스, 참고 범위 약 10.4~17.5만 원, 국내 공시 정가 미확인)',
+    value:'130,000원',
+    due:'2026-12-21',
+    dueLabel:'DM 회신 기한 12/21 자정 · 12/22 발송 예정 · 택배 수령 대기',
+    steps:[
+      {id:'dm', label:'@regenskin_srs_kr DM 회신 (12/21 자정까지 — 배송지·연락처)'},
+      {id:'receive', label:'택배 수령 (12/22 발송 예정 · 2박스 — 이은정·권병학 각 1박스)'},
+      {id:'check', label:'구성 확인 (본품 3종 중 1종 랜덤 — 셀파크림 / 더마크림 플러스 / 글루타시카 워터 선세럼)'}
+    ],
+    seed:[],
+    links:[
+      {label:'리젠스킨 인스타 열기', href:'https://www.instagram.com/regenskin_srs_kr/'}
+    ],
+    mission:[
+      {t:'<b>DM 회신 기한 12/21 자정</b> — 회신 완료 여부는 아직 원장님 확인 전이에요', hot:true},
+      {t:'제공 = <b>본품 3종 중 1종 랜덤 구성 × 2박스</b>(당첨자 이은정 + 함께 당첨 권병학 각 1박스) · <b>12/22 발송 예정</b> · 택배 수령 대기', hot:true},
+      {t:'후보 3종 = 셀파크림 50ml(일본 공식가 ¥9,700 ≈ 8.7만 원) / 더마크림 플러스 50ml(일본 공식가 ¥7,900 ≈ 7.1만 원) / 글루타시카 워터 선세럼 50ml(판매자 표기 정가 52,000원 · 국내 공시 정가 미확인)'},
+      {t:'가액 = 원장님 지정 추정액 <b>130,000원</b> (랜덤 1종×2박스, 참고 범위 약 10.4~17.5만 원, 국내 공시 정가 미확인)'},
+      {t:'배송지 — 이은정 <code>(35035) 대전 중구 대전천서로 239-15 1층</code> / 권병학 <code>(34891) 대전 중구 태평로26번길 66 3층</code>'},
+      {t:'별도 리뷰 의무 없음(경품 수령형) · 인스타 댓글 이벤트(참여 12/11~12/18 · 5팀·10명)'}
+    ],
+    note:'2026-12-21 인스타 @regenskin_srs_kr 크리스마스 랜덤박스 댓글 이벤트에 당첨됐어요. 제공은 본품 3종 중 1종 랜덤 구성 2박스(이은정·권병학 각 1박스)이고 12/22 발송 예정이에요. DM 회신은 12/21 자정까지가 기한이고, 별도 리뷰 의무는 없어요.'
+  },
   {
     id:'samlip',
     kind:'coupon',
