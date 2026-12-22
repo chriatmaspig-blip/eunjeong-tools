@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 58건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 59건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,263,370원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,293,350원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-22 기준</b> 당첨 58건 정리(58건 · 2,263,370원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-22 기준</b> 당첨 59건 정리(59건 · 2,293,350원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,40 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-22 기준 당첨 58건
+   데이터 — 2026-12-22 기준 당첨 59건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'lucinde-reels',
+    kind:'product',
+    platform:'체험뷰 인스타그램 릴스 · 뤼산드(LUCINDE)',
+    title:'뤼산드 PDRN 연어 발효 앰플크림 300ml — 체험뷰 인스타그램 릴스 #206984 (선정)',
+    benefit:'<b>뤼산드 PDRN 연어발효 앰플크림 300ml × 1개</b> · 가액 <b>29,980원</b>(쿠팡 2026-12-22 판매가 기준 · 기록 평균 약 29,179~30,125원) · <b>배송형(무료)</b> · <b>12/22 17:5x 체험뷰 알림 선정</b> · 리뷰 마감 <b>2027-01-15(금)</b>',
+    value:'29,980원',
+    due:'2027-01-15',
+    dueLabel:'리뷰 마감 (2027-01-15(금) · D-24 · 인스타그램 릴스 리뷰 제출 전)',
+    ship:{status:'<b>12/22 17:5x 체험뷰 알림 선정</b> — “206984 - 뤼산드 PDRN 연어 앰플크림 300ml(릴스) 캠페인 리뷰에 당첨되었습니다.” · My캠페인 [체험중 1] · <b>배송형(무료) · 배송 대기 · 리뷰 제출 전</b>', channel:'인스타그램 릴스(@lunaris_now) · 공동게시물 필수 · @lucinde_official 태그 · 필수 해시태그 7개'},
+    steps:[
+      {id:'receive', label:'제품 수령 (뤼산드 PDRN 연어발효 앰플크림 300ml × 1개 · 배송형 무료)'},
+      {id:'film', label:'인스타 릴스 촬영 — 10초 이상 · 구성 자율 (제품·사용 장면)'},
+      {id:'post', label:'인스타그램 릴스 업로드 — #협찬 + @lucinde_official 태그 + 필수 해시태그 7개 + 제품 링크 + 공동게시물 필수'},
+      {id:'submit', label:'체험뷰 캠페인 [리뷰 제출하기]로 릴스 제출 (2027-01-15(금)까지 · 6개월 전체공개 유지)'}
+    ],
+    seed:[],
+    links:[
+      {label:'체험뷰 캠페인 #206984', href:'https://chvu.co.kr/campaign/206984'},
+      {label:'쿠팡 제품 링크', href:'https://www.coupang.com/vp/products/7769176342'}
+    ],
+    mission:[
+      {t:'<b>12/22 17:5x 체험뷰 알림</b> — “206984 - 뤼산드 PDRN 연어 앰플크림 300ml(릴스) 캠페인 리뷰에 당첨되었습니다.” · My캠페인 <b>[체험중 1]</b> · <b>리뷰 마감 01.15 (금) · D-24</b>', hot:true},
+      {t:'제공 = <b>뤼산드 PDRN 연어발효 앰플크림 300ml × 1개</b> · 가액 <b>29,980원</b>(쿠팡 2026-12-22 판매가 기준 · 기록 평균 약 29,179~30,125원) · <b>배송형(무료)</b> · 캠페인코드 <b>206984</b>', hot:true},
+      {t:'미션 = 인스타그램 <b>릴스 10초 이상</b> · 구성 자율 · <b>공동게시물 필수</b> · <b>@lucinde_official 사람태그</b> · <b>#협찬</b> · <b>6개월 전체공개</b>', hot:true},
+      {t:'필수 해시태그 7개 = <b>#PDRN #PDRN크림 #재생크림 #수분크림 #영양크림 #앰플크림 #연어크림</b> · 제품 링크 <a href="https://www.coupang.com/vp/products/7769176342" target="_blank" rel="noopener">쿠팡 ↗</a>'},
+      {t:'신청 12/18 22:1x (신청 10→11/30 · 모집 12.18~12.23) → <b>12/22 17:5x 선정</b> · 아직 <b>리뷰 제출 전</b> · 증빙 downloads/2026-12-22_체험단7건_신청완료/05_체험뷰_알림_206984_뤼산드앰플크림릴스_선정.png · 05b_체험뷰_My캠페인_체험중1_206984_리뷰제출전.png'}
+    ],
+    note:'2026-12-22 17:5x 체험뷰 알림으로 뤼산드 PDRN 연어 발효 앰플크림 300ml 인스타그램 릴스 캠페인(#206984)에 선정됐어요. My캠페인 [체험중 1] · 리뷰 마감 2027-01-15(금) · 배송형(무료) · 가액 29,980원(쿠팡 2026-12-22 판매가 기준 · 기록 평균 약 29,179~30,125원)입니다. 인스타그램 릴스 10초 이상·구성 자율로 찍고 #협찬과 @lucinde_official 태그, 필수 해시태그 7개(#PDRN #PDRN크림 #재생크림 #수분크림 #영양크림 #앰플크림 #연어크림), 제품 링크를 넣어 공동게시물로 올린 뒤 체험뷰 캠페인 [리뷰 제출하기]로 제출하면 돼요.'
+  },
   {
     id:'prira',
     kind:'product',
