@@ -940,7 +940,8 @@ const MISSIONS = [
     due:'2026-12-26',
     dueLabel:'리뷰 마감 (알림톡은 12/26 23시까지 등록 권장)',
     visit:{
-      at:null,
+      at:'2026-12-23T11:00',
+      confirmed:true,
       booking:true,
       bookingNote:'<b>당일 예약·방문 불가</b> · 담당자와 연락해 미리 일정 조율',
       window:'체험 <b>12/11(금)~12/26(토)</b> · <b>월~토 11:00~19:00</b>(일요일 불가)',
@@ -949,28 +950,30 @@ const MISSIONS = [
       phoneNote:'담당자 연락처 · <b>당일 예약·방문 불가</b>라 방문 며칠 전에 전화로 일정 조율',
       addr:'대전 중구 계백로 1681-1 (오류동) 1층 아이라이크 안경원',
       map:'https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EA%B3%84%EB%B0%B1%EB%A1%9C%201681-1',
-      cond:'8만원 지원 한도 · 안경테+렌즈 구매 시 추가 비용 발생 가능(본인 부담) · 당첨 후 단순 변심 취소 시 취소횟수 부과'
+      cond:'<b>예약 확정 12/23(수) 11:00 · 1명 · 네이버 예약</b>(안경/선글라스 프레임 및 정밀 시력검사 예약) · 8만원 지원 한도 · 안경테+렌즈 구매 시 추가 비용 발생 가능(본인 부담) · 당첨 후 단순 변심 취소 시 취소횟수 부과'
     },
     steps:[
-      {id:'call', label:'방문일 예약 전화 (010-7473-4686 · 당일 불가)'},
+      {id:'call', label:'네이버 예약 완료 — 12/23(수) 11:00 · 1명 (안경/선글라스 프레임 및 정밀 시력검사)'},
       {id:'visit', label:'매장 방문 · 시력검사·안경 선택 · 브랜드 제품 10초 이상 영상 촬영'},
       {id:'blog', label:'일상 블로그(vici0229) 1,000자↑ + 사진 15장·지도·동영상/GIF'},
       {id:'submit', label:'리뷰노트에 리뷰 URL 등록 (12/26까지)'}
     ],
+    seed:['call'],
     links:[
       {label:'캠페인 보기', href:'https://www.reviewnote.co.kr/campaigns/1581148'},
       {label:'일상 블로그 열기', href:'https://blog.naver.com/vici0229'}
     ],
     mission:[
+      {t:'<b>예약 확정</b> — 12/23(수) 11:00 · 1명 · <b>네이버 예약</b>(안경/선글라스 프레임 및 정밀 시력검사 예약 · 네이버 예약 \'예약이 확정되었습니다\' 확인 · 증빙 attachments/2026-12-22/IMG_1176-6dd1678d30ce44e9962092bac91618fb.jpg)', hot:true},
       {t:'<b>12/10 선정</b> · 리뷰노트 #1581148 · <b>안경+안경렌즈 8만원 지원금</b>(8만원 한도 · 초과분 본인 결제) · 지원 13/모집 10', hot:true},
-      {t:'<b>월~토 11:00~19:00</b> 체험 · <b>일요일 불가</b> · <b>당일 예약·방문 불가</b> → 담당 <b>010-7473-4686</b>로 미리 일정 조율', hot:true},
+      {t:'<b>월~토 11:00~19:00</b> 체험 · <b>일요일 불가</b> · <b>예약 확정 12/23(수) 11:00 네이버 예약(1명)</b> · 담당 <b>010-7473-4686</b>', hot:true},
       {t:'대전 중구 계백로 1681-1 (오류동) 1층 아이라이크 안경원', hot:true},
       {t:'블로그 <b>사진 15장 이상 · 1,000자 · 지도 첨부 · 동영상 or GIF · 공정위 문구(배너)</b>', hot:true},
       {t:'키워드 <b>대전 오클리 / 대전 금자안경 / 대전 레이벤</b>', hot:true},
       {t:'<b>매장 내 브랜드 제품 10초 이상 영상 필수</b> · 강조: 하우스브랜드 전문(디타·모스콧·금자안경·오클리 등) · 렌즈타운·아이돌렌즈 현장구매 · 시력검사 특수장비 · 다초점·기능성렌즈 전문'},
       {t:'<b>리뷰 마감 12/26(토)</b> — 리뷰노트에 URL을 등록해야 하며, 미등록 시 취소·회수(차감 불가)'}
     ],
-    note:'12/10 리뷰노트 알림톡으로 선정됐고 `내 체험단`에서 `체험중`으로 확인했어요(사이트 표기 발표 12/11 · 조기 발표). 8만원은 <b>지원 한도</b>라 테나 렌즈가 비싸면 차액을 직접 내야 하니, 매장에서 지원 범위 안의 테·렌즈를 먼저 골라 보는 게 좋아요. 일요일은 체험 불가이고 <b>당일 예약도 안 되니</b> 010-7473-4686으로 하루 전 이상 여유를 두고 전화하세요. 미션에 <b>매장 브랜드 제품 10초 영상</b>이 따로 있으니 진열장을 찍을 때 꼭 길게 남기고, 사진 15장은 매장 외관·진열장·시력검사 장비·시착 모습·제품 클로즈업 순으로 채우면 됩니다. 리뷰는 12/26(토)까지.'
+    note:'<b>12/23(수) 11:00 · 1명 네이버 예약을 확정했어요</b>(안경/선글라스 프레임 및 정밀 시력검사 예약 · 네이버 예약 \'예약이 확정되었습니다\' 캡처 확인 · 증빙 attachments/2026-12-22/IMG_1176-6dd1678d30ce44e9962092bac91618fb.jpg). 매장 방문 때 시력검사·안경 선택과 함께 <b>매장 브랜드 제품 10초 이상 영상</b>을 꼭 길게 남기고, 사진 15장은 매장 외관·진열장·시력검사 장비·시착 모습·제품 클로즈업 순으로 채우면 돼요. 8만원은 <b>지원 한도</b>라 테·렌즈가 비싸면 차액을 직접 내야 하니 지원 범위 안에서 먼저 골라 보세요. 리뷰는 12/26(토)까지.'
   },
   {
     id:'maracheon',
@@ -2115,26 +2118,36 @@ const MISSIONS = [
     value:'35,000원',
     due:'2026-12-24',
     dueLabel:'리뷰 마감',
-    ship:{status:'12/9 10:52 알림톡 선정 · 매장 픽업 · 네이버 예약 먼저', channel:'인스타 릴스 @lunaris_now 30~50초'},
+    visit:{
+      at:'2026-12-23T10:00',
+      confirmed:true,
+      booking:true,
+      window:'체험·리뷰 <b>12/10~12/24</b> · <b>매장 픽업</b>(배송 아님) · 1인 1팀 · 업로드 인스타 릴스 @lunaris_now 30~50초',
+      hours:'평일 10:00~18:00 · 주말 휴무',
+      addr:'대전 서구 둔산동 967',
+      cond:'<b>예약 확정 12/23(수) 10:00~11:00 방문 예정</b>(원장님 확인) · 추가금액 본인부담 · 초대권 <b>사용처리</b>는 매장에서'
+    },
     steps:[
-      {id:'reserve', label:'네이버 예약 (평일 10~18시 · 2~3일 전 · 주말 휴무)'},
+      {id:'reserve', label:'네이버 예약 완료 — 12/23(수) 10:00~11:00 방문 예정'},
       {id:'visit', label:'방문 픽업 + 촬영'},
       {id:'upload', label:'인스타 릴스 30~50초 업로드'},
       {id:'submit', label:'디너의여왕에 리뷰 등록 (12/24까지)'}
     ],
+    seed:['reserve'],
     links:[
       {label:'캠페인 보기', href:'https://dinnerqueen.net/taste/1678270'},
       {label:'초대권', href:'https://dinnerqueen.net/i/kOa7HiPf'}
     ],
     mission:[
+      {t:'<b>예약 확정</b> — 12/23(수) 10:00~11:00 방문 예정(원장님 확인) · 매장에서 꽃다발 픽업', hot:true},
       {t:'12/9 10:52 알림톡 <b>선정</b> · 디너의여왕 캠페인 #1678270 20차 · <b>3만5천원 상당 꽃다발 픽업체험</b> · 1인 1팀 · 추가금 본인부담', hot:true},
-      {t:'<b>평일 10:00~18:00 · 주말 휴무</b> · <b>네이버 예약 필수(방문 2~3일 전·당일 불가)</b> · 대전 서구 둔산동 967', hot:true},
+      {t:'<b>평일 10:00~18:00 · 주말 휴무</b> · 네이버 예약 완료(12/23 10:00~11:00 방문 예정) · 대전 서구 둔산동 967', hot:true},
       {t:'릴스 <b>30~50초</b> · 썸네일 문구 필수 · 나레이션 또는 자막 필수 · 직접 촬영·편집만(사진 슬라이드 금지)', hot:true},
       {t:'<b>#협찬 맨 앞</b> + #대전꽃집 #대전꽃배달 #대전꽃다발 (+ #디너의여왕 #브랜드 #상품명)', hot:true},
       {t:'<b>@violetteflower2 계정 언급 필수</b> · 꽃다발이 잘 보이게 선명한 화질로', hot:true},
       {t:'AI 리뷰 금지 · 플레이스 사진 사용 불가 · 초대권 <b>사용처리</b>는 매장에서'}
     ],
-    note:'오늘 10:52에 알림톡으로 새로 선정된 건이에요. 배송이 아니라 매장에서 받아오는 픽업이라, 평일 낮(학원 수업 전)에 네이버 예약을 2~3일 전에 잡으면 됩니다. 꽃다발 받은 자리에서 바로 찍어 릴스를 올리고, 12/24까지 디너의여왕에 등록하면 끝이에요.'
+    note:'<b>12/23(수) 10:00~11:00 방문 예정으로 예약을 확정했어요</b>(원장님 확인 · 12/22). 배송이 아니라 매장에서 받아오는 픽업이라 12/23(수) 10:00~11:00에 방문해 꽃다발을 받고, 받은 자리에서 바로 찍어 릴스(30~50초 · #협찬 맨 앞 + #대전꽃집 #대전꽃배달 #대전꽃다발 · @violetteflower2 언급 필수)를 올린 뒤 12/24까지 디너의여왕에 등록하면 끝이에요.'
   },
   {
     id:'pilsa',
@@ -2622,6 +2635,14 @@ if(!db.mig.wooaphotoReview1222){
   save();
 }
 
+/* 2026-12-22 비올레뜨·아이라이크 — 12/23(수) 방문 예약 확정(예약 단계 완료)을 기존 저장 상태에도 1회 반영 */
+if(!db.mig.reserve1222){
+  db.checked['violette'] = Array.from(new Set([].concat(db.checked['violette'] || [], ['reserve'])));
+  db.checked['eyelike'] = Array.from(new Set([].concat(db.checked['eyelike'] || [], ['call'])));
+  db.mig.reserve1222 = 1;
+  save();
+}
+
 function save(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(db));
@@ -2702,7 +2723,7 @@ function sortKey(m){
   const cands = [];
   if(m.visit){
     if(m.visit.at) cands.push(parseDate(m.visit.at).getTime());
-    else if(m.visit.booking && !isChecked(m,'call')) cands.push(TODAY.getTime() - 1000);
+    else if(m.visit.booking && !isChecked(m, (m.steps && m.steps.length ? m.steps[0].id : 'call'))) cands.push(TODAY.getTime() - 1000);
   }
   if(m.due) cands.push(parseDate(m.due).getTime());
   if(!cands.length) return Number.MAX_SAFE_INTEGER;
@@ -2839,8 +2860,9 @@ function cardHtml(m){
     badge = '<span class="dday">날짜 미정</span>';
   }
 
+  const bookStep = (m.steps && m.steps.length) ? m.steps[0].id : 'call';
   let booking = '';
-  if(m.visit && m.visit.booking && st==='active' && !isChecked(m,'call')){
+  if(m.visit && m.visit.booking && st==='active' && !isChecked(m, bookStep)){
     booking = '<span class="dday soon">'+(m.visit.bookLabel||'예약 전화 필요')+'</span>';
   }
 
