@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 57건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 58건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,228,370원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,263,370원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-21 기준</b> 당첨 57건 정리(57건 · 2,228,370원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-22 기준</b> 당첨 58건 정리(58건 · 2,263,370원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,42 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-21 기준 당첨 57건
+   데이터 — 2026-12-22 기준 당첨 58건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'prira',
+    kind:'product',
+    platform:'인스타그램 체험단 · PRIRA:(프리라)',
+    title:'PRIRA:(프리라) 어성초&유자 카밍 톡스 버블 클렌저 180ml — 인스타그램 체험단 (당첨)',
+    benefit:'<b>PRIRA:(프리라) 어성초&유자 카밍 톡스 버블 클렌저 180ml</b> · 가액 <b>35,000원</b>(공식몰 prira.co.kr 소비자가 기준 · 판매가 22,000원) · <b>배송비 3,000원 결제 완료</b> · 배송 대기 · 마감일 미확인',
+    value:'35,000원',
+    dueLabel:'마감일 미확인 (DM 하단 스크롤 영역 미확인 — 캡처 보내 주시면 반영 · 미션: 인스타 후기 + @prira.official 태그 + 스마트스토어·자사몰 후기)',
+    ship:{status:'<b>12/22 14:20 인스타 DM @prira.official 당첨</b> · 체험단 신청 링크에서 <b>배송비 3,000원 결제 완료</b> · 배송 대기', channel:'인스타그램(@lunaris_now) · @prira.official 태그 · 네이버 스마트스토어 또는 프리라 공식 자사몰 후기'},
+    steps:[
+      {id:'pay', label:'체험단 신청 링크에서 배송비 3,000원 결제 완료 — 배송 대기'},
+      {id:'receive', label:'제품 수령 (PRIRA:(프리라) 어성초&유자 카밍 톡스 버블 클렌저 180ml)'},
+      {id:'try', label:'제품 수령 후 프리라 버블 클렌저 체험하기'},
+      {id:'insta', label:'제품 사용 사진 또는 영상과 함께 인스타그램 후기 업로드 + @prira.official 태그'},
+      {id:'store', label:'네이버 스마트스토어 또는 프리라 공식 자사몰에 사진·영상과 함께 솔직한 사용 후기 남기기'}
+    ],
+    seed:['pay'],
+    links:[
+      {label:'네이버 스마트스토어 체험단 링크', href:'https://smartstore.naver.com/prea-cosmetic/products/13912904736'},
+      {label:'프리라 공식몰', href:'https://prira.co.kr/'}
+    ],
+    mission:[
+      {t:'<b>12/22 14:20 인스타그램 @prira.official DM 당첨</b> — “체험단 제품은 아래 링크를 통해 배송비만 결제하시면 무료로 받아보실 수 있습니다”(프리미엄 더마 케어 브랜드 PRIRA:(프리라))', hot:true},
+      {t:'<b>배송비 3,000원 결제 완료</b> · 배송 대기 · 제공 = <b>어성초&유자 카밍 톡스 버블 클렌저 180ml</b> · 가액 <b>35,000원</b>(공식몰 소비자가 기준 · 판매가 22,000원)', hot:true},
+      {t:'<b>참여 미션 ①</b> 제품 수령 후 프리라 버블 클렌저 체험하기', hot:true},
+      {t:'<b>참여 미션 ②</b> 제품 사용 사진 또는 영상과 함께 인스타그램에 후기 업로드 및 <b>@prira.official 태그</b>', hot:true},
+      {t:'<b>참여 미션 ③</b> 네이버 스마트스토어 또는 프리라 공식 자사몰에 사진이나 영상과 함께 솔직한 사용 후기 남기기'},
+      {t:'<b>마감일은 미확인</b> — DM 하단 스크롤 영역을 못 봤어요. 캡처를 보내 주시면 마감일을 반영할게요'},
+      {t:'브랜드 PRIRA:(프리라) · 프리아주식회사 · 대전 서구 둔산동 · 상품 링크 <a href="https://smartstore.naver.com/prea-cosmetic/products/13912904736" target="_blank" rel="noopener">스마트스토어 ↗</a> · <a href="https://prira.co.kr/" target="_blank" rel="noopener">공식몰 ↗</a> · 증빙 attachments/2026-12-22/IMG_1165-dd420bf59d1f45569dcab20158f5ccb3.jpg'}
+    ],
+    note:'2026-12-22 14:20 인스타그램 DM @prira.official로 PRIRA:(프리라) 어성초&유자 카밍 톡스 버블 클렌저 180ml 인스타그램 체험단에 당첨됐어요. 체험단 신청 링크에서 배송비 3,000원을 결제하면 무료로 받는 방식이라 원장님이 배송비 3,000원을 결제하셨어요. 가액은 공식몰 소비자가 35,000원(판매가 22,000원) 기준입니다. 제품을 받으면 ① 체험 ② 제품 사용 사진·영상과 함께 인스타그램 후기 업로드 + @prira.official 태그 ③ 네이버 스마트스토어 또는 프리라 공식 자사몰에 사진·영상과 함께 솔직한 사용 후기 남기기예요. 마감일은 DM 하단 스크롤 영역이 캡처에 없어 미확인으로 두었습니다 — 캡처를 보내 주시면 반영할게요.'
+  },
   {
     id:'rashuim',
     kind:'product',
