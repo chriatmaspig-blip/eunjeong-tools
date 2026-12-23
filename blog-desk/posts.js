@@ -1,5 +1,249 @@
-/* 블로그 데스크 원고 데이터 — 55편 (46편 + 12/22 우아사진관 추가: 대전 동구 가오동 우아사진관 · 리뷰노트 #1569445 · 사진 16장 + GIF + 대표 대문 · 12/21 vici0229 일상 신규 9편: 비워터·신대구막창·센쿠시·별밤·마라천하·정원쌈밥·무마·소크·777영어학습지 · 12/21 교육웹툰 10화 폐기 제외) */
+/* 블로그 데스크 원고 데이터 — 56편 (47편 + 12/23 아이라이크 안경원 추가: 대전 중구 오류동 아이라이크 안경원 · 리뷰노트 #1581148 · 사진 36장 + 영상 2 + 대표 대문 + 공정위 배너 · 12/21 vici0229 일상 신규 9편: 비워터·신대구막창·센쿠시·별밤·마라천하·정원쌈밥·무마·소크·777영어학습지 · 12/21 교육웹툰 10화 폐기 제외) */
 const POSTS = [
+/* ── 아이라이크 안경원 (대전 중구 오류동) — 일상(vici0229) · 12/23 blog-desk 추가 · 리뷰노트 #1581148 ── */
+{
+  id:'airalike', key:'done_airalike', no:'일상', brand:'일상(vici0229) · 아이라이크 안경원 · 12/23 방문',
+  done:false, // 2026-12-23 리뷰노트 #1581148 체험 방문 · 리뷰 마감 2026-12-26(토)
+  name:'아이라이크 안경원 (대전 중구 오류동)', short:'아이라이크 안경원',
+  kicker:'리뷰노트 체험단 #1581148 · 일상 블로그(vici0229) · 사진 36장 + 영상 2 · 마감 12/26',
+  title:'대전 레이벤, 대전 금자안경, 대전 오클리 다 있는 아이라이크 안경원 | 홍채·수정체 검사까지 받고 테츠오 안경 맞춘 날',
+  tags:'#대전안경 #아이라이크안경원 #대전오클리 #대전금자안경 #대전레이벤 #테츠오아이웨어 #TETSUO #대전중구안경 #오류동안경 #렌즈타운 #자이스VISUFIT #홍채검사 #수정체검사 #대전안경원 #리뷰노트 #협찬',
+  cover:{thumb:'media/cover-airalike-t.jpg', file:'media/cover-airalike.jpg', save:'아이라이크_대표.jpg', size:322726, dim:'1080×1080', alt:'EYE LIKE 간판과 아이라이크 안경원 외관이 보이는 대표 이미지'},
+  banner:'https://reviewnote.cloud/gongjeong/v3/image.webp?applyId=9ae9a90f-4a5b-456f-a9ce-fc1874e80a6c',
+  body:`※ 이 글은 리뷰노트 체험단으로 아이라이크 안경원의 협찬을 받아 작성한 솔직한 후기입니다.
+
+한 줄 요약 3개
+- 대전 중구 오류동 계백로변. 레이벤, 금자안경, 디타, 모스콧, TVR, 오클리까지 한 매장에 다 있는 대전 안경원
+- 홍채 검사에 수정체 검사까지. 자이스 VISUFIT, VISIONIX, 자이스 클리어뷰 700개 점까지 장비에 진심인 검안실
+- 뿔테 쓰신 사장님의 깔끔한 상담, 그리고 테츠오 LS-01T C5 BLACK&GOLD에 3번 압축 렌즈
+
+1. 아이라이크 안경원 외관부터
+
+지난 12월 23일 수요일, 대전 중구 오류동에 있는 아이라이크 안경원에 다녀왔다. 주소는 대전 중구 계백로 1681-1, 1층이다. 평일과 토요일은 오전 10시부터 오후 8시까지, 일요일은 오전 10시부터 오후 6시까지 연다. 명절 당일은 쉰다. 전화는 0507-1314-4686.
+
+[사진 1]
+
+가게 앞에 서면 흰색 입체 글씨로 'EYE LIKE' 간판이 크게 박혀 있다. 유리창에는 레이벤 포스터, 그리고 금자안경(金子眼鏡)과 디타(DITA) 포스터가 나란히 붙어 있다. 대전 금자안경 모델을 찾는다면 창에 붙은 金子眼鏡 포스터부터 눈에 들어올 거다. 문 옆 노란 명판에는 '기능성 전문 안경원'이라고 적혀 있고, 입구 앞에는 ZEISS 다초점렌즈 입간판이 서 있다. 들어가기도 전에 이 집이 어떤 안경을 파는 곳인지 반쯤 알겠더라.
+
+[사진 2]
+
+바로 옆에는 렌즈타운 서대전점이 붙어 있다. 분홍색 LENS TOWN 간판 아래 'CONTACT LENS STORE 서대전점'이라고 적혀 있다. 창에는 콘택트렌즈 공동구매 특별가 현수막이 붙어 있고, 아큐브, 쿠퍼비전, 인터로조, 바슈롬, 알콘 이름이 빼곡하다. 옆 배너에는 오클리(OAKLEY), 100%, 루디 프로젝트 스포츠 고글 맞춤 도수 이야기가 적혀 있다. 대전 오클리 고글이나 도수 선글라스를 찾는다면 이쪽부터 봐도 좋겠다.
+
+2. 매장 들어가서 한 바퀴
+
+[사진 3]
+
+문을 열고 들어가면 매장이 생각보다 넓다. 하얀 진열장과 벽마다 선글라스가 꽉 차 있고, 왼쪽 벽 TV에서는 스포츠 선글라스 영상이 나오고 있었다. 파일 이름이 '오클리 영상2.mp4'였다. 오른쪽 검은 벽에는 빨간 레이벤 타워가 서 있고, 그 옆이 조제가공실이다. 안경을 직접 가공하는 조제가공실이 매장 안에 있는 구조가 마음에 들었다.
+
+[사진 4]
+
+입구 쪽에서 반대로 돌아보면 유리 진열장에 안경이 가득하다. 진열장 위에는 EYE LIKE 로고가 붙은 거울이 있고, 안쪽 벽에는 'EYE LIKE LENS TOWN'이라고 적힌 선글라스 선반이 있다. 맨 앞 검은 트레이에는 Anne & Valentin 글씨가 보였다.
+
+[사진 5]
+
+창가 쪽에 서면 계백로가 그대로 내려다보인다. 지금 안경원 앞이 트램 공사 중이라 가림막이 길게 둘려 있고 버스가 지나간다. 맞은편에는 레오치과 간판도 보인다. 차로 오실 분들은 이 앞이 공사 중이라 헷갈릴 수 있다. 미리 찾아본 팁으로는 뒷골목으로 돌아서 가장 가까운 골목으로 들어가면 골목 끝에 주차할 자리가 있다고 한다. 나는 걸어 들어왔지만, 차로 오는 분들은 참고하시면 좋겠다. 창가 테이블에는 MYKITA 포스터도 세워져 있었다.
+
+3. 브랜드 구경하는 재미
+
+[사진 6]
+
+금색 선반 위에 선글라스가 줄지어 있다. 앞쪽 오렌지색 트레이에는 메탈 안경이 가지런히 담겨 있고, 오른쪽 거울에는 EYE LIKE 로고가 크게 붙어 있다. 조명이 밝아서 안경 색을 보기에도 편하다.
+
+[사진 7]
+
+선글라스 진열장 위에는 EYE LIKE LENS TOWN 팻말이 걸려 있다. 칸 아래에는 자이스 프리미엄 렌즈 박스가 놓여 있다.
+
+[사진 8]
+
+한쪽 벽에는 Specs Montana와 lash 선글라스가 진열돼 있다. 옆에는 레이벤 타워가 따로 서 있는데, 대전 레이벤 안경테와 선글라스를 한자리에서 쭉 볼 수 있다. 옆 문은 조제가공실이다.
+
+[사진 9]
+
+lash RETROSPECT 코너. 창업자 사진과 팻말이 놓여 있고, 브라운 톤 안경이 차분하게 진열돼 있다.
+
+[사진 10]
+
+같은 자리에서 뒤돌아보면 레이벤 타워와 'ZEISS VISUFIT'이라고 적힌 흰 기둥이 보인다. 거기서 검안실 쪽으로 이어지는 동선이 한눈에 들어온다.
+
+[사진 11]
+
+선글라스 선반 한가운데 빨간 레이벤 박스가 놓여 있다. 오른쪽 벽에는 HOYA 인증서가 걸려 있고, 그 옆이 조제가공실 입구다. 아래에는 '안경 구매 시 VIP 혜택' 안내판이 붙어 있다.
+
+[사진 12]
+
+검안실 입구 쪽. 문 위에 '검안실' 표지가 붙어 있고, 레이벤 타워 아래에는 WAYFARER, CLUBMASTER라고 모델 이름이 적혀 있다. 오른쪽 위 선반에는 해바라기가 놓여 있고, 왼쪽 벽에는 HOYA Certificate 액자가 보인다. 카운터에는 EYE LIKE 로고가 있다. 해바라기 덕분인지 매장이 전체적으로 밝게 느껴졌다.
+
+[사진 13]
+
+모스콧(MOSCOT) 코너. 노란 모스콧 굿즈 사이로 렘토쉴(LEMTOSH) 프레임이 놓여 있다. 모스콧은 이 동그란 렘토쉴 모델로 유명한 브랜드다.
+
+[사진 14]
+
+TVR(True Vintage Revival) 진열장. 2024년, 2025년 TVR OPT Japan Certificate of Authorisation 인증서에 EYE LIKE 이름이 올라가 있다. 유리 선반에는 TVR 안경이 빼곡하고, 아래에는 TVR 기사와 가죽 케이스가 놓여 있다. 이런 진열이 나는 제일 재미있었다.
+
+[사진 15]
+
+그린 트레이에 담긴 티타늄 안경들. 렌즈에 ICONIC, B-TITANIUM라고 찍혀 있다.
+
+[사진 16]
+
+서랍을 열면 ICONIC과 B-TITANIUM 안경이 모델별로 가지런히 정리돼 있다. 사장님이 얼마나 신경 쓰는지가 이런 데서 보인다.
+
+[사진 17]
+
+화이트 트레이에는 동그란 안경들이 담겨 있다. 렌즈에 MASKA라고 적혀 있다. 동그란 테를 좋아한다면 이 트레이부터 보면 된다.
+
+[영상 1]
+
+매장 안 안경을 훑는 영상도 짧게 담았다.
+
+4. 홍채 검사, 수정체 검사까지 해 주는 검안실
+
+[사진 18]
+
+안경을 고르기 전에 시력검사부터 받았다. 검안실 옆에 커다란 하얀 기계가 서 있는데, 자이스 VISUFIT이다. 얼굴을 대고 찍는 장비인데 나는 처음 봐서 한참 쳐다봤다.
+
+[사진 19]
+
+검안실 안쪽 벽에는 ZEISS, SEIKO VISION SPECIALIST, TOKAI, essilor 인증패가 나란히 걸려 있다. 책상 위에는 눈 상태를 보여 주는 모니터와 시험용 렌즈 세트가 놓여 있었다.
+
+[사진 20]
+
+VISIONIX라는 장비로 눈을 찍었다. 모니터에 내 눈의 각막 지형이 알록달록한 지도처럼 나온다. 이게 홍채 검사다. 눈마다 수치가 촘촘하게 찍혀 나와서, 내 눈이 어떤 상태인지 숫자로 보이는 게 신기했다.
+
+[사진 21]
+
+같은 장비를 다른 각도에서 한 장 더. 기계 앞에 앉아서 이것저것 찍는데 시간이 꽤 걸렸다. 그만큼 보는 게 많다는 뜻이겠지.
+
+[사진 22]
+
+이게 수정체 검사 화면이다. Opacity 탭에 양쪽 눈의 수정체를 흑백 사진으로 찍어서 띄워 준다. 안경원에서 이 사진까지 보여 주는 곳은 처음이었다. 장비에 진심인 곳이라는 말이 이 화면 하나로 납득됐다.
+
+[사진 23]
+
+자동굴절계 화면. 기존 안경 도수가 양쪽 다 숫자로 찍혀 나온다. 옆에는 essilor 로고가 붙어 있다.
+
+[사진 24]
+
+검사가 끝나고 렌즈를 고를 때도 모니터를 같이 보면서 설명해 주셨다. 화면에 '대전 아이라이크 안경원'이라고 표시가 되어 있다. 자이스 렌즈 이름이 줄줄이 나와 있다.
+
+[사진 25]
+
+자이스 클리어뷰 단초점 렌즈 안내 자료. 700개 점 포인트마다 광학을 최적화해서 더 선명하게 보여 준다고 한다. 말로만 듣던 렌즈를 그림으로 보니까 확실히 이해가 갔다.
+
+5. 렌즈타운 콘택트렌즈
+
+[사진 26]
+
+렌즈타운 쪽 콘택트렌즈 창고. 벽면 선반에 렌즈 상자가 빼곡하다. 렌즈타운, MYFiPN 포스터가 붙어 있고 OAKLEY라고 적힌 칸에는 오클리 렌즈 상자가 쌓여 있다.
+
+[사진 27]
+
+카운터 쪽 렌즈타운. OAKLEY 선반 안에 Varilux SPECIALIST PROGRAMME 인증서가 놓여 있고, 모니터에는 컬러렌즈 낀 눈 사진이 떠 있다. 콘택트렌즈도 여기서 바로 살 수 있다.
+
+6. 고른 안경: 테츠오 LS-01T C5에 3번 압축 렌즈
+
+[사진 28]
+
+드디어 고른 안경. 테츠오 아이웨어(TETSUO EYEWEAR) LS-01T C5 BLACK&GOLD다. 검정 아세테이트 앞판에 골드 메탈 브릿지와 다리를 얹은 콤비테다. 쇼핑백, 케이스까지 남색으로 맞춰져 있다.
+
+[사진 29]
+
+손에 들고 정면에서 찍었다. 앞판은 검정, 브릿지는 얇은 골드. 렌즈 모양은 타원에 가까운 라운드다.
+
+[사진 30]
+
+케이스 위에 올려 놓고 위에서 한 장. 다리 안쪽에 'Made in Japan' 각인이 보인다.
+
+[사진 31]
+
+뒤집어서 안쪽을 보면 골드 메탈 림이 받쳐 주고 있다. 겉은 검정 아세테이트, 안쪽은 골드 메탈. 두 겹으로 된 콤비 구조다.
+
+[사진 32]
+
+옆에서 보면 다리가 얇고 길다. 코받침은 투명 패드다.
+
+[사진 33]
+
+다리 바깥쪽에 'TETSUO EYEWEAR | T-CUT' 각인이 새겨져 있다.
+
+[사진 34]
+
+다리 안쪽에는 '47□21 145'와 'Titanium' 각인이 있다. 렌즈 가로 47mm, 브릿지 21mm, 다리 145mm라는 뜻이다. 재질은 티타늄이고, Made in Japan 각인도 있다.
+
+[사진 35]
+
+보증서. TETSUO EYEWEAR INTERNATIONAL GUARANTEE CERTIFICATE, 구매일로부터 1년 무상 A/S 보증서다. 모델명과 구매일 칸이 비어 있으니 영수증이랑 같이 보관해 두면 된다.
+
+[사진 36]
+
+파란 쇼핑백. 선물처럼 받은 기분이었다.
+
+[영상 2]
+
+테츠오 다리 각인을 찍은 7초 영상도 있다.
+
+렌즈는 3번 압축(굴절률 1.67)으로 골랐다. 내 도수대로 하면 두께가 만만치 않아서, 최대한 얇게 나오는 렌즈로. 렌즈 브랜드는 봉투를 아직 못 받아서 확인이 안 됐다. 렌즈 봉투에는 브랜드랑 굴절률이 다 적혀 있다고 하니 나중에 챙겨 보려고 한다.
+
+7. 다녀와서 드는 생각
+
+안경은 그동안 그냥 집 근처에서 간단히 맞추는 편이었다. 아이라이크 안경원은 그 기준을 바꿔 놓은 곳이다. 무엇보다 시력검사가 달랐다. 홍채 검사, 수정체 검사까지 사진으로 찍어서 보여 주니 내 눈을 이렇게 자세히 들여다본 건 처음이었다. 자이스 VISUFIT, VISIONIX 장비에 essilor, ZEISS, SEIKO, TOKAI 인증패까지. 벽에 걸린 게 다 이유가 있었다.
+
+뿔테 안경을 쓰신 사장님도 기억에 남는다. 깔끔하고 친절하셨고, 상담하다 보면 자기 일을 진짜 좋아하시는 게 느껴졌다. 물어보는 것마다 하나씩 설명해 주셔서 고르는 내내 편했다.
+
+대전 레이벤, 대전 금자안경, 대전 오클리, 그리고 디타, 모스콧, TVR, lash, 스펙스 몬태나까지. 이 정도로 브랜드가 모여 있는 대전 안경원은 흔치 않다. 안경 한 번 제대로 맞추고 싶은 날, 가 보시길. 나는 테츠오 LS-01T C5 BLACK&GOLD로 잘 맞췄다.
+
+- 주소: 대전 중구 계백로 1681-1 (오류동) 1층
+- 영업시간: 월~토 10:00~20:00, 일 10:00~18:00 (명절 당일 휴무)
+- 전화: 0507-1314-4686
+- 네이버 예약 가능. 주말에는 예약하고 가는 게 편하다.
+
+(여기에 네이버 지도 첨부: 아이라이크 안경원 — 대전 중구 계백로 1681-1)
+
+※ 이 글은 리뷰노트 체험단으로 아이라이크 안경원의 협찬을 받아 작성한 솔직한 후기입니다.
+
+#대전안경 #아이라이크안경원 #대전오클리 #대전금자안경 #대전레이벤 #테츠오아이웨어 #TETSUO #대전중구안경 #오류동안경 #렌즈타운 #자이스VISUFIT #홍채검사 #수정체검사 #대전안경원 #리뷰노트 #협찬`,
+  media:{
+    '사진 1':{thumb:'media/airalike-1-t.jpg',file:'media/airalike-1.jpg',save:'아이라이크_01_외관_아이라이크안경원.jpg',size:301715,dim:'1080×1080',alt:'아이라이크 안경원 외관. \'EYE LIKE\' 간판, 창에 레이벤 포스터와 금자안경(金子眼鏡)·DITA 포스터, \'기능성 전문 안경원\' 명판, ZEISS 다초점렌즈 입간판, 아이라이크 세로 간판(042.535.4686)'},
+    '사진 2':{thumb:'media/airalike-2-t.jpg',file:'media/airalike-2.jpg',save:'아이라이크_02_외관_렌즈타운서대전점.jpg',size:309068,dim:'1080×1080',alt:'렌즈타운 서대전점 외관. \'LENS TOWN CONTACT LENS STORE 서대전점\' 간판, 콘택트렌즈 공동구매 특별가 현수막(아큐브·쿠퍼비전·인터로조·바슈롬·알콘), OAKLEY·100%·RUDY PROJECT 스포츠 고글 배너'},
+    '사진 3':{thumb:'media/airalike-3-t.jpg',file:'media/airalike-3.jpg',save:'아이라이크_03_매장전체_와이드.jpg',size:276024,dim:'1080×1080',alt:'매장 전체 와이드뷰. TV에 \'오클리 영상2.mp4\' 재생 중, EYE LIKE 거울, 선글라스 벽 두 면, 레이벤 타워, 조제가공실, Specs Montana 진열대'},
+    '사진 4':{thumb:'media/airalike-4-t.jpg',file:'media/airalike-4.jpg',save:'아이라이크_04_매장입구쪽.jpg',size:281431,dim:'1080×1080',alt:'입구에서 본 매장. 유리 진열장이 가득한 안경, \'EYE LIKE LENS TOWN\' 선글라스 선반, EYE LIKE 로고 거울, Anne & Valentin 트레이'},
+    '사진 5':{thumb:'media/airalike-5-t.jpg',file:'media/airalike-5.jpg',save:'아이라이크_05_창밖_트램공사.jpg',size:272745,dim:'1080×1080',alt:'창밖 뷰. 트램 공사 가림막과 지나가는 버스, 건너편 레오치과·Misoya·HAIR, 창가의 MYKITA 포스터와 lash 트레이'},
+    '사진 6':{thumb:'media/airalike-6-t.jpg',file:'media/airalike-6.jpg',save:'아이라이크_06_골드선반_선글라스.jpg',size:225179,dim:'1080×1080',alt:'금색 선반 선글라스 진열, 오렌지색 트레이의 메탈 안경, EYE LIKE 로고 거울, 파란 쇼핑백'},
+    '사진 7':{thumb:'media/airalike-7-t.jpg',file:'media/airalike-7.jpg',save:'아이라이크_07_선글라스벽_아이라이크렌즈타운.jpg',size:202702,dim:'1080×1080',alt:'선글라스 진열장과 상단 \'EYE LIKE LENS TOWN\' 팻말, 아래칸 ZEISS PREMIUM LENS SOLUTION 박스'},
+    '사진 8':{thumb:'media/airalike-8-t.jpg',file:'media/airalike-8.jpg',save:'아이라이크_08_스펙스몬태나_lash_레이벤타워.jpg',size:358025,dim:'1080×1080',alt:'Specs Montana와 lash 선글라스 진열, 레이벤 타워, 조제가공실 문'},
+    '사진 9':{thumb:'media/airalike-9-t.jpg',file:'media/airalike-9.jpg',save:'아이라이크_09_lash_레트로스펙트.jpg',size:358119,dim:'1080×1080',alt:'lash RETROSPECT 코너. 창업자 사진과 팻말, 브라운 톤 안경 진열'},
+    '사진 10':{thumb:'media/airalike-10-t.jpg',file:'media/airalike-10.jpg',save:'아이라이크_10_lash_레이벤타워_VISUFIT.jpg',size:337708,dim:'1080×1080',alt:'lash RETROSPECT 진열 옆으로 레이벤 타워와 \'ZEISS VISUFIT\' 흰 기둥'},
+    '사진 11':{thumb:'media/airalike-11-t.jpg',file:'media/airalike-11.jpg',save:'아이라이크_11_선글라스_HOYA인증서_조제가공실.jpg',size:270111,dim:'1080×1080',alt:'선글라스 선반과 빨간 레이벤 박스, 벽의 HOYA Certificate, 조제가공실, \'안경 구매 시 VIP 혜택\' 안내판'},
+    '사진 12':{thumb:'media/airalike-12-t.jpg',file:'media/airalike-12.jpg',save:'아이라이크_12_검안실입구_레이벤타워.jpg',size:258086,dim:'1080×1080',alt:'검안실 입구와 레이벤 타워(WAYFARER·CLUBMASTER 표기), HOYA Certificate, 해바라기, EYE LIKE 카운터'},
+    '사진 13':{thumb:'media/airalike-13-t.jpg',file:'media/airalike-13.jpg',save:'아이라이크_13_MOSCOT_모스콧.jpg',size:317164,dim:'1080×1080',alt:'MOSCOT(모스콧) 코너. 렘토쉴(LEMTOSH) 프레임, 모스콧 굿즈와 \'GET YOUR SUNNIES ON\' 디스플레이'},
+    '사진 14':{thumb:'media/airalike-14-t.jpg',file:'media/airalike-14.jpg',save:'아이라이크_14_TVR_인증서.jpg',size:308128,dim:'1080×1080',alt:'TVR(True Vintage Revival) 진열장. 2024·2025 TVR OPT Japan Certificate of Authorisation(EYE LIKE), Authorized Dealer 패, TVR 안경과 기사·가죽 케이스'},
+    '사진 15':{thumb:'media/airalike-15-t.jpg',file:'media/airalike-15.jpg',save:'아이라이크_15_ICONIC_티타늄그린트레이.jpg',size:293514,dim:'1080×1080',alt:'그린 트레이에 담긴 티타늄 안경. 렌즈에 ICONIC, B-TITANIUM 표기'},
+    '사진 16':{thumb:'media/airalike-16-t.jpg',file:'media/airalike-16.jpg',save:'아이라이크_16_안경서랍_B-TITANIUM.jpg',size:296920,dim:'1080×1080',alt:'안경 서랍. ICONIC과 B-TITANIUM 안경이 모델별로 정리'},
+    '사진 17':{thumb:'media/airalike-17-t.jpg',file:'media/airalike-17.jpg',save:'아이라이크_17_라운드안경_화이트트레이.jpg',size:335355,dim:'1080×1080',alt:'화이트 트레이의 동그란 안경. 렌즈에 MASKA 표기'},
+    '영상 1':{type:'video',thumb:'media/airalike-video-t.jpg',poster:'media/airalike-video-poster.jpg',file:'media/airalike-video1.mp4',save:'아이라이크_영상1_매장프레임_합본.mp4',size:1781642,dim:'960×540',dur:'14.3초',alt:'매장 안 안경 서랍과 EYE LIKE 하우스브랜드 프레임을 팬으로 담은 14.3초 합본 영상(10초 이상 조건용)'},
+    '사진 18':{thumb:'media/airalike-18-t.jpg',file:'media/airalike-18.jpg',save:'아이라이크_18_ZEISS_VISUFIT.jpg',size:219370,dim:'1080×1080',alt:'검안실 옆 자이스 VISUFIT 장비(흰 기둥에 ZEISS·VISUFIT 표기)와 검안실 입구, 카운터 모니터'},
+    '사진 19':{thumb:'media/airalike-19-t.jpg',file:'media/airalike-19.jpg',save:'아이라이크_19_검안실내부_인증서.jpg',size:211298,dim:'1080×1080',alt:'검안실 내부. 벽면 ZEISS·SEIKO VISION SPECIALIST·TOKAI·essilor 인증패, 시험용 렌즈 세트와 검사 장비'},
+    '사진 20':{thumb:'media/airalike-20-t.jpg',file:'media/airalike-20.jpg',save:'아이라이크_20_VISIONIX_각막지형도1.jpg',size:140696,dim:'1080×1080',alt:'VISIONIX 장비 모니터의 각막 지형도 컬러맵(Summary 화면)'},
+    '사진 21':{thumb:'media/airalike-21-t.jpg',file:'media/airalike-21.jpg',save:'아이라이크_21_VISIONIX_각막지형도2.jpg',size:142769,dim:'1080×1080',alt:'VISIONIX 장비와 각막 지형도 화면을 함께 담은 컷'},
+    '사진 22':{thumb:'media/airalike-22-t.jpg',file:'media/airalike-22.jpg',save:'아이라이크_22_VISIONIX_Opacity_수정체.jpg',size:97210,dim:'1080×1080',alt:'VISIONIX \'Opacity\' 화면. 양쪽 눈 수정체를 흑백으로 찍은 수정체 검사 화면'},
+    '사진 23':{thumb:'media/airalike-23-t.jpg',file:'media/airalike-23.jpg',save:'아이라이크_23_자동굴절계_화면.jpg',size:236994,dim:'1080×1080',alt:'자동굴절계 화면(기존 안경 도수 수치)과 뒤편 essilor 사인'},
+    '사진 24':{thumb:'media/airalike-24-t.jpg',file:'media/airalike-24.jpg',save:'아이라이크_24_자이스렌즈_안내화면.jpg',size:205643,dim:'1080×1080',alt:'자이스 렌즈 안내 모니터 화면, \'대전 아이라이크 안경원\' 표시'},
+    '사진 25':{thumb:'media/airalike-25-t.jpg',file:'media/airalike-25.jpg',save:'아이라이크_25_자이스클리어뷰_700점.jpg',size:151915,dim:'1080×1080',alt:'자이스 클리어뷰 단초점 렌즈 안내 자료. \'700개 점 포인트별 광학 최적화\' 도해'},
+    '사진 26':{thumb:'media/airalike-26-t.jpg',file:'media/airalike-26.jpg',save:'아이라이크_26_렌즈타운_콘택트진열.jpg',size:209124,dim:'1080×1080',alt:'렌즈타운 콘택트렌즈 진열·창고. 렌즈타운·MYFiPN 포스터, OAKLEY 칸의 렌즈 상자'},
+    '사진 27':{thumb:'media/airalike-27-t.jpg',file:'media/airalike-27.jpg',save:'아이라이크_27_렌즈타운_카운터.jpg',size:280786,dim:'1080×1080',alt:'렌즈타운 카운터. OAKLEY 선반 안 Varilux SPECIALIST PROGRAMME 인증서, 컬러렌즈 눈 사진 모니터, EYE LIKE 안내판'},
+    '사진 28':{thumb:'media/airalike-28-t.jpg',file:'media/airalike-28.jpg',save:'아이라이크_28_테츠오LS01T_전체.jpg',size:74592,dim:'743×1280',alt:'고른 안경 TETSUO EYEWEAR 실물 + 남색 쇼핑백 + 케이스'},
+    '사진 29':{thumb:'media/airalike-29-t.jpg',file:'media/airalike-29.jpg',save:'아이라이크_29_테츠오_정면.jpg',size:144803,dim:'960×1280',alt:'손에 들고 정면에서 찍은 테츠오 안경. 검정 앞판과 골드 브릿지'},
+    '사진 30':{thumb:'media/airalike-30-t.jpg',file:'media/airalike-30.jpg',save:'아이라이크_30_테츠오_케이스위.jpg',size:452567,dim:'960×1280',alt:'케이스 위에 올려둔 테츠오 안경 탑뷰(다리 안쪽 \'Made in Japan\' 각인)'},
+    '사진 31':{thumb:'media/airalike-31-t.jpg',file:'media/airalike-31.jpg',save:'아이라이크_31_테츠오_안쪽콤비.jpg',size:157542,dim:'960×1280',alt:'뒤집어서 본 안쪽. 골드 메탈 림이 받쳐 주는 콤비 구조'},
+    '사진 32':{thumb:'media/airalike-32-t.jpg',file:'media/airalike-32.jpg',save:'아이라이크_32_테츠오_측면.jpg',size:140053,dim:'960×1280',alt:'손에 들고 비스듬히 찍은 측면'},
+    '사진 33':{thumb:'media/airalike-33-t.jpg',file:'media/airalike-33.jpg',save:'아이라이크_33_테츠오_T-CUT각인.jpg',size:105671,dim:'960×1280',alt:'다리 바깥쪽 각인 \'TETSUO EYEWEAR | T-CUT\''},
+    '사진 34':{thumb:'media/airalike-34-t.jpg',file:'media/airalike-34.jpg',save:'아이라이크_34_테츠오_사이즈각인.jpg',size:103385,dim:'960×1280',alt:'다리 안쪽 각인 \'47□21 145\'와 \'Titanium\''},
+    '사진 35':{thumb:'media/airalike-35-t.jpg',file:'media/airalike-35.jpg',save:'아이라이크_35_테츠오_보증서.jpg',size:232312,dim:'960×1280',alt:'TETSUO EYEWEAR INTERNATIONAL GUARANTEE CERTIFICATE(1년 무상 A/S 보증서, 모델명·구매일 공란)'},
+    '사진 36':{thumb:'media/airalike-36-t.jpg',file:'media/airalike-36.jpg',save:'아이라이크_36_테츠오_쇼핑백.jpg',size:127787,dim:'960×1280',alt:'TETSUO EYEWEAR 남색 쇼핑백'},
+    '영상 2':{type:'video',thumb:'media/airalike-video2-t.jpg',poster:'media/airalike-video2-poster.jpg',file:'media/airalike-video2.mp4',save:'아이라이크_영상2_테츠오_T-CUT각인.mp4',size:251428,dim:'960×540',dur:'7.0초',alt:'테츠오 다리 바깥쪽 TETSUO EYEWEAR | T-CUT 각인 클로즈업 7초 영상(참고용·10초 미만)'}
+  }
+},
 /* ── 우아사진관 (대전 동구 가오동) — 일상(vici0229) · 12/22 blog-desk 추가 · 리뷰노트 #1569445 ── */
 {
   id:'woowa', key:'done_woowa', no:'일상', brand:'일상(vici0229) · 우아사진관 · 12/22 방문',
