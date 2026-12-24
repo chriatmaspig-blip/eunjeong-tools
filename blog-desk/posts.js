@@ -110,7 +110,7 @@ DAY 5 일반동사 부정문은 don't와 doesn't를 구분하는 날이에요. S
     '사진 11':{thumb:'media/winter-2026/11-modal-can-will-t.jpg', file:'media/winter-2026/11-modal-can-will.jpg', save:'초4예습_기초영작_조동사_can_will.jpg', size:316560, dim:'1400×1400', alt:"초4 예습 기초영작 조동사 can/will — She can swim, He can play the piano, We will go to the park와 will not·be동사·동사원형 빨간 펜 판서"},
     '사진 12':{thumb:'media/winter-2026/12-vocab-highlight-t.jpg', file:'media/winter-2026/12-vocab-highlight.jpg', save:'중1필수영단어_DAY1_형광펜_주어동사부사구.jpg', size:473663, dim:'1400×1400', alt:"중1 필수 영단어 DAY 1 11~15번 — 주어는 노란색, 동사에는 빨간 △, 부사구는 파란색으로 표시한 워크북"},
     '사진 13':{thumb:'media/winter-2026/13-vocab-writing-t.jpg', file:'media/winter-2026/13-vocab-writing.jpg', save:'중1필수영단어_DAY1_쓰는중.jpg', size:382992, dim:'1400×1400', alt:"중1 필수 영단어 DAY 1 — 형광펜으로 주어와 부사구를 칠하며 문장을 푸는 학생 손"},
-    '사진 14':{thumb:'media/winter-2026/14-integer-day1-t.jpg', file:'media/winter-2026/14-integer-day1.jpg', save:'중1_정수와유리수_사칙연산_DAY01_이름블러.jpg', size:295459, dim:'1400×1400', alt:"중1-1 정수와 유리수 사칙연산 20일 완성 DAY 01 — (+16)+(+6)+(-4)-(-3) 첫 문제에 빨간 동그라미가 있는 워크북(이름 블러 처리)"}
+    '사진 14':{thumb:'media/winter-2026/14-integer-day1-t.jpg?v=2', file:'media/winter-2026/14-integer-day1.jpg?v=2', save:'중1_정수와유리수_사칙연산_DAY01_이름블러.jpg', size:295459, dim:'1400×1400', alt:"중1-1 정수와 유리수 사칙연산 20일 완성 DAY 01 — (+16)+(+6)+(-4)-(-3) 첫 문제에 빨간 동그라미가 있는 워크북(이름 블러 처리)"}
   },
   photoPlan:{
     '사진 1':'겨울방학 안내 카드(IMG_1520) — 상단 아이폰 상태바·X 버튼·검은 여백 잘라낸 946×946 크롭본',
