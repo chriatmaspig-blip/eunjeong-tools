@@ -341,12 +341,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 65건<i></i></div>
+    <div class="eyebrow"><i></i>MISSION BOARD · 체험단 66건<i></i></div>
     <h1>늦지 않게,<br><em>하나씩만</em> 체크해요</h1>
     <p class="lead">마감이 급한 순서대로 위에 있어요. 단계를 다 체크하면 <b>완료됨</b>으로 넘어가고, 잘못 눌렀으면 다시 풀면 돼요. 저장은 이 폰에 자동으로 남아요.</p>
     <div class="sub">
       <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-cal"></use></svg><b id="todayTxt">2026.12.01 (화)</b></span>
-      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,492,250원</b></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#ic-gift"></use></svg>누적 당첨 <b>2,524,250원</b></span>
     </div>
 
     <div class="sumgrid" id="sumgrid"></div>
@@ -360,7 +360,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
   <div id="doneArea"></div>
 
   <p class="footnote">
-    <b>2026-12-24 기준</b> 당첨 65건 정리(65건 · 2,492,250원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
+    <b>2026-12-24 기준</b> 당첨 66건 정리(66건 · 2,524,250원) · 체크는 이 기기(브라우저)에만 저장돼요.<br><br>
     일정·조건은 각 체험단 공고와 업체 안내가 바뀌면 달라질 수 있어요.
   </p>
   <div class="navrow">
@@ -374,10 +374,38 @@ h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #F6DF
 
 <script>
 /* ══════════════════════════════════════════
-   데이터 — 2026-12-24 기준 당첨 65건
+   데이터 — 2026-12-24 기준 당첨 66건
    (downloads/당첨_달력.json · dangbal/index.html · 체험단_택배_신청내역.md 대조)
    ══════════════════════════════════════════ */
 const MISSIONS = [
+  {
+    id:'cozywhite',
+    kind:'product',
+    platform:'인스타그램 @cozywhite.official(코지화이트) · 비즈니스 채팅 DM 당첨 (오디너리피플50)',
+    title:'코지화이트 로얄젤리 풋 크림 100ml (신제품 출시 이벤트) — 프루티플로럴향 / 로즈플로럴향',
+    benefit:'<b>코지화이트 로얄젤리 풋 크림 100ml</b>(프루티플로럴향 / 로즈플로럴향) · 가액 <b>32,000원</b>(공식몰 정가 · 화해 할인가 21,000원) · <b>2026-12-24 16:43 @cozywhite.official 비즈니스 채팅 DM</b> 풋크림 신제품 출시 이벤트 당첨 · <b>배송형</b> · ⚠️ <b>배송정보 회신 필요 — 2026-12-25(금)까지</b>(성함 / 연락처 / 주소 / 우편번호 · 미회신 시 당첨 취소)',
+    value:'32,000원',
+    due:'2026-12-25',
+    dueLabel:'배송정보 회신 마감 2026-12-25(금) — 성함 / 연락처 / 주소 / 우편번호 (DM 문구 “11월 25일”은 12월 25일 오타 추정 · 미회신 시 당첨 취소)',
+    ship:{status:'<b>2026-12-24 16:43 인스타그램 @cozywhite.official 비즈니스 채팅 DM</b> — “안녕하세요! 코지화이트입니다:) 풋크림 신제품 출시 이벤트 당첨을 진심으로 축하드려요🎉 원활한 발송을 위해 아래 정보만 전달 부탁드립니다! 성함 / 연락처 / 주소 / 우편번호 · 11월 25일까지 회신 부탁드리며 기한 내 회신이 없으실 경우 당첨이 취소될 수 있는 점 양해 부탁드려요🙏” · ⚠️ <b>배송정보 회신 필요</b> — 성함 / 연락처 / 주소 / 우편번호 · <b>2026-12-25(금)까지</b>(문구상 “11월 25일”은 12월 25일 오타 추정) · 미회신 시 당첨 취소 · 배송 대기 · 증빙 attachments/2026-12-24/IMG_1464-134892d27176464cae95bc630448e36f.jpg', channel:'인스타그램 DM(@cozywhite.official) · 리뷰 미션 안내 없음'},
+    steps:[
+      {id:'reply', label:'배송정보 회신 — 인스타그램 DM @cozywhite.official로 성함 / 연락처 / 주소 / 우편번호 전송 (2026-12-25(금)까지 · 미회신 시 당첨 취소)'},
+      {id:'receive', label:'제품 수령 — 코지화이트 로얄젤리 풋 크림 100ml (배송 대기)'},
+      {id:'mission', label:'후기 미션 확인 — DM에 리뷰 미션 안내 없음(추후 안내 받으면 반영)'}
+    ],
+    seed:[],
+    links:[
+      {label:'코지화이트 공식몰 — 로얄젤리 풋 크림 100ml (32,000원)', href:'https://www.cozywhite.co.kr/61'},
+      {label:'@cozywhite.official 인스타그램', href:'https://www.instagram.com/cozywhite.official/'}
+    ],
+    mission:[
+      {t:'<b>2026-12-24 16:43 @cozywhite.official 인스타그램 비즈니스 채팅 DM</b> — “풋크림 신제품 출시 이벤트 당첨을 진심으로 축하드려요🎉 원활한 발송을 위해 아래 정보만 전달 부탁드립니다! <b>성함 / 연락처 / 주소 / 우편번호</b> · 11월 25일까지 회신 부탁드리며 기한 내 회신이 없으실 경우 당첨이 취소될 수 있는 점 양해 부탁드려요🙏” · 증빙 attachments/2026-12-24/IMG_1464-134892d27176464cae95bc630448e36f.jpg', hot:true},
+      {t:'⚠️ <b>배송정보 회신 기한 2026-12-25(금)</b> — DM 문구 “11월 25일”은 12월 25일 오타 추정 · 미회신 시 당첨 취소 · 회신 전', hot:true},
+      {t:'<b>제공</b> = 코지화이트 로얄젤리 풋 크림 100ml(프루티플로럴향 / 로즈플로럴향) · 가액 <b>32,000원</b>(<a href="https://www.cozywhite.co.kr/61" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">공식몰 정가 32,000원 ↗</a> · 화해 할인가 21,000원)'},
+      {t:'브랜드 코지화이트 @cozywhite.official(오디너리피플50 · 사업자등록번호 452-34-00282 · 서울 송파구 송이로 90 승원빌딩 502호) · 배송형 · DM에 리뷰 미션 안내 없음'}
+    ],
+    note:'2026-12-24 16:43 인스타그램 @cozywhite.official 비즈니스 채팅 DM으로 코지화이트 풋크림 신제품 출시 이벤트 당첨 안내를 받았어요. 제공은 코지화이트 로얄젤리 풋 크림 100ml(프루티플로럴향 / 로즈플로럴향)이고 가액은 32,000원(공식몰 정가 · 화해 할인가 21,000원)입니다. 성함·연락처·주소·우편번호를 2026-12-25(금)까지 회신해야 해요(DM 문구 “11월 25일”은 12월 25일 오타로 추정 · 미회신 시 당첨 취소). DM에는 리뷰 미션 안내가 없어요.'
+  },
   {
     id:'aigiali',
     kind:'product',
